@@ -1,0 +1,81 @@
+---
+// Kalkulator rozmiaru damskiego (Noir Fit, S–XL). Dane: womenBodyTable w sizes.ts
+// (pod biustem z tabeli sklepu, talia i biodra ze standardowej tabeli damskiej, decyzja Sebastiana 29.11.2026).
+// Góra (top, koszulki, bluza) wg obwodu pod biustem, dół (legginsy) wg talii i bioder (większy z dwóch).
+// Zestaw: większy z góry i dołu. Na granicy zakresów wybieramy większy rozmiar.
+import { womenBodyTable } from '../data/sizes';
+import { company } from '../data/catalog';
+import { langOf, t } from '../i18n';
+const L = langOf(Astro.url.pathname);
+const msg = {
+  empty: t(L, 'Wpisz obwód pod biustem, w talii i w biodrach w cm.'),
+  out: t(L, 'Te wymiary są poza tabelą rozmiarów damskich. Zadzwoń lub napisz, pomożemy dobrać rozmiar:'),
+  na: t(L, 'Ten produkt nie jest dostępny w tym rozmiarze.'),
+  rec: { top: t(L, 'Twój rozmiar góry'), bottom: t(L, 'Twój rozmiar legginsów'), set: t(L, 'Twój rozmiar zestawu') },
+  top: t(L, 'Góra (top, koszulka, longsleeve, bluza): {s}.'),
+  bottom: t(L, 'Legginsy: {s}.'),
+  setNote: t(L, 'Góra i dół wychodzą w różnych rozmiarach, więc do zestawu polecamy większy.'),
+};
+const { id = 'wsa', available, part = 'set' } = Astro.props as { id?: string; available?: string[]; part?: 'top' | 'bottom' | 'set' };
+const data = JSON.stringify({ rows: womenBodyTable, available: available || null, part });
+const fields = [
+  { k: 'u', label: t(L, 'Pod biustem'), v: 72 },
+  { k: 'w', label: t(L, 'Talia'), v: 72 },
+  { k: 'h', label: t(L, 'Biodra'), v: 98 },
+];
+---
+<div class="sa" data-wsa={data}>
+  <div class="sa__form sa__form--3" role="group" aria-label={t(L, 'Kalkulator rozmiaru damskiego')}>
+    {fields.map((f) => (
+      <label for={`${id}-${f.k}`}><span class="eyebrow">{f.label}</span>
+        <span class="sa__field"><input id={`${id}-${f.k}`} name={f.k} type="number" inputmode="numeric" min="40" max="160" value={f.v} placeholder={String(f.v)} /><span class="mono">cm</span></span>
+      </label>
+    ))}
+    <button class="btn" type="button" data-sa-go>{t(L, 'Dobierz rozmiar')}</button>
+  </div>
+  <div class="sa__out" aria-live="polite" data-sa-out>
+    <p class="sa__hint">{t(L, 'Wpisane są przykładowe wartości: zmierz się taśmą krawiecką i wpisz swoje obwody. Pod biustem mierz tuż pod biustem, talię w najwęższym miejscu, biodra w najszerszym.')}</p>
+  </div>
+</div>
+<style>
+  .sa { display: grid; gap: var(--s-4); }
+  .sa__form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); align-items: end; }
+  .sa__form .btn { grid-column: 1 / -1; }
+  .sa__form label { display: grid; gap: .35rem; min-width: 0; }
+  .sa__field { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--line); border-radius: 10px; padding: 0 .75rem; background: var(--paper); height: 3.25rem; }
+  .sa__field:focus-within { border-color: var(--tape); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tape) 18%, transparent); }
+  .sa__field input { border: 0; outline: 0; width: 100%; min-width: 0; font: 600 1.15rem/1 var(--f-mono); background: transparent; color: var(--ink); }
+  .sa__field .mono { color: var(--muted); font-size: var(--t-sm); }
+  .sa__out { min-height: 3.5rem; }
+  .sa :global(.sa__hint) { color: var(--muted); font-size: var(--t-sm); }
+  .sa :global(.sa__res) { display: flex; gap: var(--s-4); align-items: center; padding: var(--s-4); border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+  .sa :global(.sa__size) { font: 900 2.4rem/1 var(--f-display); font-stretch: 125%; min-width: 3.5ch; color: var(--tape); }
+  .sa :global(.sa__res p) { font-size: var(--t-sm); color: var(--graphite); }
+  .sa :global(.sa__res .eyebrow) { display: block; color: var(--ink); margin-bottom: .25rem; }
+  @media (max-width: 420px) { .sa__form { grid-template-columns: 1fr 1fr; } }
+</style>
+<script is:inline define:vars={{ phone: company.phone, msg }}>
+  document.querySelectorAll('[data-wsa]').forEach(function (root) {
+    if (root.dataset.ready) return; root.dataset.ready = '1';
+    var d = JSON.parse(root.dataset.wsa), rows = d.rows, out = root.querySelector('[data-sa-out]');
+    var inp = function (k) { return root.querySelector('input[name=' + k + ']'); };
+    root.querySelectorAll('input').forEach(function (i) { i.addEventListener('focus', function () { i.select(); }); i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } }); });
+    root.querySelector('[data-sa-go]').addEventListener('click', go);
+    function pick(v, key) {
+      if (v < rows[0][key][0] || v > rows[rows.length - 1][key][1]) return -1;
+      var i = 0; rows.forEach(function (r, k) { if (r[key][0] <= v) i = k; }); return i;
+    }
+    function go() {
+      var u = parseInt(inp('u').value, 10), w = parseInt(inp('w').value, 10), h = parseInt(inp('h').value, 10);
+      if (!u || !w || !h) { out.innerHTML = '<p class="sa__hint">' + msg.empty + '</p>'; return; }
+      var iu = pick(u, 'underbust'), iw = pick(w, 'waist'), ih = pick(h, 'hips');
+      if (iu < 0 || iw < 0 || ih < 0) { out.innerHTML = '<div class="sa__res"><p>' + msg.out + ' <span class="mono">' + phone + '</span></p></div>'; return; }
+      var top = rows[iu].size, bottom = rows[Math.max(iw, ih)].size, set = rows[Math.max(iu, iw, ih)].size;
+      var main = d.part === 'top' ? top : d.part === 'bottom' ? bottom : set;
+      var lines = msg.top.replace('{s}', top) + ' ' + msg.bottom.replace('{s}', bottom) + (d.part === 'set' && top !== bottom ? ' ' + msg.setNote : '');
+      var note = d.available && d.available.indexOf(main) === -1 ? ' ' + msg.na : '';
+      out.innerHTML = '<div class="sa__res"><span class="sa__size">' + main + '</span><p><span class="eyebrow">' + msg.rec[d.part] + '</span>' + lines + note + '</p></div>';
+      document.dispatchEvent(new CustomEvent('gc:size', { detail: main }));
+    }
+  });
+</script>

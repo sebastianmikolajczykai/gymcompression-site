@@ -34,8 +34,8 @@ const year = new Date().getFullYear();
         <h2>{t(L, 'Kontakt')}</h2>
         <ul>
           <li>{company.street}<br />{company.postal} {company.city}</li>
-          <li class="mono">{company.phone}</li>
-          <li class="mono">{company.email}</li>
+          <li class="mono"><a href={`tel:${company.phone.replace(/[^\d+]/g, '')}`}>{company.phone}</a></li>
+          <li class="mono"><a href={`mailto:${company.email}`}>{company.email}</a></li>
         </ul>
       </div>
     </div>

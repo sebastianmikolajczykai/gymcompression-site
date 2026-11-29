@@ -1,0 +1,82 @@
+---
+// Kalkulator rozmiaru dla dzieci (zestaw 5w1 Spartan). Dane: kidsSizeTable z aukcji Allegro Daniela (wiek, wzrost, waga).
+// Reguła (propozycja z planu 29.11.2026, do potwierdzenia przez Michała): rozmiar wg wzrostu i wg wagi,
+// gdy wychodzą różne, polecamy większy (dziecko rośnie, materiał jest elastyczny). Na granicy zakresów też większy.
+import { kidsSizeTable } from '../data/sizes';
+import { company } from '../data/catalog';
+import { langOf, t } from '../i18n';
+const L = langOf(Astro.url.pathname);
+const msg = {
+  empty: t(L, 'Wpisz wzrost w cm i wagę w kg.'),
+  out: t(L, 'Te wymiary są poza tabelą rozmiarów dla dzieci. Zadzwoń lub napisz, pomożemy dobrać rozmiar:'),
+  na: t(L, 'Ten produkt nie jest dostępny w tym rozmiarze.'),
+  forx: t(L, 'Dla {h} cm i {w} kg.'),
+  rec: t(L, 'Rozmiar dla dziecka'),
+  same: t(L, 'Wzrost i waga wskazują ten sam rozmiar.'),
+  diff: t(L, 'Według wzrostu: {a}, według wagi: {b}. Polecamy większy, bo dziecko rośnie, a materiał jest elastyczny.'),
+  age: t(L, 'Wiek orientacyjny: {a} lat.'),
+};
+const rows = kidsSizeTable.map((r) => {
+  const n = (s: string) => s.replace(/[^\d–-]/g, '').split(/[–-]/).map(Number);
+  const [h0, h1] = n(r.height), [w0, w1] = n(r.weight);
+  return { size: r.size, age: r.age, h0, h1, w0, w1 };
+});
+const { id = 'ksa', available } = Astro.props as { id?: string; available?: string[] };
+const data = JSON.stringify({ rows, available: available || null });
+---
+<div class="sa" data-ksa={data}>
+  <div class="sa__form" role="group" aria-label={t(L, 'Kalkulator rozmiaru dla dzieci')}>
+    <label for={`${id}-h`}><span class="eyebrow">{t(L, 'Wzrost dziecka')}</span>
+      <span class="sa__field"><input id={`${id}-h`} name="h" type="number" inputmode="numeric" min="100" max="190" value="140" placeholder="140" /><span class="mono">cm</span></span>
+    </label>
+    <label for={`${id}-w`}><span class="eyebrow">{t(L, 'Waga dziecka')}</span>
+      <span class="sa__field"><input id={`${id}-w`} name="w" type="number" inputmode="numeric" min="15" max="90" value="32" placeholder="32" /><span class="mono">kg</span></span>
+    </label>
+    <button class="btn" type="button" data-sa-go>{t(L, 'Dobierz rozmiar')}</button>
+  </div>
+  <div class="sa__out" aria-live="polite" data-sa-out>
+    <p class="sa__hint">{t(L, 'Wpisane są przykładowe wartości: zmień je na wzrost i wagę dziecka i kliknij „Dobierz rozmiar”. Wiek jest tylko wskazówką.')}</p>
+  </div>
+</div>
+<style>
+  .sa { display: grid; gap: var(--s-4); }
+  .sa__form { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--s-3); align-items: end; }
+  .sa__form label { display: grid; gap: .35rem; }
+  .sa__field { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--line); border-radius: 10px; padding: 0 .9rem; background: var(--paper); height: 3.25rem; }
+  .sa__field:focus-within { border-color: var(--tape); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tape) 18%, transparent); }
+  .sa__field input { border: 0; outline: 0; width: 100%; min-width: 0; font: 600 1.15rem/1 var(--f-mono); background: transparent; color: var(--ink); }
+  .sa__field .mono { color: var(--muted); font-size: var(--t-sm); }
+  .sa__out { min-height: 3.5rem; }
+  .sa :global(.sa__hint) { color: var(--muted); font-size: var(--t-sm); }
+  /* Wynik wstawiany przez skrypt (innerHTML) nie ma atrybutu zakresu Astro, dlatego :global. */
+  .sa :global(.sa__res) { display: flex; gap: var(--s-4); align-items: center; padding: var(--s-4); border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+  .sa :global(.sa__size) { font: 900 2.4rem/1 var(--f-display); font-stretch: 125%; min-width: 3.5ch; color: var(--tape); }
+  .sa :global(.sa__res p) { font-size: var(--t-sm); color: var(--graphite); }
+  .sa :global(.sa__res .eyebrow) { display: block; color: var(--ink); margin-bottom: .25rem; }
+  @media (max-width: 560px) { .sa__form { grid-template-columns: 1fr 1fr; } .sa__form .btn { grid-column: 1 / -1; } }
+</style>
+<script is:inline define:vars={{ phone: company.phone, msg }}>
+  document.querySelectorAll('[data-ksa]').forEach(function (root) {
+    if (root.dataset.ready) return; root.dataset.ready = '1';
+    var d = JSON.parse(root.dataset.ksa), rows = d.rows, hIn = root.querySelector('input[name=h]'), wIn = root.querySelector('input[name=w]'), out = root.querySelector('[data-sa-out]');
+    root.querySelectorAll('input').forEach(function (i) { i.addEventListener('focus', function () { i.select(); }); i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } }); });
+    root.querySelector('[data-sa-go]').addEventListener('click', go);
+    // Indeks największego rozmiaru, którego dolna granica <= v (na granicy wybieramy większy).
+    function pick(v, lo, hi) {
+      if (v < rows[0][lo] || v > rows[rows.length - 1][hi]) return -1;
+      var i = 0; rows.forEach(function (r, k) { if (r[lo] <= v) i = k; }); return i;
+    }
+    function go() {
+      var h = parseInt(hIn.value, 10), w = parseInt(wIn.value, 10);
+      if (!h || !w) { out.innerHTML = '<p class="sa__hint">' + msg.empty + '</p>'; return; }
+      var ih = pick(h, 'h0', 'h1'), iw = pick(w, 'w0', 'w1');
+      if (ih < 0 || iw < 0) { out.innerHTML = '<div class="sa__res"><p>' + msg.out + ' <span class="mono">' + phone + '</span></p></div>'; return; }
+      var r = rows[Math.max(ih, iw)];
+      var why = ih === iw ? msg.same : msg.diff.replace('{a}', rows[ih].size).replace('{b}', rows[iw].size);
+      var note = d.available && d.available.indexOf(r.size) === -1 ? ' ' + msg.na : '';
+      out.innerHTML = '<div class="sa__res"><span class="sa__size">' + r.size + '</span><p><span class="eyebrow">' + msg.rec + '</span>' +
+        msg.forx.replace('{h}', h).replace('{w}', w) + ' ' + why + ' ' + msg.age.replace('{a}', r.age) + note + '</p></div>';
+      document.dispatchEvent(new CustomEvent('gc:size', { detail: r.size }));
+    }
+  });
+</script>

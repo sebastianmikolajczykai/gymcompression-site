@@ -1,0 +1,52 @@
+---
+// Dobór rozmiaru z przełącznikiem Mężczyzna / Kobieta / Dziecko (uwaga Michała 29.11.2026: osobny kalkulator dziecięcy i damski).
+// Przełącznik pokazuje też inne elementy strony oznaczone data-sf-panel="men|women|kids" (np. tabelę obok kalkulatora).
+// Adres z #dzieci albo #kobiety otwiera od razu właściwą zakładkę.
+import SizeAdvisor from './SizeAdvisor.astro';
+import KidsSizeAdvisor from './KidsSizeAdvisor.astro';
+import WomenSizeAdvisor from './WomenSizeAdvisor.astro';
+import { langOf, t } from '../i18n';
+const L = langOf(Astro.url.pathname);
+const { id = 'sf' } = Astro.props as { id?: string };
+const tabs = [
+  { k: 'men', label: t(L, 'Mężczyzna') },
+  { k: 'women', label: t(L, 'Kobieta') },
+  { k: 'kids', label: t(L, 'Dziecko') },
+];
+---
+<div class="sf" data-sf>
+  <div class="sf__tabs" role="tablist" aria-label={t(L, 'Dla kogo dobierasz rozmiar?')}>
+    {tabs.map((x, i) => <button type="button" role="tab" id={`${id}-tab-${x.k}`} aria-controls={`${id}-${x.k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-sf-tab={x.k}>{x.label}</button>)}
+  </div>
+  <div role="tabpanel" id={`${id}-men`} aria-labelledby={`${id}-tab-men`} data-sf-panel="men"><SizeAdvisor id={`${id}-m`} /></div>
+  <div role="tabpanel" id={`${id}-women`} aria-labelledby={`${id}-tab-women`} data-sf-panel="women" hidden><WomenSizeAdvisor id={`${id}-w`} /></div>
+  <div role="tabpanel" id={`${id}-kids`} aria-labelledby={`${id}-tab-kids`} data-sf-panel="kids" hidden><KidsSizeAdvisor id={`${id}-k`} /></div>
+</div>
+<style>
+  .sf { display: grid; gap: var(--s-4); }
+  .sf__tabs { display: inline-flex; justify-self: start; max-width: 100%; padding: .25rem; gap: .25rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+  .sf__tabs button { border: 0; background: transparent; color: var(--graphite); font: 600 var(--t-sm)/1 var(--f-body); padding: .7rem 1.1rem; border-radius: 999px; cursor: pointer; min-height: 2.75rem; }
+  .sf__tabs button:hover { color: var(--ink); }
+  .sf__tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+  .sf__tabs button:focus-visible { outline: 2px solid var(--tape); outline-offset: 2px; }
+</style>
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-sf]'); if (!root || root.dataset.ready) return; root.dataset.ready = '1';
+    var tabs = [].slice.call(root.querySelectorAll('[data-sf-tab]'));
+    function show(k, focus) {
+      tabs.forEach(function (b) { var on = b.dataset.sfTab === k; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+      document.querySelectorAll('[data-sf-panel]').forEach(function (p) { p.hidden = p.dataset.sfPanel !== k; });
+    }
+    tabs.forEach(function (b, i) {
+      b.addEventListener('click', function () { show(b.dataset.sfTab); });
+      b.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length].dataset.sfTab, true);
+      });
+    });
+    // Panele poza komponentem (np. tabela niżej na stronie) są w DOM dopiero po wczytaniu strony.
+    function init() { var h = location.hash.replace('#', ''); if (h === 'dzieci' || h === 'kids') show('kids'); else if (h === 'kobiety' || h === 'women') show('women'); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  })();
+</script>
