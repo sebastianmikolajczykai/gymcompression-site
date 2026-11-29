@@ -23,7 +23,7 @@ const title = `${p.title} | Gym Compression`.length <= 65 ? `${p.title} | Gym Co
 const words = (s: string) => new Set(s.toLowerCase().replace(/[^\p{L}\d ]/gu, ' ').split(/\s+/).filter((w) => w.length > 4));
 const mine = words(p.title);
 const related = info ? [] : posts.filter((x) => x.slug !== p.slug).map((x) => ({ x, score: [...words(x.title)].filter((w) => mine.has(w)).length })).sort((a, b) => b.score - a.score).slice(0, 3).map((r) => r.x);
-const shop = ['zestawy-kompresyjne', 'rashguardy', 'legginsy-kompresyjne', 'spodenki-kompresyjne', 'bluzy-kompresyjne'].map((x) => byPath(x)!);
+const shop = ['zestawy-kompresyjne', 'rashguardy', 'legginsy-kompresyjne', 'spodenki-kompresyjne', 'bluzy-kompresyjne', 'odziez-kompresyjna-damska', 'odziez-kompresyjna-dziecieca'].map((x) => byPath(x)!);
 const article = {
   '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${abs(postPath(p))}#article`,
   headline: p.title, description: p.excerpt, datePublished: p.date, dateModified: p.modified || p.date, inLanguage: 'pl',

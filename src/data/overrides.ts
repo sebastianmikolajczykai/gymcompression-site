@@ -53,7 +53,17 @@ export const productOverrides: Record<string, { short?: string; seoTitle?: strin
 // Strony informacyjne: poprawki treści pobranej ze sklepu (fetch-data.mjs nadpisuje pages.json).
 // - wysylka-i-dostawa: przy pobieraniu zgubiły się logotypy InPost/DPD, więc zostały same „– do godziny 15:30 / 13:30”.
 //   Godziny potwierdzone przez Sebastiana 29.11.2026 (tak jak w sklepie): InPost do 13:30, DPD do 15:30. Tekst zwykłymi zdaniami (uwaga Michała).
+// - kontakt: w sklepie numer był rozbity na 3 linki tel: (jeden do 502282026), puste ikony SVG i podwójna linia; {{TEL}} i {{PHONE}} wstawia shop.ts z company.phone.
 export const pageOverrides: Record<string, { title?: string; html?: string; seoDesc?: string }> = {
+  kontakt: {
+    html: `<p>Skontaktuj się z nami. Chętnie odpowiemy na pytania o produkty, zamówienia i współpracę.</p>
+<p><strong>Domarko Plus Sp. z o.o.</strong><br>NIP: 6852352224<br>ul. Karola Szajnochy 3a<br>38-200 Jasło</p>
+<p>Telefon: <a href="tel:{{TEL}}">{{PHONE}}</a><br>E-mail: <a href="mailto:gymcompression@gmail.com">gymcompression@gmail.com</a></p>
+<p>Znajdziesz nas też na <a href="https://www.facebook.com/p/Gym-Compression-61557335297718/" rel="noopener">Facebooku</a> i <a href="https://www.instagram.com/gymcompression/" rel="noopener">Instagramie</a>.</p>
+<hr>
+<p>Zwroty i reklamacje prosimy kierować na adres:</p>
+<p><strong>Domarko Plus Sp. z o.o.</strong><br>ul. Karola Szajnochy 3A<br>38-200 Jasło, Polska</p>`,
+  },
   'wysylka-i-dostawa': {
     title: 'Wysyłka i dostawa: koszty i czas realizacji',
     html: `<p>Wysyłamy na terenie całej Polski przez InPost i DPD.</p>
@@ -70,3 +80,11 @@ export const pageOverrides: Record<string, { title?: string; html?: string; seoD
     seoDesc: 'Wysyłka InPost i DPD na terenie Polski, do Paczkomatu i punktu DPD za darmo. Wysyłamy tego samego dnia przy zamówieniu do 13:30 (InPost) lub 15:30 (DPD).',
   },
 };
+
+// Literówki w treściach pobranych ze sklepu (audyt 29.11.2026, słownik pl_PL). Do poprawienia także w WooCommerce.
+export const typoFixes: [RegExp, string][] = [
+  [/łączącący/g, 'łączący'],
+  [/treninngów/g, 'treningów'],
+  [/treningu mieszkanego/g, 'treningu mieszanego'],
+];
+export const fixTypos = (s = ''): string => typoFixes.reduce((a, [re, to]) => a.replace(re, to), s);

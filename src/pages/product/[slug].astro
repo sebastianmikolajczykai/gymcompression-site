@@ -34,7 +34,9 @@ const sale = promo(p0);
 const rawTitle = p.seoTitle || (L !== 'pl' ? (p.name.includes('Gym Compression') ? p.name : `${p.name} | Gym Compression`) : `${p.name} | ${t(L, kind(p0))} | Gym Compression`);
 // Tytuł z AIOSEO bywa > 65 znaków przez podwójną markę: wtedy usuwamy końcówkę " | Gym Compression".
 const title = rawTitle.length > 65 && /Gym Compression.*\| Gym Compression$/.test(rawTitle) ? rawTitle.replace(/\s*\| Gym Compression$/, '') : rawTitle;
-const description = p.seoDesc || p.short || `${p.name}. ${tf(L, 'Rozmiary {a}–{b}.', { a: p.sizes[0], b: p.sizes.at(-1)! })}`;
+const rawDesc = p.seoDesc || p.short || `${p.name}. ${tf(L, 'Rozmiary {a}–{b}.', { a: p.sizes[0], b: p.sizes.at(-1)! })}`;
+// Opis dla Google do ok. 160 znaków (audyt 29.11.2026): dłuższe skracamy na granicy słowa.
+const description = rawDesc.length <= 160 ? rawDesc : rawDesc.slice(0, 157).replace(/[\s,.;:–-]+\S*$/, '') + '…';
 const jsonld: object[] = [breadcrumbLd(ldCrumbs), productLd(p, lp(L, path))];
 if (p.faq.length) jsonld.push(faqLd(p.faq));
 const shipping = L === 'pl' ? pages['wysylka-i-dostawa'] : undefined;
@@ -77,7 +79,7 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
           </div>
         )}
 
-        <form class="buy__form" data-buy data-id={p.id} data-name={p.name} data-price={p.price} data-img={imgSrc(p.images[0].base, 480)} data-url={href(path)}>
+        <form class="buy__form" novalidate data-buy data-id={p.id} data-name={p.name} data-price={p.price} data-img={imgSrc(p.images[0].base, 480)} data-url={href(path)}>
           <fieldset class="sizes">
             <legend><span class="buy__label">{t(L, 'Rozmiar')}</span> <button type="button" class="linkbtn" data-open-sa>{p0.kids ? t(L, 'Jak dobrać rozmiar dla dziecka?') : t(L, 'Nie znasz rozmiaru?')}</button></legend>
             <div class="sizes__grid">

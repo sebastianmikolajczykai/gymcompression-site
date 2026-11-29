@@ -14,7 +14,7 @@ const crumbs = [{ name: t(L, 'Strona główna'), path: '' }, { name: t(L, 'Tabel
 const shade: Record<string, string> = { M: '#dfe6fb', L: '#b6c6f6', XL: '#7d98ee', XXL: '#3f63e0', '3XL': '#1a2f8c' };
 ---
 <Base title={t(L, 'Tabela rozmiarów odzieży kompresyjnej | Gym Compression')}
-  description={t(L, 'Tabela rozmiarów Gym Compression M–3XL: wzrost, obwód klatki piersiowej i waga w cm i kg. Kalkulator rozmiaru i siatka wzrost × waga.')}
+  description={t(L, 'Tabela rozmiarów Gym Compression: męska M–3XL, damska S–XL i dziecięca S–XL. Kalkulator rozmiaru dla mężczyzn, kobiet i dzieci.')}
   path="tabela-rozmiarow" jsonld={[breadcrumbLd(crumbs.map((c) => ({ ...c, path: lp(L, c.path) })))]}>
   <Breadcrumbs items={crumbs} />
   <div class="wrap sg">

@@ -3,8 +3,8 @@ import categoriesRaw from '../data/categories.json';
 import postsRaw from '../data/posts.json';
 import pagesRaw from '../data/pages.json';
 import metaRaw from '../data/meta.json';
-import { collections, type Collection } from '../data/catalog';
-import { productOverrides, pageOverrides } from '../data/overrides';
+import { collections, company, type Collection } from '../data/catalog';
+import { productOverrides, pageOverrides, fixTypos } from '../data/overrides';
 // Zdjęcia na białym tle z aukcji Allegro Daniela (konto Sportodziez_GC), zgoda Michała 25.11.2026. Pierwsze w galerii, stare zostają dalej.
 import allegroImagesRaw from '../data/allegro-images.json';
 // Damska linia Noir Fit z aukcji Allegro Daniela (dane i zdjęcia zweryfikowane przez Sebastiana 26.11.2026). Nie ma ich w obecnym sklepie, więc bez oldUrl.
@@ -33,9 +33,10 @@ const OLD_TO_NEW: Record<string, string> = Object.fromEntries([
 ]);
 const LIVE_ONLY = ['/pomoc/'];
 export function fixHtml(html = ''): string {
-  return html
+  return fixTypos(html)
     .replace(/<p>\s*(<(img|video)>\s*(<\/video>)?\s*)+<\/p>/g, '')
     .replace(/<(img|video)>(\s*<\/video>)?/g, '')
+    .replace(/<a\b[^>]*>\s*<\/a>/g, '')
     .replace(/href="(\/[^"]*)"/g, (m, h: string) => {
       const [path, hash = ''] = h.split('#');
       // Strona, której prototyp jeszcze nie ma, zostaje w obecnym sklepie
@@ -53,13 +54,17 @@ const withAllegro = (p: Product): Img[] => {
   const a = allegroImages[p.slug];
   return a ? [{ base: a.base, w: a.w, h: a.h, alt: a.alt, original: a.original }, ...p.images] : p.images;
 };
-export const products = [...(productsRaw as Product[]), ...(allegroProductsRaw as Product[])].map((p) => ({ ...p, ...productOverrides[p.slug], images: withAllegro(p), descHtml: fixHtml(p.descHtml) })).sort((a, b) => b.id - a.id);
+export const products = [...(productsRaw as Product[]), ...(allegroProductsRaw as Product[])].map((p) => { const o = { ...p, ...productOverrides[p.slug] }; return { ...o, short: fixTypos(o.short), seoDesc: fixTypos(o.seoDesc), images: withAllegro(p), descHtml: fixHtml(p.descHtml) }; }).sort((a, b) => b.id - a.id);
 export const categories = (categoriesRaw as Category[]).map((c) => ({ ...c, descHtml: fixHtml(c.descHtml) }));
 export interface Post { id: number; date: string; modified: string; slug: string; url: string; title: string; excerpt: string; image: { src: string; w: number; h: number; alt: string; original: string } | null; html: string }
 // Wpisy bloga (scripts/fetch-posts.mjs). Adresy jak w obecnym sklepie: /<slug>/.
 export const posts = (postsRaw as Post[]).map((p) => ({ ...p, html: fixHtml(p.html) })).sort((a, b) => b.date.localeCompare(a.date));
 export const postPath = (p: { slug: string }) => p.slug;
-export const pages = Object.fromEntries(Object.entries(pagesRaw as Record<string, { title: string; html: string; seoDesc: string }>).map(([k, v]) => { const o = pageOverrides[k] || {}; return [k, { ...v, ...o, html: fixHtml(o.html ?? v.html) }]; }));
+export const pages = Object.fromEntries(Object.entries(pagesRaw as Record<string, { title: string; html: string; seoDesc: string }>).map(([k, v]) => { const o = pageOverrides[k] || {}; return [k, { ...v, ...o, html: withPhone(fixHtml(o.html ?? v.html)), seoDesc: withPhone(o.seoDesc ?? v.seoDesc) }]; }));
+// Jeden numer w całym serwisie: company.phone (strony ze sklepu miały prywatny numer Daniela wpisany na sztywno).
+function withPhone(html = ''): string {
+  return html.replace(/\+48[\s\u00a0]?696[\s\u00a0]?943[\s\u00a0]?756/g, company.phone).replaceAll('{{TEL}}', company.phone.replace(/[^\d+]/g, '')).replaceAll('{{PHONE}}', company.phone);
+}
 export const meta = metaRaw as { fixture?: boolean; fetchedAt?: string };
 export const isPreview = import.meta.env.PREVIEW === '1' || process.env.PREVIEW === '1';
 // Wersja robocza na hostingu (Render/Netlify): zwykłe adresy, ale noindex i pasek „Prototyp”.
