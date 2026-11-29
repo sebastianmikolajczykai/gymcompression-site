@@ -32,7 +32,7 @@ export const collections: Collection[] = [
     h1: 'Odzież kompresyjna',
     title: 'Odzież kompresyjna męska i damska | Gym Compression',
     desc: 'Odzież kompresyjna Gym Compression: zestawy, rashguardy, legginsy, spodenki i bluzy na siłownię, crossfit i sporty walki. Sprawdź ofertę.',
-    woo: ['odziez-kompresyjna', 'odziez-meska', 'odziez-damska'],
+    woo: ['odziez-kompresyjna', 'odziez-meska', 'odziez-damska', 'odziez-dziecieca'],
     old: ['/shop/', '/product-category/odziez-kompresyjna/'],
     intro: 'Zestawy, rashguardy, legginsy, spodenki i bluzy kompresyjne Gym Compression.',
   },
@@ -185,6 +185,18 @@ export const collections: Collection[] = [
     parent: 'odziez-kompresyjna-damska',
     intro: 'Legginsy, koszulki, longsleeve’y, topy i bluzy do skompletowania po swojemu.',
   },
+  // Zestaw dziecięcy 5w1 Spartan z aukcji Allegro Daniela (29.11.2026). Kategorii nie ma w obecnym sklepie, więc bez starych adresów.
+  {
+    path: 'odziez-kompresyjna-dziecieca',
+    name: 'Dzieci',
+    h1: 'Odzież kompresyjna dla dzieci',
+    title: 'Zestaw kompresyjny dla dzieci na WF i trening | Gym Compression',
+    desc: 'Dziecięca odzież kompresyjna Gym Compression: zestaw 5w1 Spartan na WF, piłkę nożną i bieganie. Rozmiary S–XL dla dzieci 132–164 cm.',
+    woo: ['odziez-dziecieca'],
+    old: [],
+    ownSeo: true,
+    intro: 'Komplety sportowe dla dzieci na WF, trening piłkarski i bieganie. Rozmiar dobierzesz po wzroście i wadze dziecka.',
+  },
 ];
 
 export const byPath = (p: string) => collections.find((c) => c.path === p);
@@ -194,6 +206,7 @@ export const byPath = (p: string) => collections.find((c) => c.path === p);
 export const mainNav = [
   { label: 'Mężczyźni', path: 'odziez-kompresyjna-meska', children: ['zestawy-kompresyjne', 'zestawy-kompresyjne/spartan', 'rashguardy', 'legginsy-kompresyjne', 'spodenki-kompresyjne', 'bluzy-kompresyjne'] },
   { label: 'Kobiety', path: 'odziez-kompresyjna-damska', children: ['odziez-kompresyjna-damska/zestawy', 'odziez-kompresyjna-damska/pojedyncze'] },
+  { label: 'Dzieci', path: 'odziez-kompresyjna-dziecieca' },
   { label: 'Zestawy', path: 'zestawy-kompresyjne', children: ['zestawy-kompresyjne/2w1', 'zestawy-kompresyjne/3w1', 'zestawy-kompresyjne/4w1', 'zestawy-kompresyjne/5w1', 'zestawy-kompresyjne/7w1', 'zestawy-kompresyjne/spartan'] },
   { label: 'Rashguardy', path: 'rashguardy', children: ['rashguardy/krotki-rekaw', 'rashguardy/dlugi-rekaw'] },
   { label: 'Legginsy', path: 'legginsy-kompresyjne' },

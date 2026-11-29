@@ -18,6 +18,8 @@ export interface Product {
   oldUrl: string; images: Img[]; fixture?: boolean;
   // Najniższa cena z 30 dni przed obniżką (dyrektywa Omnibus). Bez niej nie pokazujemy promocji.
   lowest30?: number;
+  // Odzież dziecięca: osobna tabela rozmiarów (wzrost i waga dziecka) zamiast męskiej, plus grafika z wymiarami ubrań.
+  kids?: boolean; sizeImage?: Img;
 }
 export interface Category { slug: string; name: string; descHtml: string; seoTitle: string; seoDesc: string; oldUrl: string }
 

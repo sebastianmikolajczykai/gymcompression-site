@@ -5,6 +5,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import SizeAdvisor from '../../components/SizeAdvisor.astro';
 import Shipping from '../../components/Shipping.astro';
 import SizeTable from '../../components/SizeTable.astro';
+import KidsSizeTable from '../../components/KidsSizeTable.astro';
 import { products, type Product, primaryCollection, trail, href as hrefPl, pln as plnPl, kind, imgSrc, srcset, productPath, inCollection, line, pages, promo, design, sameDesign } from '../../lib/shop';
 import { langOf, t, tf, plural, pname, lp } from '../../i18n';
 import { breadcrumbLd, productLd, faqLd } from '../../lib/schema';
@@ -72,14 +73,16 @@ const ogImage = p.images[0]?.original;
 
         <form class="buy__form" data-buy data-id={p.id} data-name={p.name} data-price={p.price} data-img={imgSrc(p.images[0].base, 480)} data-url={href(path)}>
           <fieldset class="sizes">
-            <legend><span class="buy__label">{t(L, 'Rozmiar')}</span> <button type="button" class="linkbtn" data-open-sa>{t(L, 'Nie znasz rozmiaru?')}</button></legend>
+            <legend><span class="buy__label">{t(L, 'Rozmiar')}</span> {p0.kids ? <a class="linkbtn" href="#rozmiary" data-open-sizes>{t(L, 'Jak dobrać rozmiar dla dziecka?')}</a> : <button type="button" class="linkbtn" data-open-sa>{t(L, 'Nie znasz rozmiaru?')}</button>}</legend>
             <div class="sizes__grid">
               {p.sizes.map((s) => <label class="size"><input type="radio" name="size" value={s} required /><span>{s}</span></label>)}
             </div>
           </fieldset>
-          <div class="sa-box" data-sa-box hidden>
-            <SizeAdvisor id={`pdp-${p.id}`} available={p.sizes} />
-          </div>
+          {!p0.kids && (
+            <div class="sa-box" data-sa-box hidden>
+              <SizeAdvisor id={`pdp-${p.id}`} available={p.sizes} />
+            </div>
+          )}
           <p class="buy__err" data-err hidden>{t(L, 'Wybierz rozmiar.')}</p>
           <button class="btn btn--block" type="submit" disabled={!p.inStock}>{p.inStock ? t(L, 'Dodaj do koszyka') : t(L, 'Chwilowo niedostępny')}</button>
           <p class="buy__ok" data-ok hidden role="status">{t(L, 'Dodano do koszyka.')} <a href={href('koszyk')}>{t(L, 'Przejdź do koszyka')}</a></p>
@@ -105,9 +108,24 @@ const ogImage = p.images[0]?.original;
     {p.spec.length > 0 && (
       <details><summary><h2>{t(L, 'Specyfikacja')}</h2></summary><ul class="spec">{p.spec.map((s) => { const [k, ...v] = s.split(':'); return v.length ? <li><span class="spec__k">{k}</span><span>{v.join(':').trim()}</span></li> : <li class="spec__plain">{s}</li>; })}</ul></details>
     )}
-    <details><summary><h2>{t(L, 'Tabela rozmiarów')}</h2></summary>
-      <div class="details__body"><SizeTable /><p class="note">{t(L, 'A: wzrost, B: obwód klatki piersiowej. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')} <a href={href('tabela-rozmiarow')}>{t(L, 'Jak się zmierzyć')}</a></p></div>
-    </details>
+    {p0.kids ? (
+      <details id="rozmiary"><summary><h2>{t(L, 'Tabela rozmiarów')}</h2></summary>
+        <div class="details__body">
+          <KidsSizeTable />
+          <p class="note">{t(L, 'Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Zakresy uwzględniają zapas na wzrost, a materiał jest elastyczny. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')}</p>
+          {p0.sizeImage && (
+            <figure class="kids-dims">
+              <img src={imgSrc(p0.sizeImage.base, 960)} srcset={srcset(p0.sizeImage.base)} sizes="(max-width: 900px) 100vw, 640px" width={p0.sizeImage.w} height={p0.sizeImage.h} alt={L === 'pl' ? p0.sizeImage.alt : t(L, 'Wymiary ubrań w rozmiarach S–XL')} loading="lazy" decoding="async" />
+              <figcaption class="note">{t(L, 'Wymiary ubrań w centymetrach, mierzone na płasko, bez rozciągania materiału. Dla szortów w rozmiarze XL producent nie podał wymiarów.')}</figcaption>
+            </figure>
+          )}
+        </div>
+      </details>
+    ) : (
+      <details><summary><h2>{t(L, 'Tabela rozmiarów')}</h2></summary>
+        <div class="details__body"><SizeTable /><p class="note">{t(L, 'A: wzrost, B: obwód klatki piersiowej. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')} <a href={href('tabela-rozmiarow')}>{t(L, 'Jak się zmierzyć')}</a></p></div>
+      </details>
+    )}
     {p.faq.length > 0 && (
       <details><summary><h2>{t(L, 'Najczęstsze pytania')}</h2></summary><dl class="faq">{p.faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl></details>
     )}
@@ -229,13 +247,21 @@ const ogImage = p.images[0]?.original;
     .gallery__thumbs a.on { border-color: var(--ink); }
     .spec li { grid-template-columns: 1fr; gap: .2rem; }
   }
+  .kids-dims { margin: var(--s-5) 0 0; max-width: 40rem; }
+  .kids-dims img { width: 100%; height: auto; border-radius: 4px; background: var(--paper); }
+  .kids-dims figcaption { margin-top: var(--s-2); }
+  #rozmiary { scroll-margin-top: 5rem; }
   @media (min-width: 901px) { .sticky-buy { display: none !important; } }
 </style>
 <script is:inline>
   (function () {
     var form = document.querySelector('[data-buy]'); if (!form) return;
     var err = form.querySelector('[data-err]'), ok = form.querySelector('[data-ok]'), box = form.querySelector('[data-sa-box]');
-    form.querySelector('[data-open-sa]').addEventListener('click', function () { box.hidden = !box.hidden; if (!box.hidden) box.querySelector('input').focus(); });
+    var openSa = form.querySelector('[data-open-sa]');
+    if (openSa && box) openSa.addEventListener('click', function () { box.hidden = !box.hidden; if (!box.hidden) box.querySelector('input').focus(); });
+    // Odzież dziecięca: link otwiera tabelę rozmiarów dla dzieci
+    var openSizes = form.querySelector('[data-open-sizes]'), sizesBox = document.getElementById('rozmiary');
+    if (openSizes && sizesBox) openSizes.addEventListener('click', function () { sizesBox.open = true; });
     document.addEventListener('gc:size', function (e) {
       var r = form.querySelector('input[name=size][value="' + e.detail + '"]');
       if (r) { r.checked = true; var l = r.closest('.size'); l.classList.add('flash'); setTimeout(function () { l.classList.remove('flash'); }, 1200); }
