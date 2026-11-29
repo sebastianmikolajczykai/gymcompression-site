@@ -1,0 +1,19 @@
+---
+// Odzież damska Noir Fit (S–XL): w danych sklepu i Allegro nie ma damskiej tabeli rozmiarów
+// (aukcja Allegro ma podpiętą tabelę M–XXL, która nie pasuje do S–XL). Do czasu otrzymania tabeli od Michała
+// nie liczymy rozmiaru z siatki męskiej, tylko zapraszamy do kontaktu (plan 29.11.2026).
+import { company } from '../data/catalog';
+import { langOf, t } from '../i18n';
+const L = langOf(Astro.url.pathname);
+const tel = company.phone.replace(/[^\d+]/g, '');
+---
+<div class="wsn">
+  <p><strong>{t(L, 'Tabelę rozmiarów damskich właśnie przygotowujemy.')}</strong> {t(L, 'Rozmiary od S do XL. Napisz lub zadzwoń, a pomożemy dobrać rozmiar do Twojego wzrostu i sylwetki.')}</p>
+  <p class="wsn__c"><a class="mono" href={`tel:${tel}`}>{company.phone}</a><a href={`mailto:${company.email}`}>{company.email}</a></p>
+</div>
+<style>
+  .wsn { display: grid; gap: .4rem; padding: var(--s-4); border: 1px solid var(--line); border-radius: 12px; background: var(--paper); font-size: var(--t-sm); color: var(--graphite); }
+  .wsn strong { color: var(--ink); }
+  .wsn a { font-weight: 600; }
+  .wsn__c { display: flex; flex-wrap: wrap; gap: .25rem var(--s-4); }
+</style>

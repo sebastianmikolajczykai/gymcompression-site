@@ -49,3 +49,24 @@ export const productOverrides: Record<string, { short?: string; seoTitle?: strin
   'rashguard-z-krotkim-rekawem-gym-compression-shadow-matrix': {"seoTitle": "Rashguard z krótkim rękawem Shadow Matrix | Gym Compression"},
   'spodenki-z-legginsami-gym-compression': {"seoTitle": "Spodenki męskie z legginsami kompresyjnymi | Gym Compression"},
 };
+
+// Strony informacyjne: poprawki treści pobranej ze sklepu (fetch-data.mjs nadpisuje pages.json).
+// - wysylka-i-dostawa: przy pobieraniu zgubiły się logotypy InPost/DPD, więc zostały same „– do godziny 15:30 / 13:30”.
+//   Godziny potwierdzone przez Sebastiana 29.11.2026 (tak jak w sklepie): InPost do 13:30, DPD do 15:30. Tekst zwykłymi zdaniami (uwaga Michała).
+export const pageOverrides: Record<string, { title?: string; html?: string; seoDesc?: string }> = {
+  'wysylka-i-dostawa': {
+    title: 'Wysyłka i dostawa: koszty i czas realizacji',
+    html: `<p>Wysyłamy na terenie całej Polski przez InPost i DPD.</p>
+<h4>InPost</h4>
+<ul><li>Paczkomat: <strong>0 zł</strong></li><li>Kurier: <strong>9,99 zł</strong></li><li>Za pobraniem: <strong>14,99 zł</strong></li></ul>
+<h4>DPD</h4>
+<ul><li>Punkt odbioru: <strong>0 zł</strong></li><li>Kurier: <strong>9,99 zł</strong></li><li>Za pobraniem: <strong>14,99 zł</strong></li></ul>
+<hr>
+<h4>Wysyłka tego samego dnia</h4>
+<p>Wysyłamy tego samego dnia roboczego, jeśli złożysz i opłacisz zamówienie do <strong>13:30</strong> przy dostawie InPost albo do <strong>15:30</strong> przy dostawie DPD. Zamówienia złożone później wysyłamy następnego dnia roboczego.</p>
+<hr>
+<h4>Czas dostawy</h4>
+<p>Paczki docierają zazwyczaj w ciągu jednego lub dwóch dni roboczych od nadania. W okresach większego ruchu, na przykład w czasie promocji i przed świętami, dostawa może potrwać dłużej.</p>`,
+    seoDesc: 'Wysyłka InPost i DPD na terenie Polski, do Paczkomatu i punktu DPD za darmo. Wysyłamy tego samego dnia przy zamówieniu do 13:30 (InPost) lub 15:30 (DPD).',
+  },
+};

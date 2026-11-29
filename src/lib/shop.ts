@@ -4,7 +4,7 @@ import postsRaw from '../data/posts.json';
 import pagesRaw from '../data/pages.json';
 import metaRaw from '../data/meta.json';
 import { collections, type Collection } from '../data/catalog';
-import { productOverrides } from '../data/overrides';
+import { productOverrides, pageOverrides } from '../data/overrides';
 // Zdjęcia na białym tle z aukcji Allegro Daniela (konto Sportodziez_GC), zgoda Michała 25.11.2026. Pierwsze w galerii, stare zostają dalej.
 import allegroImagesRaw from '../data/allegro-images.json';
 // Damska linia Noir Fit z aukcji Allegro Daniela (dane i zdjęcia zweryfikowane przez Sebastiana 26.11.2026). Nie ma ich w obecnym sklepie, więc bez oldUrl.
@@ -59,7 +59,7 @@ export interface Post { id: number; date: string; modified: string; slug: string
 // Wpisy bloga (scripts/fetch-posts.mjs). Adresy jak w obecnym sklepie: /<slug>/.
 export const posts = (postsRaw as Post[]).map((p) => ({ ...p, html: fixHtml(p.html) })).sort((a, b) => b.date.localeCompare(a.date));
 export const postPath = (p: { slug: string }) => p.slug;
-export const pages = Object.fromEntries(Object.entries(pagesRaw as Record<string, { title: string; html: string; seoDesc: string }>).map(([k, v]) => [k, { ...v, html: fixHtml(v.html) }]));
+export const pages = Object.fromEntries(Object.entries(pagesRaw as Record<string, { title: string; html: string; seoDesc: string }>).map(([k, v]) => { const o = pageOverrides[k] || {}; return [k, { ...v, ...o, html: fixHtml(o.html ?? v.html) }]; }));
 export const meta = metaRaw as { fixture?: boolean; fetchedAt?: string };
 export const isPreview = import.meta.env.PREVIEW === '1' || process.env.PREVIEW === '1';
 // Wersja robocza na hostingu (Render/Netlify): zwykłe adresy, ale noindex i pasek „Prototyp”.

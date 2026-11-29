@@ -6,6 +6,8 @@ import SizeAdvisor from '../../components/SizeAdvisor.astro';
 import Shipping from '../../components/Shipping.astro';
 import SizeTable from '../../components/SizeTable.astro';
 import KidsSizeTable from '../../components/KidsSizeTable.astro';
+import KidsSizeAdvisor from '../../components/KidsSizeAdvisor.astro';
+import WomenSizeNote from '../../components/WomenSizeNote.astro';
 import { products, type Product, primaryCollection, trail, href as hrefPl, pln as plnPl, kind, imgSrc, srcset, productPath, inCollection, line, pages, promo, design, sameDesign } from '../../lib/shop';
 import { langOf, t, tf, plural, pname, lp } from '../../i18n';
 import { breadcrumbLd, productLd, faqLd } from '../../lib/schema';
@@ -37,6 +39,8 @@ if (p.faq.length) jsonld.push(faqLd(p.faq));
 const shipping = L === 'pl' ? pages['wysylka-i-dostawa'] : undefined;
 const returns = L === 'pl' ? pages['refund_returns'] : undefined;
 const ogImage = p.images[0]?.original;
+// Odzież damska: brak damskiej tabeli rozmiarów, więc bez kalkulatora z siatki męskiej (plan 29.11.2026).
+const women = !p0.kids && p0.categories.includes('odziez-damska');
 ---
 <Base title={title} description={description} path={path} jsonld={jsonld} ogType="product" image={ogImage}>
   <Breadcrumbs items={crumbs} />
@@ -73,16 +77,19 @@ const ogImage = p.images[0]?.original;
 
         <form class="buy__form" data-buy data-id={p.id} data-name={p.name} data-price={p.price} data-img={imgSrc(p.images[0].base, 480)} data-url={href(path)}>
           <fieldset class="sizes">
-            <legend><span class="buy__label">{t(L, 'Rozmiar')}</span> {p0.kids ? <a class="linkbtn" href="#rozmiary" data-open-sizes>{t(L, 'Jak dobrać rozmiar dla dziecka?')}</a> : <button type="button" class="linkbtn" data-open-sa>{t(L, 'Nie znasz rozmiaru?')}</button>}</legend>
+            <legend><span class="buy__label">{t(L, 'Rozmiar')}</span> <button type="button" class="linkbtn" data-open-sa>{p0.kids ? t(L, 'Jak dobrać rozmiar dla dziecka?') : t(L, 'Nie znasz rozmiaru?')}</button></legend>
             <div class="sizes__grid">
               {p.sizes.map((s) => <label class="size"><input type="radio" name="size" value={s} required /><span>{s}</span></label>)}
             </div>
           </fieldset>
-          {!p0.kids && (
-            <div class="sa-box" data-sa-box hidden>
-              <SizeAdvisor id={`pdp-${p.id}`} available={p.sizes} />
-            </div>
-          )}
+          <div class="sa-box" data-sa-box hidden>
+            {p0.kids ? (
+              <>
+                <KidsSizeAdvisor id={`pdp-${p.id}`} available={p.sizes} />
+                <a class="linkbtn sa-box__more" href="#rozmiary" data-open-sizes>{t(L, 'Tabela rozmiarów dla dzieci')}</a>
+              </>
+            ) : women ? <WomenSizeNote /> : <SizeAdvisor id={`pdp-${p.id}`} available={p.sizes} />}
+          </div>
           <p class="buy__err" data-err hidden>{t(L, 'Wybierz rozmiar.')}</p>
           <button class="btn btn--block" type="submit" disabled={!p.inStock}>{p.inStock ? t(L, 'Dodaj do koszyka') : t(L, 'Chwilowo niedostępny')}</button>
           <p class="buy__ok" data-ok hidden role="status">{t(L, 'Dodano do koszyka.')} <a href={href('koszyk')}>{t(L, 'Przejdź do koszyka')}</a></p>
@@ -123,7 +130,7 @@ const ogImage = p.images[0]?.original;
       </details>
     ) : (
       <details><summary><h2>{t(L, 'Tabela rozmiarów')}</h2></summary>
-        <div class="details__body"><SizeTable /><p class="note">{t(L, 'A: wzrost, B: obwód klatki piersiowej. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')} <a href={href('tabela-rozmiarow')}>{t(L, 'Jak się zmierzyć')}</a></p></div>
+        {women ? <div class="details__body"><WomenSizeNote /></div> : <div class="details__body"><SizeTable /><p class="note">{t(L, 'A: wzrost, B: obwód klatki piersiowej. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')} <a href={href('tabela-rozmiarow')}>{t(L, 'Jak się zmierzyć')}</a></p></div>}
       </details>
     )}
     {p.faq.length > 0 && (
@@ -251,6 +258,7 @@ const ogImage = p.images[0]?.original;
   .kids-dims img { width: 100%; height: auto; border-radius: 4px; background: var(--paper); }
   .kids-dims figcaption { margin-top: var(--s-2); }
   #rozmiary { scroll-margin-top: 5rem; }
+  .sa-box__more { display: inline-block; margin-top: var(--s-3); }
   @media (min-width: 901px) { .sticky-buy { display: none !important; } }
 </style>
 <script is:inline>
@@ -258,8 +266,8 @@ const ogImage = p.images[0]?.original;
     var form = document.querySelector('[data-buy]'); if (!form) return;
     var err = form.querySelector('[data-err]'), ok = form.querySelector('[data-ok]'), box = form.querySelector('[data-sa-box]');
     var openSa = form.querySelector('[data-open-sa]');
-    if (openSa && box) openSa.addEventListener('click', function () { box.hidden = !box.hidden; if (!box.hidden) box.querySelector('input').focus(); });
-    // Odzież dziecięca: link otwiera tabelę rozmiarów dla dzieci
+    if (openSa && box) openSa.addEventListener('click', function () { box.hidden = !box.hidden; var i = box.querySelector('input'); if (!box.hidden && i) i.focus(); });
+    // Odzież dziecięca: link pod kalkulatorem otwiera tabelę rozmiarów dla dzieci
     var openSizes = form.querySelector('[data-open-sizes]'), sizesBox = document.getElementById('rozmiary');
     if (openSizes && sizesBox) openSizes.addEventListener('click', function () { sizesBox.open = true; });
     document.addEventListener('gc:size', function (e) {

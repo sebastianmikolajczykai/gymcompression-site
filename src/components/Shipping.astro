@@ -11,7 +11,7 @@ const { compact = false } = Astro.props as { compact?: boolean };
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>
     <strong>{t(L, 'Darmowa dostawa do Paczkomatu InPost i punktu DPD')}</strong>
   </p>
-  <p class="ship__sub">{t(L, 'Wysyłka nawet tego samego dnia roboczego.')} <a href={hrefPl('wysylka-i-dostawa')} hreflang="pl">{t(L, 'Szczegóły')}</a></p>
+  <p class="ship__sub">{t(L, 'Wysyłka tego samego dnia przy zamówieniu do 13:30 (InPost) lub 15:30 (DPD).')} <a href={hrefPl('wysylka-i-dostawa')} hreflang="pl">{t(L, 'Szczegóły')}</a></p>
   {!compact && (
     <ul class="ship__list">
       {shipping.map((s) => <li><span>{t(L, s.name)}</span>{s.price === 0 ? <span class="ship__free">{t(L, 'za darmo')}</span> : <span class="mono">{pln(s.price, L)}</span>}</li>)}

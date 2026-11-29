@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import SizeAdvisor from '../components/SizeAdvisor.astro';
+import SizeFinder from '../components/SizeFinder.astro';
+import KidsSizeTable from '../components/KidsSizeTable.astro';
+import WomenSizeNote from '../components/WomenSizeNote.astro';
 import SizeTable from '../components/SizeTable.astro';
 import { heights, weights, matrix } from '../data/sizes';
 import { company } from '../data/catalog';
@@ -23,9 +25,10 @@ const shade: Record<string, string> = { M: '#dfe6fb', L: '#b6c6f6', XL: '#7d98ee
 
     <section class="sg__card" aria-labelledby="calc-h">
       <h2 id="calc-h">{t(L, 'Kalkulator rozmiaru')}</h2>
-      <SizeAdvisor id="sg-sa" />
+      <SizeFinder id="sg-sf" />
     </section>
 
+    <div class="sg__men" data-sf-panel="men">
     <section aria-labelledby="t-h" class="sg__block">
       <h2 id="t-h">{t(L, 'Wymiary')}</h2>
       <div class="sg__cols">
@@ -63,7 +66,20 @@ const shade: Record<string, string> = { M: '#dfe6fb', L: '#b6c6f6', XL: '#7d98ee
       </div>
     </section>
 
-    <p class="note">{t(L, 'Masz wymiary między rozmiarami? Mniejszy rozmiar da mocniejszą kompresję, większy więcej swobody. W razie wątpliwości zadzwoń:')} <span class="mono">{company.phone}</span>.</p>
+    </div>
+
+    <section aria-labelledby="k-h" class="sg__block" data-sf-panel="kids" hidden>
+      <h2 id="k-h">{t(L, 'Tabela rozmiarów dla dzieci')}</h2>
+      <p class="note">{t(L, 'Zestaw dziecięcy 5w1 Spartan. Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Gdy wzrost i waga wskazują różne rozmiary, wybierz większy.')}</p>
+      <KidsSizeTable />
+    </section>
+
+    <section aria-labelledby="w-h" class="sg__block" data-sf-panel="women" hidden>
+      <h2 id="w-h">{t(L, 'Odzież damska')}</h2>
+      <WomenSizeNote />
+    </section>
+
+    <p class="note" data-sf-panel="men">{t(L, 'Masz wymiary między rozmiarami? Mniejszy rozmiar da mocniejszą kompresję, większy więcej swobody. W razie wątpliwości zadzwoń:')} <span class="mono">{company.phone}</span>.</p>
   </div>
 </Base>
 <style>
@@ -72,6 +88,8 @@ const shade: Record<string, string> = { M: '#dfe6fb', L: '#b6c6f6', XL: '#7d98ee
   .sg__head p { font-size: var(--t-lg); color: var(--graphite); }
   .sg__card { display: grid; gap: var(--s-4); padding: var(--s-5); background: var(--chalk); border-radius: 14px; max-width: 760px; }
   .sg__block { display: grid; gap: var(--s-4); }
+  .sg__men { display: grid; gap: var(--s-7); }
+  .sg__men[hidden], .sg__block[hidden] { display: none; }
   .sg__cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s-7); align-items: start; }
   .measure { margin: 0; display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--s-4); align-items: center; }
   .measure figcaption { display: grid; gap: var(--s-3); font-size: var(--t-sm); }

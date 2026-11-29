@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
-import SizeAdvisor from '../components/SizeAdvisor.astro';
+import SizeFinder from '../components/SizeFinder.astro';
+import KidsSizeTable from '../components/KidsSizeTable.astro';
 import SizeTable from '../components/SizeTable.astro';
 import SetCompare from '../components/SetCompare.astro';
 import { byPath, company } from '../data/catalog';
@@ -144,11 +145,12 @@ const latestPosts = L === 'pl' ? posts.slice(0, 3) : [];
       <div class="fit__copy">
         <p class="eyebrow">{t(L, 'Dobór rozmiaru')}</p>
         <h2 id="size-h">{t(L, 'Kompresja działa, gdy rozmiar się zgadza')}</h2>
-        <p>{t(L, 'Za luźna odzież nie wspiera mięśni, za ciasna ogranicza ruch. Wpisz wzrost i wagę, a pokażemy rozmiar z tabeli dopasowania Gym Compression i rekomendację sprzedawcy.')}</p>
-        <SizeAdvisor id="home-sa" />
+        <p>{t(L, 'Za luźna odzież nie wspiera mięśni, za ciasna ogranicza ruch. Wybierz, dla kogo dobierasz rozmiar, i wpisz wzrost oraz wagę.')}</p>
+        <SizeFinder id="home-sf" />
       </div>
       <div class="fit__table">
-        <SizeTable />
+        <div data-sf-panel="men"><SizeTable /></div>
+        <div data-sf-panel="kids" hidden><KidsSizeTable /></div>
         <a class="link-arrow" href={href('tabela-rozmiarow')}>{t(L, 'Pełna tabela i instrukcja pomiaru')}</a>
       </div>
     </div>
