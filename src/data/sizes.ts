@@ -22,3 +22,11 @@ export const matrix = [
   ['XXL', 'XXL', 'XXL', 'XXL', 'XXL', 'XXL', 'XXL', 'XXL', 'XXL', 'XXL', '3XL', '3XL', '3XL'],
   ['3XL', '3XL', '3XL', '3XL', '3XL', '3XL', '3XL', '3XL', '3XL', '3XL', '3XL', '3XL', '3XL'],
 ];
+
+// Zestaw dziecięcy 5w1 Spartan: tabela doboru z opisu aukcji Allegro Daniela (29.11.2026). Wiek orientacyjny, decyduje wzrost i waga.
+export const kidsSizeTable = [
+  { size: 'S', age: '7+', height: '132–140', weight: '25–30' },
+  { size: 'M', age: '8+', height: '140–146', weight: '30–35' },
+  { size: 'L', age: '9+', height: '146–152', weight: '35–40' },
+  { size: 'XL', age: '10+', height: '152–164', weight: 'ok. 40–45' },
+];

@@ -80,7 +80,7 @@ export function pname(lang: Lang, name: string): string {
   // Skład w nawiasie, np. „(bluza, top, legginsy)” w damskich zestawach Noir Fit
   const PART: Record<string, [string, string]> = { bluza: ['hoodie', 'худі'], longsleeve: ['long sleeve', 'лонгслів'], legginsy: ['leggings', 'легінси'], koszulka: ['T-shirt', 'футболка'], top: ['top', 'топ'] };
   out = out.replace(/\(([^)]+)\)/, (_, inner: string) => '(' + inner.split(/\s*,\s*/).map((w) => PART[w.toLowerCase()]?.[lang === 'en' ? 0 : 1] ?? w).join(', ') + ')');
-  return out.replace(/\bmęski\b/i, lang === 'en' ? "men's" : 'чоловічий').replace(/\bdamski\b/i, lang === 'en' ? "women's" : 'жіночий');
+  return out.replace(/\bmęski\b/i, lang === 'en' ? "men's" : 'чоловічий').replace(/\bdamski\b/i, lang === 'en' ? "women's" : 'жіночий').replace(/\bdziecięcy\b/i, lang === 'en' ? 'for kids' : 'дитячий');
 }
 // Ścieżka kanoniczna z prefiksem języka (bez ukośników), do schema.org i hreflang.
 export const lp = (lang: Lang, path: string) => (lang === 'pl' ? path : path ? `${lang}/${path}` : lang);

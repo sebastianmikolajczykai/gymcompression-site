@@ -5,7 +5,7 @@ import { langOf, t } from '../i18n';
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
 const plOnly = L !== 'pl' ? ` (${t(L, 'po polsku')})` : '';
-const shop = ['odziez-kompresyjna-meska', 'odziez-kompresyjna-damska', 'zestawy-kompresyjne', 'zestawy-kompresyjne/spartan', 'rashguardy', 'legginsy-kompresyjne', 'spodenki-kompresyjne', 'bluzy-kompresyjne'].map((p) => collections.find((c) => c.path === p)!);
+const shop = ['odziez-kompresyjna-meska', 'odziez-kompresyjna-damska', 'odziez-kompresyjna-dziecieca', 'zestawy-kompresyjne', 'zestawy-kompresyjne/spartan', 'rashguardy', 'legginsy-kompresyjne', 'spodenki-kompresyjne', 'bluzy-kompresyjne'].map((p) => collections.find((c) => c.path === p)!);
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
