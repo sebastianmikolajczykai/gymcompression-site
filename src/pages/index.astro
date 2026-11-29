@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import SizeFinder from '../components/SizeFinder.astro';
 import KidsSizeTable from '../components/KidsSizeTable.astro';
+import WomenSizeTable from '../components/WomenSizeTable.astro';
 import SizeTable from '../components/SizeTable.astro';
 import SetCompare from '../components/SetCompare.astro';
 import { byPath, company } from '../data/catalog';
@@ -150,6 +151,7 @@ const latestPosts = L === 'pl' ? posts.slice(0, 3) : [];
       </div>
       <div class="fit__table">
         <div data-sf-panel="men"><SizeTable /></div>
+        <div data-sf-panel="women" hidden><WomenSizeTable garments={false} /></div>
         <div data-sf-panel="kids" hidden><KidsSizeTable /></div>
         <a class="link-arrow" href={href('tabela-rozmiarow')}>{t(L, 'Pełna tabela i instrukcja pomiaru')}</a>
       </div>

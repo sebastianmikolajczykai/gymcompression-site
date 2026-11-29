@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SizeFinder from '../components/SizeFinder.astro';
 import KidsSizeTable from '../components/KidsSizeTable.astro';
-import WomenSizeNote from '../components/WomenSizeNote.astro';
+import WomenSizeTable from '../components/WomenSizeTable.astro';
 import SizeTable from '../components/SizeTable.astro';
 import { heights, weights, matrix } from '../data/sizes';
 import { company } from '../data/catalog';
@@ -75,8 +75,9 @@ const shade: Record<string, string> = { M: '#dfe6fb', L: '#b6c6f6', XL: '#7d98ee
     </section>
 
     <section aria-labelledby="w-h" class="sg__block" data-sf-panel="women" hidden>
-      <h2 id="w-h">{t(L, 'Odzież damska')}</h2>
-      <WomenSizeNote />
+      <h2 id="w-h">{t(L, 'Tabela rozmiarów damskich')}</h2>
+      <p class="note">{t(L, 'Odzież damska Noir Fit, rozmiary S–XL. Zmierz się taśmą krawiecką: pod biustem tuż pod biustem, talię w najwęższym miejscu, biodra w najszerszym. Gdy pomiary wskazują różne rozmiary, przy zestawach wybierz większy.')}</p>
+      <WomenSizeTable />
     </section>
 
     <p class="note" data-sf-panel="men">{t(L, 'Masz wymiary między rozmiarami? Mniejszy rozmiar da mocniejszą kompresję, większy więcej swobody. W razie wątpliwości zadzwoń:')} <span class="mono">{company.phone}</span>.</p>

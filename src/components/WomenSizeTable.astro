@@ -1,0 +1,39 @@
+---
+// Tabele rozmiarów damskich Noir Fit: wymiary ciała (kalkulator) i wymiary ubrań (grafika sklepu).
+import { womenBodyTable, womenGarments } from '../data/sizes';
+import { langOf, t } from '../i18n';
+const L = langOf(Astro.url.pathname);
+const { garments = true } = Astro.props as { garments?: boolean };
+const r = (a: number[]) => `${a[0]}–${a[1]}`;
+---
+<div class="table-scroll">
+  <table class="size-table">
+    <caption class="sr-only">{t(L, 'Tabela rozmiarów damskich')}</caption>
+    <thead><tr><th scope="col">{t(L, 'Rozmiar')}</th><th scope="col">{t(L, 'Pod biustem (cm)')}</th><th scope="col">{t(L, 'Talia (cm)')}</th><th scope="col">{t(L, 'Biodra (cm)')}</th></tr></thead>
+    <tbody>{womenBodyTable.map((x) => <tr><th scope="row">{x.size}</th><td>{r(x.underbust)}</td><td>{r(x.waist)}</td><td>{r(x.hips)}</td></tr>)}</tbody>
+  </table>
+</div>
+{garments && (
+  <details class="wst">
+    <summary>{t(L, 'Wymiary ubrań Noir Fit (cm, mierzone na płasko)')}</summary>
+    <div class="wst__grid">
+      {womenGarments.map((g) => (
+        <div class="table-scroll">
+          <table class="size-table">
+            <caption>{t(L, g.item)}</caption>
+            <thead><tr><th scope="col">{t(L, 'Rozmiar')}</th>{g.cols.map((c) => <th scope="col">{t(L, c)}</th>)}</tr></thead>
+            <tbody>{Object.entries(g.rows).map(([s, v]) => <tr><th scope="row">{s}</th>{(v as readonly (string | number)[]).map((x) => <td>{x}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+    <p class="note">{t(L, 'Szerokość mierzona na płasko: pomnóż przez 2, aby uzyskać obwód ubrania. Materiał rozciąga się o 10–20%.')}</p>
+  </details>
+)}
+<style>
+  .wst { margin-top: var(--s-4); }
+  .wst summary { cursor: pointer; font-weight: 600; }
+  .wst__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--s-4); margin-top: var(--s-4); }
+  .wst caption { text-align: left; font-weight: 700; padding-bottom: .4rem; }
+  .wst .note { margin-top: var(--s-3); font-size: var(--t-sm); color: var(--muted); }
+</style>

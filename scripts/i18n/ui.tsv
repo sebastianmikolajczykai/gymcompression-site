@@ -277,3 +277,34 @@ Dla kogo dobierasz rozmiar?	Who are you choosing a size for?	Для кого в�
 Za luźna odzież nie wspiera mięśni, za ciasna ogranicza ruch. Wybierz, dla kogo dobierasz rozmiar, i wpisz wzrost oraz wagę.	Clothing that is too loose does not support your muscles, and too tight restricts movement. Choose who you are sizing for and enter height and weight.	Завеликий одяг не підтримує м’язи, а затісний обмежує рух. Оберіть, для кого підбираєте розмір, і введіть зріст та вагу.
 Zestaw dziecięcy 5w1 Spartan. Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Gdy wzrost i waga wskazują różne rozmiary, wybierz większy.	Spartan 5-in-1 kids’ set. Go by your child’s height and weight first, age is only a guide. If height and weight point to different sizes, choose the larger one.	Дитячий комплект Spartan 5 в 1. Орієнтуйтеся насамперед на зріст і вагу дитини, вік є лише підказкою. Якщо зріст і вага вказують на різні розміри, обирайте більший.
 Odzież damska	Women’s clothing	Жіночий одяг
+Biodra	Hips	Стегна
+Góra (top, koszulka, longsleeve, bluza): {s}.	Tops (sports top, T-shirt, long sleeve, hoodie): {s}.	Верх (топ, футболка, лонгслів, худі): {s}.
+Góra i dół wychodzą w różnych rozmiarach, więc do zestawu polecamy większy.	Your top and bottom sizes differ, so for a set we recommend the larger one.	Верх і низ виходять у різних розмірах, тому для комплекту радимо більший.
+Kalkulator rozmiaru damskiego	Women’s size calculator	Калькулятор жіночого розміру
+Legginsy: {s}.	Leggings: {s}.	Легінси: {s}.
+Pod biustem	Underbust	Під грудьми
+Talia	Waist	Талія
+Te wymiary są poza tabelą rozmiarów damskich. Zadzwoń lub napisz, pomożemy dobrać rozmiar:	These measurements are outside the women’s size chart. Call or write to us and we will help you choose a size:	Ці параметри виходять за межі жіночої таблиці розмірів. Зателефонуйте або напишіть, ми допоможемо підібрати розмір:
+Twój rozmiar góry	Your top size	Ваш розмір верху
+Twój rozmiar legginsów	Your leggings size	Ваш розмір легінсів
+Twój rozmiar zestawu	Your set size	Ваш розмір комплекту
+Wpisane są przykładowe wartości: zmierz się taśmą krawiecką i wpisz swoje obwody. Pod biustem mierz tuż pod biustem, talię w najwęższym miejscu, biodra w najszerszym.	These are example values: measure yourself with a tape and enter your measurements. Measure the underbust just below the bust, the waist at its narrowest and the hips at their widest.	Це приклади значень: виміряйте себе сантиметровою стрічкою та введіть свої обхвати. Обхват під грудьми міряйте одразу під грудьми, талію в найвужчому місці, стегна в найширшому.
+Wpisz obwód pod biustem, w talii i w biodrach w cm.	Enter your underbust, waist and hip measurements in cm.	Введіть обхват під грудьми, талії та стегон у см.
+Biodra (cm)	Hips (cm)	Стегна (см)
+Pod biustem (cm)	Underbust (cm)	Під грудьми (см)
+Talia (cm)	Waist (cm)	Талія (см)
+Szerokość mierzona na płasko: pomnóż przez 2, aby uzyskać obwód ubrania. Materiał rozciąga się o 10–20%.	Width is measured flat: multiply by 2 to get the garment’s circumference. The fabric stretches by 10–20%.	Ширину виміряно в розкладеному вигляді: помножте на 2, щоб отримати обхват виробу. Матеріал розтягується на 10–20%.
+Tabela rozmiarów damskich	Women’s size chart	Жіноча таблиця розмірів
+Wymiary ubrań Noir Fit (cm, mierzone na płasko)	Noir Fit garment measurements (cm, measured flat)	Розміри виробів Noir Fit (см, виміряно в розкладеному вигляді)
+Wymiary ciała w cm. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.	Body measurements in cm. If in doubt, contact us and we will help you choose a size.	Мірки тіла в см. Якщо сумніваєтеся, зв’яжіться з нами, ми допоможемо підібрати розмір.
+Odzież damska Noir Fit, rozmiary S–XL. Zmierz się taśmą krawiecką: pod biustem tuż pod biustem, talię w najwęższym miejscu, biodra w najszerszym. Gdy pomiary wskazują różne rozmiary, przy zestawach wybierz większy.	Noir Fit women’s clothing, sizes S–XL. Measure yourself with a tape: underbust just below the bust, waist at its narrowest, hips at their widest. If your measurements point to different sizes, choose the larger one for sets.	Жіночий одяг Noir Fit, розміри S–XL. Виміряйте себе сантиметровою стрічкою: під грудьми одразу під грудьми, талію в найвужчому місці, стегна в найширшому. Якщо мірки вказують на різні розміри, для комплектів обирайте більший.
+Longsleeve	Long sleeve	Лонгслів
+A: szerokość	A: width	A: ширина
+B: długość	B: length	B: довжина
+C: obwód pod biustem	C: underbust	C: обхват під грудьми
+B: długość rękawa	B: sleeve length	B: довжина рукава
+A: szerokość w pasie	A: waist width	A: ширина в поясі
+D: długość wewnętrzna	D: inside leg	D: внутрішня довжина
+E: długość zewnętrzna	E: outside leg	E: зовнішня довжина
+Bluza z kapturem	Hoodie	Худі
+Koszulka z krótkim rękawem	Short-sleeve T-shirt	Футболка з коротким рукавом

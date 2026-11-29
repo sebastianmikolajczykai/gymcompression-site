@@ -4,7 +4,7 @@
 // Adres z #dzieci albo #kobiety otwiera od razu właściwą zakładkę.
 import SizeAdvisor from './SizeAdvisor.astro';
 import KidsSizeAdvisor from './KidsSizeAdvisor.astro';
-import WomenSizeNote from './WomenSizeNote.astro';
+import WomenSizeAdvisor from './WomenSizeAdvisor.astro';
 import { langOf, t } from '../i18n';
 const L = langOf(Astro.url.pathname);
 const { id = 'sf' } = Astro.props as { id?: string };
@@ -19,7 +19,7 @@ const tabs = [
     {tabs.map((x, i) => <button type="button" role="tab" id={`${id}-tab-${x.k}`} aria-controls={`${id}-${x.k}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-sf-tab={x.k}>{x.label}</button>)}
   </div>
   <div role="tabpanel" id={`${id}-men`} aria-labelledby={`${id}-tab-men`} data-sf-panel="men"><SizeAdvisor id={`${id}-m`} /></div>
-  <div role="tabpanel" id={`${id}-women`} aria-labelledby={`${id}-tab-women`} data-sf-panel="women" hidden><WomenSizeNote /></div>
+  <div role="tabpanel" id={`${id}-women`} aria-labelledby={`${id}-tab-women`} data-sf-panel="women" hidden><WomenSizeAdvisor id={`${id}-w`} /></div>
   <div role="tabpanel" id={`${id}-kids`} aria-labelledby={`${id}-tab-kids`} data-sf-panel="kids" hidden><KidsSizeAdvisor id={`${id}-k`} /></div>
 </div>
 <style>

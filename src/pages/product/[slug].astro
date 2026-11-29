@@ -7,7 +7,8 @@ import Shipping from '../../components/Shipping.astro';
 import SizeTable from '../../components/SizeTable.astro';
 import KidsSizeTable from '../../components/KidsSizeTable.astro';
 import KidsSizeAdvisor from '../../components/KidsSizeAdvisor.astro';
-import WomenSizeNote from '../../components/WomenSizeNote.astro';
+import WomenSizeAdvisor from '../../components/WomenSizeAdvisor.astro';
+import WomenSizeTable from '../../components/WomenSizeTable.astro';
 import { products, type Product, primaryCollection, trail, href as hrefPl, pln as plnPl, kind, imgSrc, srcset, productPath, inCollection, line, pages, promo, design, sameDesign } from '../../lib/shop';
 import { langOf, t, tf, plural, pname, lp } from '../../i18n';
 import { breadcrumbLd, productLd, faqLd } from '../../lib/schema';
@@ -39,8 +40,9 @@ if (p.faq.length) jsonld.push(faqLd(p.faq));
 const shipping = L === 'pl' ? pages['wysylka-i-dostawa'] : undefined;
 const returns = L === 'pl' ? pages['refund_returns'] : undefined;
 const ogImage = p.images[0]?.original;
-// Odzież damska: brak damskiej tabeli rozmiarów, więc bez kalkulatora z siatki męskiej (plan 29.11.2026).
+// Odzież damska: osobny kalkulator i tabela (uwaga Michała 29.11.2026). Część: zestaw, legginsy (dół) albo góra.
 const women = !p0.kids && p0.categories.includes('odziez-damska');
+const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bottom' : 'top';
 ---
 <Base title={title} description={description} path={path} jsonld={jsonld} ogType="product" image={ogImage}>
   <Breadcrumbs items={crumbs} />
@@ -88,7 +90,7 @@ const women = !p0.kids && p0.categories.includes('odziez-damska');
                 <KidsSizeAdvisor id={`pdp-${p.id}`} available={p.sizes} />
                 <a class="linkbtn sa-box__more" href="#rozmiary" data-open-sizes>{t(L, 'Tabela rozmiarów dla dzieci')}</a>
               </>
-            ) : women ? <WomenSizeNote /> : <SizeAdvisor id={`pdp-${p.id}`} available={p.sizes} />}
+            ) : women ? <WomenSizeAdvisor id={`pdp-${p.id}`} available={p.sizes} part={womenPart} /> : <SizeAdvisor id={`pdp-${p.id}`} available={p.sizes} />}
           </div>
           <p class="buy__err" data-err hidden>{t(L, 'Wybierz rozmiar.')}</p>
           <button class="btn btn--block" type="submit" disabled={!p.inStock}>{p.inStock ? t(L, 'Dodaj do koszyka') : t(L, 'Chwilowo niedostępny')}</button>
@@ -130,7 +132,7 @@ const women = !p0.kids && p0.categories.includes('odziez-damska');
       </details>
     ) : (
       <details><summary><h2>{t(L, 'Tabela rozmiarów')}</h2></summary>
-        {women ? <div class="details__body"><WomenSizeNote /></div> : <div class="details__body"><SizeTable /><p class="note">{t(L, 'A: wzrost, B: obwód klatki piersiowej. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')} <a href={href('tabela-rozmiarow')}>{t(L, 'Jak się zmierzyć')}</a></p></div>}
+        {women ? <div class="details__body"><WomenSizeTable /><p class="note">{t(L, 'Wymiary ciała w cm. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')} <a href={href('tabela-rozmiarow') + '#kobiety'}>{t(L, 'Jak się zmierzyć')}</a></p></div> : <div class="details__body"><SizeTable /><p class="note">{t(L, 'A: wzrost, B: obwód klatki piersiowej. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')} <a href={href('tabela-rozmiarow')}>{t(L, 'Jak się zmierzyć')}</a></p></div>}
       </details>
     )}
     {p.faq.length > 0 && (
