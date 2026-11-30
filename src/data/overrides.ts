@@ -58,11 +58,7 @@ export const pageOverrides: Record<string, { title?: string; html?: string; seoD
   kontakt: {
     html: `<p>Skontaktuj się z nami. Chętnie odpowiemy na pytania o produkty, zamówienia i współpracę.</p>
 <p><strong>Domarko Plus Sp. z o.o.</strong><br>NIP: 6852352224<br>ul. Karola Szajnochy 3a<br>38-200 Jasło</p>
-<<<<<<< HEAD
 <p>Telefon: <a href="tel:{{TEL}}">{{PHONE}}</a> (także <a href="https://wa.me/{{WA}}" rel="noopener">WhatsApp</a>)<br>E-mail: <a href="mailto:gymcompression@gmail.com">gymcompression@gmail.com</a></p>
-=======
-<p>Telefon: <a href="tel:{{TEL}}">{{PHONE}}</a><br>E-mail: <a href="mailto:gymcompression@gmail.com">gymcompression@gmail.com</a></p>
->>>>>>> origin/claude/project-thread-29btrj
 <p>Znajdziesz nas też na <a href="https://www.facebook.com/p/Gym-Compression-61557335297718/" rel="noopener">Facebooku</a> i <a href="https://www.instagram.com/gymcompression/" rel="noopener">Instagramie</a>.</p>
 <hr>
 <p>Zwroty i reklamacje prosimy kierować na adres:</p>
