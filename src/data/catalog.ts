@@ -229,6 +229,6 @@ export const company = {
   street: 'ul. Karola Szajnochy 3a',
   postal: '38-200',
   city: 'Jasło',
-  phone: '+48 696 943 756',
+  phone: '+48 888 269 999',
   email: 'gymcompression@gmail.com',
 };

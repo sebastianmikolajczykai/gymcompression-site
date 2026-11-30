@@ -63,7 +63,7 @@ export const postPath = (p: { slug: string }) => p.slug;
 export const pages = Object.fromEntries(Object.entries(pagesRaw as Record<string, { title: string; html: string; seoDesc: string }>).map(([k, v]) => { const o = pageOverrides[k] || {}; return [k, { ...v, ...o, html: withPhone(fixHtml(o.html ?? v.html)), seoDesc: withPhone(o.seoDesc ?? v.seoDesc) }]; }));
 // Jeden numer w całym serwisie: company.phone (strony ze sklepu miały prywatny numer Daniela wpisany na sztywno).
 function withPhone(html = ''): string {
-  return html.replace(/\+48[\s\u00a0]?696[\s\u00a0]?943[\s\u00a0]?756/g, company.phone).replaceAll('{{TEL}}', company.phone.replace(/[^\d+]/g, '')).replaceAll('{{PHONE}}', company.phone);
+  return html.replace(/\+48[\s\u00a0]?696[\s\u00a0]?943[\s\u00a0]?756/g, company.phone).replaceAll('{{TEL}}', company.phone.replace(/[^\d+]/g, '')).replaceAll('{{PHONE}}', company.phone).replaceAll('{{WA}}', company.phone.replace(/\D/g, ''));
 }
 export const meta = metaRaw as { fixture?: boolean; fetchedAt?: string };
 export const isPreview = import.meta.env.PREVIEW === '1' || process.env.PREVIEW === '1';
