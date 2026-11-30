@@ -35,6 +35,7 @@ const year = new Date().getFullYear();
         <ul>
           <li>{company.street}<br />{company.postal} {company.city}</li>
           <li class="mono"><a href={`tel:${company.phone.replace(/[^\d+]/g, '')}`}>{company.phone}</a></li>
+          <li><a href={`https://wa.me/${company.phone.replace(/\D/g, '')}`} rel="noopener">WhatsApp</a></li>
           <li class="mono"><a href={`mailto:${company.email}`}>{company.email}</a></li>
         </ul>
       </div>
