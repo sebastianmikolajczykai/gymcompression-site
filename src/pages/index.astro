@@ -38,19 +38,22 @@ const kidsP = kidsItems[0];
 const kidsImg = kidsP && (kidsP.images[1] || kidsP.images[0]);
 const latestPosts = L === 'pl' ? posts.slice(0, 3) : [];
 const IMG = (base: string) => ({ base, w: 1440, h: 1800 });
+// Baner: zdjęcia wybrane przez Sebastiana 1.12.2026 (warianty-banera-2026-12-01): Spartan B, Zestawy F, Sporty walki A w lepszej jakości, Damskie D.
+// hero-sporty-walki-hq: oryginał 1600x2000 ze sklepu powiększony do 2000x2500 i wyostrzony (scripts/hero/make-hero.py).
 // Baner: zdjęcia z sesji produktowych Daniela (obecny sklep i Allegro), każde prowadzi do istniejącej kategorii.
 const slides = [
-  { img: IMG('2026-04-spartan-black-and-grey-rashguard-1'), wide: 'spartan', pos: 'center 22%', eyebrow: 'Edycja Spartan', title: 'Kompresja na ciężki trening', cta: 'Zobacz Spartan', path: 'zestawy-kompresyjne/spartan' },
-  { img: IMG('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-bluza-2'), wide: 'zestawy', pos: 'center 20%', eyebrow: 'Zestawy od 2w1 do 7w1', title: 'Cały strój treningowy w jednym zestawie', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
-  { img: IMG('2026-04-spartan-blue-and-black-koszulka2'), wide: 'sporty-walki', pos: 'center 35%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
-  { img: IMG('allegro-3w1-gym-compression-noir-fit-bluza-top-legginsy-3'), wide: 'damskie', pos: 'center 30%', eyebrow: 'Damskie', title: 'Kompresja dla kobiet', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
+  { img: IMG('2026-03-spartan-black-and-white-rashguard-dlugi-rekaw3'), wide: 'spartan', pos: 'center 22%', eyebrow: 'Edycja Spartan', title: 'Kompresja na ciężki trening', cta: 'Zobacz Spartan', path: 'zestawy-kompresyjne/spartan' },
+  { img: IMG('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-koszulka-2'), wide: 'zestawy', pos: 'center 20%', eyebrow: 'Zestawy od 2w1 do 7w1', title: 'Cały strój treningowy w jednym zestawie', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
+  { img: IMG('hero-sporty-walki-hq'), hq: true, wide: 'sporty-walki', pos: 'center 35%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
+  { img: IMG('allegro-3w1-gym-compression-noir-fit-bluza-top-legginsy-2'), wide: 'damskie', pos: 'center 30%', eyebrow: 'Damskie', title: 'Kompresja dla kobiet', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
 ];
-// Zdjęcia kafelków wybrane przez Sebastiana 1.12.2026 (plansze warianty-zdjec-2026-12-01): Zestawy B, Rashguardy A, Damskie D, Dziecięce C.
+// Kafelki: kolejność Męskie, Damskie, Dziecięce, Zestawy (Sebastian 1.12.2026). Zdjęcia z plansz warianty-zdjec-2026-12-01:
+// Męskie = dawny kafelek Rashguardy (A), Damskie D, Dziecięce C, Zestawy B.
 const tiles: { img: string; label: string; path: string; pos?: string }[] = [
-  { img: '2026-04-spartan-zestaw-meski-5w1-black-and-grey', label: 'Zestawy', path: 'zestawy-kompresyjne' },
-  { img: '2026-04-spartan-black-and-blue-rashguard-2', label: 'Rashguardy', path: 'rashguardy' },
+  { img: '2026-04-spartan-black-and-blue-rashguard-2', label: 'Męskie', path: 'odziez-kompresyjna-meska' },
   { img: 'allegro-top-sportowy-gym-compression-noir-fit-2', pos: 'center top', label: 'Damskie', path: 'odziez-kompresyjna-damska' },
   { img: 'allegro-5w1-spartan-dzieciecy-9', label: 'Dziecięce', path: 'odziez-kompresyjna-dziecieca' },
+  { img: '2026-04-spartan-zestaw-meski-5w1-black-and-grey', label: 'Zestawy', path: 'zestawy-kompresyjne' },
 ];
 const setItems = inCollection(byPath('zestawy-kompresyjne')!).filter((p) => p.inStock).slice(0, 12);
 const spartanItems = inCollection(byPath('zestawy-kompresyjne/spartan')!).filter((p) => p.inStock).slice(0, 12);
@@ -68,10 +71,10 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
 >
   <section class="hero" aria-roledescription="carousel" aria-label={t(L, 'Polecane kategorie')} data-hero>
     <div class="hero__viewport">
-      <div class="hero__track" data-hero-track aria-live="off">
+      <div class="hero__track" id="hero-track" data-hero-track aria-live="off">
         {slides.map((s, i) => (
           <div class={`slide${i === 0 ? ' is-active' : ''}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`} id={`slide-${i}`} style={`--bg:url(/img/hero/${s.wide}-bg.webp)`} data-slide>
-            <img class="slide__img" src={imgSrc(s.img.base, 960)} srcset={srcset(s.img.base)} sizes="(min-width: 761px) 30rem, 100vw" width={s.img.w} height={s.img.h} alt="" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" draggable="false" />
+            <img class="slide__img" src={imgSrc(s.img.base, 960)} srcset={srcset(s.img.base) + (s.hq ? `, ${imgSrc(s.img.base, 2000)} 2000w` : '')} sizes="(min-width: 761px) 36rem, 100vw" width={s.img.w} height={s.img.h} alt="" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" draggable="false" />
             <div class="wrap slide__in">
               <div class="slide__copy">
                 <p class="slide__eyebrow">{t(L, s.eyebrow)}</p>
@@ -83,6 +86,8 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
         ))}
       </div>
     </div>
+    <button class="hero__arrow hero__arrow--prev" type="button" aria-label={t(L, 'Poprzedni slajd')} aria-controls="hero-track" data-prev><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="hero__arrow hero__arrow--next" type="button" aria-label={t(L, 'Następny slajd')} aria-controls="hero-track" data-next><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <div class="hero__ctrl">
       <div class="hero__dots">{slides.map((_, i) => <button type="button" aria-label={`${t(L, 'Slajd')} ${i + 1}`} aria-controls={`slide-${i}`} aria-current={i === 0 ? 'true' : undefined} data-dot={i}><span></span></button>)}</div>
       <button class="hero__pause" type="button" aria-label={t(L, 'Zatrzymaj przewijanie')} aria-pressed="false" data-pause data-l-pause={t(L, 'Zatrzymaj przewijanie')} data-l-play={t(L, 'Wznów przewijanie')}><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3" height="12"/><rect x="14" y="6" width="3" height="12"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
@@ -213,6 +218,14 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   @keyframes hero-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   .hero__pause { position: absolute; right: max(1rem, calc((100vw - var(--wrap)) / 2 + 1rem)); bottom: -.9rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / .18); color: #fff; pointer-events: auto; }
   .hero__pause svg { width: 16px; height: 16px; }
+  /* Strzałki: ręczne przejście do poprzedniego i następnego slajdu (restartuje odliczanie) */
+  .hero__arrow { position: absolute; z-index: 6; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .16); color: #fff; cursor: pointer; transition: background .2s, color .2s; }
+  .hero__arrow svg { width: 22px; height: 22px; }
+  @media (hover: hover) { .hero__arrow:hover { background: #fff; color: var(--ink); } }
+  .hero__arrow:focus-visible { background: #fff; color: var(--ink); }
+  .hero__arrow--prev { left: 1rem; }
+  .hero__arrow--next { right: 1rem; }
+  @media (min-width: 761px) { .slide__in { padding-left: max(var(--gutter-l), calc(5.25rem - max(0px, (100vw - var(--wrap)) / 2))); } }
   .hero__pause .i-play, .hero__pause[aria-pressed="true"] .i-pause { display: none; }
   .hero__pause[aria-pressed="true"] .i-play { display: block; }
   @media (max-width: 760px) {
@@ -220,11 +233,16 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     /* Telefon: kadr przyklejony do góry zdjęcia, więc ucinany jest tylko dół (nogi), nigdy głowa */
     .slide__img { inset: 0; left: 0; width: 100%; height: 100%; translate: none; object-fit: cover; object-position: center top; -webkit-mask-image: none; mask-image: none; }
     .slide::after { content: ""; position: absolute; z-index: 1; inset: 35% 0 0 0; background: linear-gradient(180deg, rgb(29 26 27 / 0), rgb(29 26 27 / .92) 70%); }
-    .slide__in { align-items: end; padding-bottom: 3rem; }
+    .slide__in { align-items: end; padding-bottom: 4rem; }
     .slide__copy { gap: var(--s-4); }
     .slide__title { font-size: clamp(2rem, 9vw, 2.6rem); }
-    .hero__ctrl { bottom: 1.25rem; }
-    .hero__pause { bottom: -1.1rem; right: .5rem; width: 2.75rem; height: 2.75rem; background: transparent; }
+    .hero__ctrl { bottom: 1.6rem; }
+    .hero__pause { bottom: -1.35rem; right: .5rem; width: 2.75rem; height: 2.75rem; background: transparent; }
+    /* Telefon: strzałki w dolnym pasku po obu stronach wskaźników */
+    .hero__arrow { top: auto; bottom: .25rem; translate: none; width: 2.75rem; height: 2.75rem; background: transparent; }
+    .hero__arrow svg { width: 20px; height: 20px; }
+    .hero__arrow--prev { left: calc(50% - 4.75rem - 3.4rem); }
+    .hero__arrow--next { right: calc(50% - 4.75rem - 3.4rem); }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero__track, .hero.js .slide__copy > *, .hero.js .slide__img { transition: none !important; }
@@ -316,33 +334,38 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
         if (reduce) done(); else tr.addEventListener('transitionend', function te(e) { if (e.target !== tr) return; tr.removeEventListener('transitionend', te); done(); });
         return;
       }
+      if (i < 0 && !reduce) { // z pierwszego wstecz: skok na kopię pierwszego (wygląda tak samo), potem płynnie na ostatni
+        clone.classList.add('is-active'); setX(n, 0, false); void tr.offsetWidth; clone.classList.remove('is-active');
+      }
       i = (i + n) % n; setX(i, 0, !reduce); mark(i);
     }
     function playing() { return !stopped && !held; }
     function tick() { clearTimeout(timer); timer = null; h.classList.toggle('is-playing', playing()); if (playing()) timer = setTimeout(function () { go(cur + 1); tick(); }, DUR); }
     dots.forEach(function (d) { d.addEventListener('click', function () { go(Number(d.dataset.dot)); tick(); }); });
+    h.querySelector('[data-prev]').addEventListener('click', function () { if (!busy) { go(cur - 1); tick(); } });
+    h.querySelector('[data-next]').addEventListener('click', function () { if (!busy) { go(cur + 1); tick(); } });
     pause.addEventListener('click', function () {
       stopped = !stopped; pause.setAttribute('aria-pressed', String(stopped));
       pause.setAttribute('aria-label', stopped ? pause.dataset.lPlay : pause.dataset.lPause);
       tr.setAttribute('aria-live', stopped ? 'polite' : 'off'); tick();
     });
     // Fokus klawiatury w banerze wstrzymuje przewijanie (czytniki ekranu, nawigacja Tab).
-    h.addEventListener('focusin', function (e) { if (e.target === pause) return; held = true; tick(); });
+    h.addEventListener('focusin', function (e) { if (e.target === pause) return; var kb = true; try { kb = e.target.matches(':focus-visible'); } catch (_) {} if (!kb) return; held = true; tick(); });
     h.addEventListener('focusout', function () { setTimeout(function () { if (!h.contains(document.activeElement)) { held = false; tick(); } }, 0); });
     document.addEventListener('visibilitychange', function () { held = document.hidden; tick(); });
-    h.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(cur + 1); } else if (e.key === 'ArrowLeft') { go(cur - 1); } });
+    h.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(cur + 1); tick(); } else if (e.key === 'ArrowLeft') { go(cur - 1); tick(); } });
     // Przesuwanie palcem (i myszą): slajd jedzie za palcem, puszczenie po 15% szerokości albo szybkim ruchu zmienia slajd.
     var x0 = null, y0 = 0, dx = 0, t0 = 0, drag = false, moved = false;
     vp.addEventListener('pointerdown', function (e) { if (busy || (e.pointerType === 'mouse' && e.button !== 0)) return; x0 = e.clientX; y0 = e.clientY; dx = 0; t0 = Date.now(); drag = false; moved = false; });
     vp.addEventListener('pointermove', function (e) {
       if (x0 === null) return; var mx = e.clientX - x0, my = e.clientY - y0;
       if (!drag) { if (Math.abs(mx) < 8 || Math.abs(mx) < Math.abs(my)) { if (Math.abs(my) > 10) x0 = null; return; } drag = true; moved = true; tr.classList.add('is-dragging'); clearTimeout(timer); h.classList.remove('is-playing'); try { vp.setPointerCapture(e.pointerId); } catch (_) {} }
-      dx = mx; if ((cur === 0 && dx > 0)) dx = dx / 3; setX(cur, dx, false);
+      dx = mx; setX(cur, cur === 0 && dx > 0 ? dx / 3 : dx, false);
     });
     function end() {
       if (x0 === null) return; x0 = null; if (!drag) return; drag = false; tr.classList.remove('is-dragging');
       var w = vp.clientWidth, fast = Math.abs(dx) > 40 && Date.now() - t0 < 300;
-      if ((dx < -w * .15 || (fast && dx < 0))) go(cur + 1); else if ((dx > w * .15 || (fast && dx > 0)) && cur > 0) go(cur - 1); else setX(cur, 0, true);
+      if ((dx < -w * .15 || (fast && dx < 0))) go(cur + 1); else if (dx > w * .15 || (fast && dx > 0)) go(cur - 1); else setX(cur, 0, true);
       tick();
     }
     vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
