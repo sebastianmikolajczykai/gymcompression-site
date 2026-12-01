@@ -49,6 +49,7 @@ p { margin: 0; }
 .prose ul { margin: 0; padding-left: 1.2em; display: grid; gap: .3em; }
 .prose pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font: inherit; }
 .prose { min-width: 0; overflow-wrap: break-word; }
+.prose video { display: block; width: 100%; max-width: 420px; max-height: 75vh; height: auto; background: #000; }
 
 /* Przyciski */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 3.25rem; padding: 0 1.6rem; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font: 600 var(--t-md)/1 var(--f-body); text-decoration: none; transition: background .15s, color .15s, border-color .15s; }

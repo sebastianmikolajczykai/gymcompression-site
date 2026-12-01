@@ -39,9 +39,14 @@ const OLD_TO_NEW: Record<string, string> = Object.fromEntries([
 const LIVE_ONLY = ['/pomoc/'];
 export function fixHtml(html = ''): string {
   return fixTypos(html)
+    // Film ze starego sklepu: WordPress zostawił <video> z samym linkiem, który wyświetlał się jako goły adres .mp4
+    .replace(/<video>\s*<a href="([^"]+\.mp4)"[^>]*>[^<]*<\/a>\s*<\/video>/g, (_m, src: string) =>
+      `<video class="pvideo" controls playsinline preload="metadata" src="${src.startsWith('/') ? 'https://gymcompression.pl' + src : src}"></video>`)
     .replace(/<p>\s*(<(img|video)>\s*(<\/video>)?\s*)+<\/p>/g, '')
     .replace(/<(img|video)>(\s*<\/video>)?/g, '')
     .replace(/<a\b[^>]*>\s*<\/a>/g, '')
+    // Link bez adresu w polityce cookies ze starego sklepu (tekst to adres sklepu)
+    .replace(/<a href>(https:\/\/gymcompression\.pl)<\/a>/g, '<a href="/">$1</a>')
     .replace(/href="(\/[^"]*)"/g, (m, h: string) => {
       const [path, hash = ''] = h.split('#');
       // Strona, której prototyp jeszcze nie ma, zostaje w obecnym sklepie
