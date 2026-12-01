@@ -9,7 +9,7 @@ import KidsSizeTable from '../../components/KidsSizeTable.astro';
 import KidsSizeAdvisor from '../../components/KidsSizeAdvisor.astro';
 import WomenSizeAdvisor from '../../components/WomenSizeAdvisor.astro';
 import WomenSizeTable from '../../components/WomenSizeTable.astro';
-import { products, type Product, primaryCollection, trail, href as hrefPl, pln as plnPl, kind, imgSrc, srcset, productPath, inCollection, line, pages, promo, design, sameDesign } from '../../lib/shop';
+import { products, type Product, primaryCollection, trail, href as hrefPl, pln as plnPl, kind, imgSrc, srcset, productPath, inCollection, line, pageIn, promo, design, sameDesign } from '../../lib/shop';
 import { langOf, t, tf, plural, pname, lp } from '../../i18n';
 import { breadcrumbLd, productLd, faqLd } from '../../lib/schema';
 
@@ -39,8 +39,9 @@ const rawDesc = p.seoDesc || p.short || `${p.name}. ${tf(L, 'Rozmiary {a}–{b}.
 const description = rawDesc.length <= 160 ? rawDesc : rawDesc.slice(0, 157).replace(/[\s,.;:–-]+\S*$/, '') + '…';
 const jsonld: object[] = [breadcrumbLd(ldCrumbs), productLd(p, lp(L, path))];
 if (p.faq.length) jsonld.push(faqLd(p.faq));
-const shipping = L === 'pl' ? pages['wysylka-i-dostawa'] : undefined;
-const returns = L === 'pl' ? pages['refund_returns'] : undefined;
+// Dostawa i zwroty w języku strony (EN/UA: src/data/pages-i18n.ts)
+const shipping = pageIn('wysylka-i-dostawa', L);
+const returns = pageIn('refund_returns', L);
 const ogImage = p.images[0]?.original;
 // Odzież damska: osobny kalkulator i tabela (uwaga Michała 29.11.2026). Część: zestaw, legginsy (dół) albo góra.
 const women = !p0.kids && p0.categories.includes('odziez-damska');
@@ -142,7 +143,7 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
     )}
     <details id="dostawa"><summary><h2>{t(L, 'Dostawa i zwroty')}</h2></summary>
       <div class="prose">
-        {L !== 'pl' ? <p>{t(L, 'Wysyłka na terenie Polski. Pełne warunki dostawy i zwrotów są dostępne po polsku:')} <a href="https://gymcompression.pl/wysylka-i-dostawa/" hreflang="pl" rel="noopener">{t(L, 'Wysyłka i dostawa')}</a>, <a href="https://gymcompression.pl/refund_returns/" hreflang="pl" rel="noopener">{t(L, 'Zwroty i reklamacje')}</a>.</p> : shipping?.html ? <Fragment set:html={shipping.html} /> : <p class="todo">Warunki dostawy zostaną przeniesione ze strony „Wysyłka i dostawa”.</p>}
+        {shipping?.html ? <Fragment set:html={shipping.html} /> : <p class="todo">Warunki dostawy zostaną przeniesione ze strony „Wysyłka i dostawa”.</p>}
         {returns?.html && <Fragment set:html={returns.html} />}
       </div>
     </details>
