@@ -201,17 +201,40 @@ export const collections: Collection[] = [
 
 export const byPath = (p: string) => collections.find((c) => c.path === p);
 
-// Główne menu (kolejność = priorytet sprzedażowy)
-// Mężczyźni / Kobiety na początku (uwaga Michała 26.11.2026), potem kategorie męskie. „Blog” jest w stopce.
-export const mainNav = [
-  { label: 'Mężczyźni', path: 'odziez-kompresyjna-meska', children: ['zestawy-kompresyjne', 'zestawy-kompresyjne/spartan', 'rashguardy', 'legginsy-kompresyjne', 'spodenki-kompresyjne', 'bluzy-kompresyjne'] },
-  { label: 'Kobiety', path: 'odziez-kompresyjna-damska', children: ['odziez-kompresyjna-damska/zestawy', 'odziez-kompresyjna-damska/pojedyncze'] },
-  { label: 'Dzieci', path: 'odziez-kompresyjna-dziecieca' },
-  { label: 'Zestawy', path: 'zestawy-kompresyjne', children: ['zestawy-kompresyjne/2w1', 'zestawy-kompresyjne/3w1', 'zestawy-kompresyjne/4w1', 'zestawy-kompresyjne/5w1', 'zestawy-kompresyjne/7w1', 'zestawy-kompresyjne/spartan'] },
-  { label: 'Rashguardy', path: 'rashguardy', children: ['rashguardy/krotki-rekaw', 'rashguardy/dlugi-rekaw'] },
-  { label: 'Legginsy', path: 'legginsy-kompresyjne' },
-  { label: 'Spodenki', path: 'spodenki-kompresyjne' },
-  { label: 'Bluzy', path: 'bluzy-kompresyjne' },
+// Główne menu wzorem sport2000.pl (zrzut od Sebastiana 1.12.2026): Nowości, Męskie, Damskie, Dziecięce.
+// Rodzaje odzieży są w podmenu (na komputerze panel z kolumnami, na telefonie drugi ekran ze strzałką).
+// „Nowości” prowadzą do wszystkich produktów, które domyślnie są sortowane od najnowszych.
+export interface NavLink { path: string; label?: string; sub?: boolean }
+export interface NavItem { label: string; path: string; cols?: { title: string; links: NavLink[] }[]; all?: string }
+const SETS: NavLink[] = [
+  { path: 'zestawy-kompresyjne', label: 'Wszystkie zestawy' },
+  ...['2w1', '3w1', '4w1', '5w1', '7w1'].map((n) => ({ path: `zestawy-kompresyjne/${n}` })),
+  { path: 'zestawy-kompresyjne/spartan' },
+];
+export const mainNav: NavItem[] = [
+  { label: 'Nowości', path: 'sklep' },
+  {
+    label: 'Męskie', path: 'odziez-kompresyjna-meska', all: 'Cała odzież męska',
+    cols: [
+      { title: 'Zestawy', links: SETS },
+      { title: 'Odzież', links: [
+        { path: 'rashguardy' },
+        { path: 'rashguardy/krotki-rekaw', sub: true },
+        { path: 'rashguardy/dlugi-rekaw', sub: true },
+        { path: 'legginsy-kompresyjne' },
+        { path: 'spodenki-kompresyjne' },
+        { path: 'bluzy-kompresyjne' },
+      ] },
+    ],
+  },
+  {
+    label: 'Damskie', path: 'odziez-kompresyjna-damska', all: 'Cała odzież damska',
+    cols: [{ title: 'Odzież', links: [{ path: 'odziez-kompresyjna-damska/zestawy' }, { path: 'odziez-kompresyjna-damska/pojedyncze' }] }],
+  },
+  {
+    label: 'Dziecięce', path: 'odziez-kompresyjna-dziecieca', all: 'Cała odzież dziecięca',
+    cols: [{ title: 'Odzież', links: [{ path: 'odziez-kompresyjna-dziecieca', label: 'Zestawy dla dzieci' }] }],
+  },
 ];
 
 // Dostawa: ceny ze strony „Wysyłka i dostawa” obecnego sklepu (gymcompression.pl/wysylka-i-dostawa/, sprawdzone 26.11.2026).
