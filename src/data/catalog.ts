@@ -205,7 +205,7 @@ export const byPath = (p: string) => collections.find((c) => c.path === p);
 // Rodzaje odzieży są w podmenu (na komputerze panel z kolumnami, na telefonie drugi ekran ze strzałką).
 // „Nowości” prowadzą do wszystkich produktów, które domyślnie są sortowane od najnowszych.
 export interface NavLink { path: string; label?: string; sub?: boolean }
-export interface NavItem { label: string; path: string; cols?: { title: string; links: NavLink[] }[]; all?: string }
+export interface NavItem { label: string; path: string; cols?: { title: string; links: NavLink[] }[]; all?: string; hot?: boolean }
 const SETS: NavLink[] = [
   { path: 'zestawy-kompresyjne', label: 'Wszystkie zestawy' },
   ...['2w1', '3w1', '4w1', '5w1', '7w1'].map((n) => ({ path: `zestawy-kompresyjne/${n}` })),
@@ -235,6 +235,8 @@ export const mainNav: NavItem[] = [
     label: 'Dziecięce', path: 'odziez-kompresyjna-dziecieca', all: 'Cała odzież dziecięca',
     cols: [{ title: 'Odzież', links: [{ path: 'odziez-kompresyjna-dziecieca', label: 'Zestawy dla dzieci' }] }],
   },
+  // Wyróżniona na czerwono ostatnia pozycja (na sport2000.pl to „Marki”, u nas zestawy, główny produkt sklepu).
+  { label: 'Zestawy', path: 'zestawy-kompresyjne', all: 'Wszystkie zestawy', hot: true, cols: [{ title: 'Zestawy', links: SETS.slice(1) }] },
 ];
 
 // Dostawa: ceny ze strony „Wysyłka i dostawa” obecnego sklepu (gymcompression.pl/wysylka-i-dostawa/, sprawdzone 26.11.2026).

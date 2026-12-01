@@ -1,22 +1,28 @@
 ---
-import { type Product, href, productPath, pln, kind, imgSrc, srcset, promo } from '../lib/shop';
-import { langOf, t, pname } from '../i18n';
+// Karta produktu w układzie dużych sklepów sportowych: ramka, jasnoszare pole zdjęcia, etykieta w rogu,
+// pod zdjęciem linia (marka), nazwa w dwóch wierszach, cena z jednostką i rozmiary.
+import { type Product, href, productPath, pln, imgSrc, srcset, promo, pieces, line } from '../lib/shop';
+import { langOf, t, tf, pname } from '../i18n';
 const L = langOf(Astro.url.pathname);
 interface Props { p: Product; eager?: boolean; sizes?: string }
 const { p, eager = false, sizes = '(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw' } = Astro.props;
 const img = p.images[0];
 const sale = promo(p);
+const n = pieces(p);
+const setLabel = n > 1 ? tf(L, 'Zestaw {n}w1', { n }).replace(/(\d)w1/, L === 'en' ? '$1-in-1' : L === 'uk' ? '$1 в 1' : '$1w1') : '';
+const label = !p.inStock ? '' : setLabel || (p.kids ? t(L, 'Dla dzieci') : '');
+const unit = n > 1 ? t(L, 'zestaw') : t(L, 'szt.');
 ---
 <article class="card">
-  {!p.inStock ? <span class="badge badge--out">{t(L, 'Brak w magazynie')}</span> : sale && <span class="badge badge--sale">−{sale.pct}%</span>}
+  {!p.inStock ? <span class="badge badge--out">{t(L, 'Brak w magazynie')}</span> : sale ? <span class="badge badge--sale">−{sale.pct}%</span> : label && <span class="badge">{label}</span>}
   <div class="card__img">
     <img src={imgSrc(img.base, 960)} srcset={srcset(img.base)} sizes={sizes} width={img.w} height={img.h} alt={L === 'pl' ? (img.alt || p.name) : pname(L, p.name)} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
   </div>
   <div class="card__body">
-    <span class="card__kind">{t(L, kind(p))}</span>
-    <h3 class="card__name" style="font:600 1rem/1.3 var(--f-body)"><a href={href(productPath(p), L)}>{pname(L, p.name)}</a></h3>
+    <span class="card__kind">{line(p)}</span>
+    <h3 class="card__name"><a href={href(productPath(p), L)}>{pname(L, p.name)}</a></h3>
     <div class="card__meta">
-      <span class="price">{pln(p.price, L)}{sale && <s class="price--old">{pln(sale.ref, L)}</s>}</span>
+      <span class="card__price"><span class:list={['price', { 'price--sale': sale }]}>{pln(p.price, L)}</span><span class="unit">/ {unit}</span>{sale && <s class="price--old">{pln(sale.ref, L)}</s>}</span>
       <span class="card__sizes">{p.sizes[0]}–{p.sizes.at(-1)}</span>
     </div>
   </div>

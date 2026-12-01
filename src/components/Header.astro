@@ -2,7 +2,7 @@
 // Nagłówek: logo, wyszukiwarka, język, koszyk; pod spodem kilka głównych pozycji menu z panelem kategorii.
 // Na telefonie: logo + ikony w przyklejonym pasku, pole wyszukiwania pod nim, menu w szufladzie.
 import { mainNav, byPath, company, type NavLink } from '../data/catalog';
-import { href as hrefPl } from '../lib/shop';
+import { href as hrefPl, pln } from '../lib/shop';
 import { langOf, t, LANGS, LANG_LABEL, LANG_NAME } from '../i18n';
 import LangFlag from './LangFlag.astro';
 import Search from './Search.astro';
@@ -15,45 +15,49 @@ const langPath = path === '404' ? '' : path;
 ---
 <header class="hdr">
   <div class="wrap hdr__in">
+    <button class="icon-btn menu-btn" type="button" aria-label={t(L, 'Menu')} aria-expanded="false" data-menu-open>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a class="logo" href={href('')} aria-label={`Gym Compression – ${t(L, 'strona główna')}`}><img src="/img/logo-black.png" width="360" height="108" alt="" /></a>
     <Search id="q-top" variant="top" />
     <div class="tools">
-      <nav class="lang" aria-label={t(L, 'Język')}>{LANGS.map((l) => <a href={hrefPl(langPath, l)} hreflang={l} lang={l} aria-current={l === L ? 'true' : undefined} title={LANG_NAME[l]}><LangFlag lang={l} uid="-h" /><span>{LANG_LABEL[l]}</span></a>)}</nav>
-      <a class="icon-btn" href={href('koszyk')} aria-label={t(L, 'Koszyk')} title={t(L, 'Koszyk')}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <details class="lang" data-lang>
+        <summary aria-label={`${t(L, 'Język')}: ${LANG_NAME[L]}`}><LangFlag lang={L} uid="-s" /><span>{LANG_LABEL[L]}</span></summary>
+        <nav class="lang__list" aria-label={t(L, 'Język')}>{LANGS.map((l) => <a href={hrefPl(langPath, l)} hreflang={l} lang={l} aria-current={l === L ? 'true' : undefined}><LangFlag lang={l} uid="-h" /><span>{LANG_NAME[l]}</span></a>)}</nav>
+      </details>
+      <a class="icon-btn cart-btn" href={href('koszyk')} aria-label={t(L, 'Koszyk')} title={t(L, 'Koszyk')}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5h17l-1.4 11.5H4.9z"/><path d="M8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5"/></svg>
         <span class="cart-count" data-cart-count></span>
+        <span class="cart-btn__sum" data-cart-sum>{pln(0, L)}</span>
       </a>
-      <button class="icon-btn menu-btn" type="button" aria-label={t(L, 'Menu')} aria-expanded="false" data-menu-open>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
     </div>
   </div>
-  <nav class="nav" aria-label={t(L, 'Główne kategorie')}>
-    <ul class="wrap nav__list">
-      {mainNav.map((n) => (
-        <li class="nav__item">
-          <a class="top" href={href(n.path)} aria-current={active === n.path ? 'page' : undefined}>{t(L, n.label)}</a>
-          {n.cols && (
-            <div class="mega">
-              <div class="wrap mega__in">
-                {n.cols.map((col) => (
-                  <div class="mega__col">
-                    <p class="mega__title">{t(L, col.title)}</p>
-                    <ul>{col.links.map((l) => <li><a class={l.sub ? 'is-sub' : undefined} href={href(l.path)}>{linkName(l)}</a></li>)}</ul>
-                  </div>
-                ))}
-                <div class="mega__col mega__col--end">
-                  <a class="mega__all" href={href(n.path)}>{t(L, n.all ?? 'Zobacz wszystko')} <span aria-hidden="true">→</span></a>
-                  <a class="mega__help" href={href('tabela-rozmiarow')}>{t(L, 'Tabela rozmiarów')}</a>
+</header>
+<nav class="nav" aria-label={t(L, 'Główne kategorie')}>
+  <ul class="wrap nav__list">
+    {mainNav.map((n) => (
+      <li class="nav__item">
+        <a class:list={['top', { 'is-hot': n.hot }]} href={href(n.path)} aria-current={active === n.path ? 'page' : undefined}>{t(L, n.label)}</a>
+        {n.cols && (
+          <div class="mega">
+            <div class="wrap mega__in">
+              {n.cols.map((col) => (
+                <div class="mega__col">
+                  <p class="mega__title">{t(L, col.title)}</p>
+                  <ul>{col.links.map((l) => <li><a class={l.sub ? 'is-sub' : undefined} href={href(l.path)}>{linkName(l)}</a></li>)}</ul>
                 </div>
+              ))}
+              <div class="mega__col mega__col--end">
+                <a class="mega__all" href={href(n.path)}>{t(L, n.all ?? 'Zobacz wszystko')}</a>
+                <a class="mega__help" href={href('tabela-rozmiarow')}>{t(L, 'Tabela rozmiarów')}</a>
               </div>
             </div>
-          )}
-        </li>
-      ))}
-    </ul>
-  </nav>
-</header>
+          </div>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>
 <div class="msearch"><div class="wrap"><Search id="q-mob" variant="mob" /></div></div>
 <div class="drawer" data-drawer hidden>
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-label={t(L, 'Menu')}>
@@ -73,7 +77,7 @@ const langPath = path === '404' ? '' : path;
         <Search id="q-drw" variant="drw" />
         <nav class="dlist" aria-label={t(L, 'Menu mobilne')}>
           {mainNav.map((n, i) => n.cols ? (
-            <button type="button" class="dlist__row" data-dsub-open={i} aria-expanded="false" aria-controls={`dsub-${i}`}>{t(L, n.label)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            <button type="button" class:list={['dlist__row', { 'is-hot': n.hot }]} data-dsub-open={i} aria-expanded="false" aria-controls={`dsub-${i}`}>{t(L, n.label)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
           ) : (
             <a class="dlist__row" href={href(n.path)}>{t(L, n.label)}</a>
           ))}

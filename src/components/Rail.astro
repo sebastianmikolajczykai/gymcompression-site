@@ -1,0 +1,15 @@
+---
+// Karuzela produktów: rząd kart przewijany strzałkami (komputer) lub palcem (telefon). Skrypt w Base.astro.
+import ProductCard from './ProductCard.astro';
+import type { Product } from '../lib/shop';
+import { langOf, t } from '../i18n';
+const L = langOf(Astro.url.pathname);
+const { items, label } = Astro.props as { items: Product[]; label: string };
+---
+<div class="rail" data-rail>
+  <button class="rail__btn rail__btn--prev" type="button" aria-label={t(L, 'Poprzednie produkty')} disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <div class="rail__track" role="list" aria-label={label}>
+    {items.map((p) => <div role="listitem"><ProductCard p={p} sizes="(max-width: 760px) 46vw, (max-width: 1100px) 33vw, 25vw" /></div>)}
+  </div>
+  <button class="rail__btn rail__btn--next" type="button" aria-label={t(L, 'Następne produkty')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</div>

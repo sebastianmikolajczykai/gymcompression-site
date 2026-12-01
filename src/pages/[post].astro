@@ -78,12 +78,12 @@ const article = {
   .art__head { display: grid; gap: var(--s-4); max-width: 60rem; }
   .art__head h1 { text-transform: none; font-size: var(--t-2xl); line-height: 1.05; }
   .art__lead { font-size: var(--t-lg); color: var(--graphite); max-width: 68ch; }
-  .art__img { width: 100%; max-width: 60rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; background: var(--chalk); }
+  .art__img { width: 100%; max-width: 60rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0; background: var(--chalk); }
   .art__cols { display: grid; grid-template-columns: minmax(0, 68ch) minmax(14rem, 18rem); gap: var(--s-7); align-items: start; }
   .art__cols :global(.prose) { font-size: 1.0625rem; }
   .art__cols :global(.prose h2) { font-size: var(--t-xl); margin-top: var(--s-4); }
   .art__cols :global(.prose a) { color: var(--tape); }
-  .art__side { position: sticky; top: 5.5rem; display: grid; gap: var(--s-4); padding: var(--s-5); border: 1px solid var(--line); border-radius: 14px; }
+  .art__side { position: sticky; top: 5.5rem; display: grid; gap: var(--s-4); padding: var(--s-5); border: 1px solid var(--line); border-radius: 0; }
   .art__side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
   .art__nav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); border-top: 1px solid var(--line); padding-top: var(--s-5); }
   .art__nav a { display: grid; gap: .35rem; text-decoration: none; }

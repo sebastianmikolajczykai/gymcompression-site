@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import ProductCard from '../../components/ProductCard.astro';
+import Rail from '../../components/Rail.astro';
 import SizeAdvisor from '../../components/SizeAdvisor.astro';
 import Shipping from '../../components/Shipping.astro';
 import SizeTable from '../../components/SizeTable.astro';
@@ -28,7 +28,7 @@ const crumbs = [{ name: t(L, 'Strona główna'), path: '' }, ...trail(col).map((
 const ldCrumbs = crumbs.map((x) => ({ ...x, path: lp(L, x.path) }));
 // Ten sam wzór w innych produktach (np. rashguard + legginsy + bluza Shadow Matrix), potem reszta kategorii bez powtórek.
 const twins = sameDesign(p0).slice(0, 8);
-const related = inCollection(col).filter((x) => x.id !== p.id && x.inStock && !twins.includes(x)).slice(0, 4);
+const related = inCollection(col).filter((x) => x.id !== p.id && x.inStock && !twins.includes(x)).slice(0, 12);
 const sale = promo(p0);
 // EN/UA: nazwa produktu już zawiera markę, więc bez dopisku typu (krótszy tytuł)
 const rawTitle = p.seoTitle || (L !== 'pl' ? (p.name.includes('Gym Compression') ? p.name : `${p.name} | Gym Compression`) : `${p.name} | ${t(L, kind(p0))} | Gym Compression`);
@@ -45,63 +45,80 @@ const returns = pageIn('refund_returns', L);
 const ogImage = p.images[0]?.original;
 // Odzież damska: osobny kalkulator i tabela (uwaga Michała 29.11.2026). Część: zestaw, legginsy (dół) albo góra.
 const women = !p0.kids && p0.categories.includes('odziez-damska');
+// Punkty pod nazwą (jak lista cech na sport2000.pl): skład zestawu albo pierwsze pozycje specyfikacji.
+const bullets = (p.setItems.length ? p.setItems : p.spec).slice(0, 7);
+const tabs = [
+  ['opis', 'Opis produktu'],
+  ...(p.setItems.length ? [['sklad', 'W zestawie']] : []),
+  ...(p.spec.length ? [['dane', 'Dane techniczne']] : []),
+  ['rozmiary', 'Tabela rozmiarów'],
+  ...(p.faq.length ? [['pytania', 'Najczęstsze pytania']] : []),
+  ['dostawa', 'Dostawa i zwroty'],
+];
+const label = !p0.inStock ? t(L, 'Brak w magazynie') : p0.setItems.length ? tf(L, 'Zestaw {n}w1', { n: p0.setItems.length }).replace(/(\d)w1/, L === 'en' ? '$1-in-1' : L === 'uk' ? '$1 в 1' : '$1w1') : p0.kids ? t(L, 'Dla dzieci') : '';
 const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bottom' : 'top';
 ---
 <Base title={title} description={description} path={path} jsonld={jsonld} ogType="product" image={ogImage}>
   <Breadcrumbs items={crumbs} />
   <div class="wrap pdp">
     <section class="gallery" aria-label={t(L, 'Zdjęcia produktu')}>
-      <div class="gallery__track" data-track tabindex="0">
-        {p.images.map((im, i) => (
-          <figure class="gallery__slide" id={`img-${i}`}>
-            <img src={imgSrc(im.base, 960)} srcset={srcset(im.base)} sizes="(max-width: 900px) 100vw, 58vw" width={im.w} height={im.h} alt={L === 'pl' ? (im.alt || p0.name) : pname(L, p0.name)} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
-          </figure>
-        ))}
+      <div class="gallery__main">
+        <div class="gallery__track" data-track tabindex="0">
+          {p.images.map((im, i) => (
+            <figure class="gallery__slide" id={`img-${i}`}>
+              <img src={imgSrc(im.base, 960)} srcset={srcset(im.base)} sizes="(max-width: 900px) 100vw, 55vw" width={im.w} height={im.h} alt={L === 'pl' ? (im.alt || p0.name) : pname(L, p0.name)} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
+            </figure>
+          ))}
+        </div>
+        {p.images.length > 1 && <>
+          <button class="gallery__arrow gallery__arrow--prev" type="button" aria-label={t(L, 'Poprzednie zdjęcie')} data-gprev><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button class="gallery__arrow gallery__arrow--next" type="button" aria-label={t(L, 'Następne zdjęcie')} data-gnext><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </>}
       </div>
       {p.images.length > 1 && (
         <div class="gallery__thumbs">
-          {p.images.map((im, i) => <a href={`#img-${i}`} data-thumb={i} aria-label={tf(L, 'Zdjęcie {i} z {n}', { i: i + 1, n: p.images.length })}><img src={imgSrc(im.base, 480)} width="96" height="120" alt="" loading="lazy" decoding="async" /></a>)}
+          {p.images.map((im, i) => <a href={`#img-${i}`} data-thumb={i} class={i === 0 ? 'on' : undefined} aria-label={tf(L, 'Zdjęcie {i} z {n}', { i: i + 1, n: p.images.length })}><img src={imgSrc(im.base, 480)} width="96" height="120" alt="" loading="lazy" decoding="async" /></a>)}
         </div>
       )}
     </section>
 
     <section class="buy" aria-label={t(L, 'Zakup')}>
       <div class="buy__in">
-        <p class="eyebrow">{t(L, kind(p0))} · {line(p0)}</p>
+        {label && <p class:list={['buy__label', { 'is-out': !p0.inStock }]}>{label}</p>}
+        <p class="buy__brand">{line(p0)}</p>
         <h1>{p.name}</h1>
-        <p class="buy__price"><span class="price">{pln(p.price)}</span>{sale && <><s class="mono">{pln(sale.ref)}</s><span class="buy__pct">−{sale.pct}%</span></>}</p>
-        {sale && <p class="buy__omnibus">{t(L, 'Najniższa cena z 30 dni przed obniżką:')} <span class="mono">{pln(sale.ref)}</span></p>}
-        {p.short && <p class="buy__short">{p.short}</p>}
-
-        {p.setItems.length > 0 && (
-          <div class="kit">
-            <p class="kit__title">{t(L, 'W zestawie')} {p.setItems.length} {plural(L, p.setItems.length, ['element', 'elementy', 'elementów'])}</p>
-            <ol>{p.setItems.map((it) => <li>{it}</li>)}</ol>
-          </div>
-        )}
+        {bullets.length > 0 && <ul class="buy__bul">{bullets.map((b) => <li>{b}</li>)}</ul>}
 
         <form class="buy__form" novalidate data-buy data-id={p.id} data-name={p.name} data-price={p.price} data-img={imgSrc(p.images[0].base, 480)} data-url={href(path)}>
-          <fieldset class="sizes">
-            <legend><span class="buy__label">{t(L, 'Rozmiar')}</span> <button type="button" class="linkbtn" data-open-sa>{p0.kids ? t(L, 'Jak dobrać rozmiar dla dziecka?') : t(L, 'Nie znasz rozmiaru?')}</button></legend>
-            <div class="sizes__grid">
-              {p.sizes.map((s) => <label class="size"><input type="radio" name="size" value={s} required /><span>{s}</span></label>)}
-            </div>
-          </fieldset>
+          <button type="button" class="sizebtn" data-open-sa aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8"/><path d="M6 8v3M9.5 8v4M13 8v3M16.5 8v4"/></svg>
+            <span>{p0.kids ? t(L, 'Jak dobrać rozmiar dla dziecka?') : t(L, 'Dobierz rozmiar')}</span>
+            <svg class="sizebtn__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
           <div class="sa-box" data-sa-box hidden>
             {p0.kids ? (
               <>
                 <KidsSizeAdvisor id={`pdp-${p.id}`} available={p.sizes} />
-                <a class="linkbtn sa-box__more" href="#rozmiary" data-open-sizes>{t(L, 'Tabela rozmiarów dla dzieci')}</a>
+                <a class="linkbtn sa-box__more" href="#rozmiary">{t(L, 'Tabela rozmiarów dla dzieci')}</a>
               </>
             ) : women ? <WomenSizeAdvisor id={`pdp-${p.id}`} available={p.sizes} part={womenPart} /> : <SizeAdvisor id={`pdp-${p.id}`} available={p.sizes} />}
           </div>
+          <fieldset class="sizes">
+            <legend class="sr-only">{t(L, 'Rozmiar')}</legend>
+            <div class="sizes__grid">
+              {p.sizes.map((s) => <label class="size"><input type="radio" name="size" value={s} required /><span>{s}</span></label>)}
+            </div>
+          </fieldset>
           <p class="buy__err" data-err hidden>{t(L, 'Wybierz rozmiar.')}</p>
+
+          <div class="buy__price"><span class:list={['price', { 'price--sale': sale }]}>{pln(p.price)}</span><span class="unit">/ {p0.setItems.length ? t(L, 'zestaw') : t(L, 'szt.')}</span>{sale && <><s class="price--old">{pln(sale.ref)}</s><span class="buy__pct">−{sale.pct}%</span></>}</div>
+          {sale && <p class="buy__omnibus">{t(L, 'Najniższa cena z 30 dni przed obniżką:')} {pln(sale.ref)}</p>}
           <button class="btn btn--block" type="submit" disabled={!p.inStock}>{p.inStock ? t(L, 'Dodaj do koszyka') : t(L, 'Chwilowo niedostępny')}</button>
           <p class="buy__ok" data-ok hidden role="status">{t(L, 'Dodano do koszyka.')} <a href={href('koszyk')}>{t(L, 'Przejdź do koszyka')}</a></p>
           <ul class="buy__facts">
             <li><span class="dot" style={p.inStock ? '' : 'background:var(--warn)'}></span>{p.inStock ? (p.stockText || t(L, 'Dostępny')) : t(L, 'Brak w magazynie')}</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>{t(L, '14 dni na zwrot bez podania przyczyny')} <a href="#dostawa">{t(L, 'szczegóły')}</a></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{t(L, 'Bezpieczne płatności online Przelewy24')}</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>{t(L, '14 dni na zwrot bez podania przyczyny')} <a href="#dostawa">{t(L, 'szczegóły')}</a></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>{t(L, 'Bezpieczne płatności online Przelewy24')}</li>
           </ul>
           <Shipping />
         </form>
@@ -109,17 +126,29 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
     </section>
   </div>
 
+  <nav class="ptabs" aria-label={t(L, 'Informacje o produkcie')}>
+    <ul class="wrap">{tabs.map(([id, name]) => <li><a href={`#${id}`}>{t(L, name)}</a></li>)}</ul>
+  </nav>
   <div class="wrap details">
-    {p.descHtml ? (
-      <details open><summary><h2>{t(L, 'Opis')}</h2></summary><div class="prose" set:html={descIn(p0, L)} /></details>
-    ) : (
-      <details open><summary><h2>{t(L, 'Opis')}</h2></summary><div class="prose"><p class="todo">Opis produktu zostanie pobrany z obecnego sklepu.</p></div></details>
+    <section id="opis" class="dsec">
+      <h2>{t(L, 'Opis produktu')}</h2>
+      {p.descHtml ? <div class="prose" set:html={descIn(p0, L)} /> : <div class="prose"><p class="todo">Opis produktu zostanie pobrany z obecnego sklepu.</p></div>}
+    </section>
+    {p.setItems.length > 0 && (
+      <section id="sklad" class="dsec">
+        <h2>{t(L, 'W zestawie')} {p.setItems.length} {plural(L, p.setItems.length, ['element', 'elementy', 'elementów'])}</h2>
+        <ol class="kit">{p.setItems.map((it) => <li>{it}</li>)}</ol>
+      </section>
     )}
     {p.spec.length > 0 && (
-      <details><summary><h2>{t(L, 'Specyfikacja')}</h2></summary><ul class="spec">{p.spec.map((s) => { const [k, ...v] = s.split(':'); return v.length ? <li><span class="spec__k">{k}</span><span>{v.join(':').trim()}</span></li> : <li class="spec__plain">{s}</li>; })}</ul></details>
+      <section id="dane" class="dsec">
+        <h2>{t(L, 'Dane techniczne')}</h2>
+        <ul class="spec">{p.spec.map((s) => { const [k, ...v] = s.split(':'); return v.length ? <li><span class="spec__k">{k}</span><span>{v.join(':').trim()}</span></li> : <li class="spec__plain">{s}</li>; })}</ul>
+      </section>
     )}
-    {p0.kids ? (
-      <details id="rozmiary"><summary><h2>{t(L, 'Tabela rozmiarów')}</h2></summary>
+    <section id="rozmiary" class="dsec">
+      <h2>{t(L, 'Tabela rozmiarów')}</h2>
+      {p0.kids ? (
         <div class="details__body">
           <KidsSizeTable />
           <p class="note">{t(L, 'Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Zakresy uwzględniają zapas na wzrost, a materiał jest elastyczny. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')}</p>
@@ -130,29 +159,32 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
             </figure>
           )}
         </div>
-      </details>
-    ) : (
-      <details><summary><h2>{t(L, 'Tabela rozmiarów')}</h2></summary>
-        {women ? <div class="details__body"><WomenSizeTable /><p class="note">{t(L, 'Wymiary ciała w cm. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')} <a href={href('tabela-rozmiarow') + '#kobiety'}>{t(L, 'Jak się zmierzyć')}</a></p></div> : <div class="details__body"><SizeTable /><p class="note">{t(L, 'A: wzrost, B: obwód klatki piersiowej. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')} <a href={href('tabela-rozmiarow')}>{t(L, 'Jak się zmierzyć')}</a></p></div>}
-      </details>
-    )}
+      ) : women ? (
+        <div class="details__body"><WomenSizeTable /><p class="note">{t(L, 'Wymiary ciała w cm. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')} <a href={href('tabela-rozmiarow') + '#kobiety'}>{t(L, 'Jak się zmierzyć')}</a></p></div>
+      ) : (
+        <div class="details__body"><SizeTable /><p class="note">{t(L, 'A: wzrost, B: obwód klatki piersiowej. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')} <a href={href('tabela-rozmiarow')}>{t(L, 'Jak się zmierzyć')}</a></p></div>
+      )}
+    </section>
     {p.faq.length > 0 && (
-      <details><summary><h2>{t(L, 'Najczęstsze pytania')}</h2></summary><dl class="faq">{p.faq.map((f) => <><dt>{f.q}</dt><dd>{f.a}</dd></>)}</dl></details>
+      <section id="pytania" class="dsec">
+        <h2>{t(L, 'Najczęstsze pytania')}</h2>
+        <div class="faq">{p.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+      </section>
     )}
-    <details id="dostawa"><summary><h2>{t(L, 'Dostawa i zwroty')}</h2></summary>
+    <section id="dostawa" class="dsec">
+      <h2>{t(L, 'Dostawa i zwroty')}</h2>
       <div class="prose">
         {shipping?.html ? <Fragment set:html={shipping.html} /> : <p class="todo">Warunki dostawy zostaną przeniesione ze strony „Wysyłka i dostawa”.</p>}
         {returns?.html && <Fragment set:html={returns.html} />}
       </div>
-    </details>
+    </section>
   </div>
 
   {twins.length > 0 && (
     <section class="section" aria-labelledby="twin-h">
       <div class="wrap">
-        <div class="section__head"><h2 id="twin-h">{t(L, 'Ten sam wzór')}: {design(p0)}</h2></div>
-        <p class="twin__lead">{t(L, 'Dobierz pozostałe elementy w tej samej kolorystyce.')}</p>
-        <div class="grid">{twins.map((r) => <ProductCard p={r} />)}</div>
+        <div class="section__head"><div><h2 id="twin-h">{t(L, 'Ten sam wzór')}: {design(p0)}</h2><p class="twin__lead">{t(L, 'Dobierz pozostałe elementy w tej samej kolorystyce.')}</p></div></div>
+        <Rail items={twins} label={t(L, 'Ten sam wzór')} />
       </div>
     </section>
   )}
@@ -160,8 +192,8 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
   {related.length > 0 && (
     <section class="section" aria-labelledby="rel-h">
       <div class="wrap">
-        <div class="section__head"><h2 id="rel-h">{t(L, 'Może Ci się spodobać')}</h2><a class="link-arrow" href={href(col.path)}>{t(L, col.name)}</a></div>
-        <div class="grid">{related.map((r) => <ProductCard p={r} />)}</div>
+        <div class="section__head"><h2 id="rel-h">{t(L, 'Może Ci się spodobać')}</h2><a class="link-u" href={href(col.path)}>{t(L, 'Zobacz wszystko')}</a></div>
+        <Rail items={related} label={t(L, 'Może Ci się spodobać')} />
       </div>
     </section>
   )}
@@ -174,93 +206,112 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
 </Base>
 
 <style>
-  .pdp { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s-7); align-items: start; }
+  .pdp { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s-7); align-items: start; padding-top: var(--s-2); }
   .gallery { display: grid; gap: var(--s-3); min-width: 0; }
-  .gallery__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .gallery__slide { margin: 0; background: var(--paper); aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; }
-  .gallery__slide:first-child { grid-column: 1 / -1; aspect-ratio: 1 / 1; }
-  /* Całe zdjęcie, bez ucinania (zdjęcia mają różne proporcje: 1:1 i 2:3). */
-  .gallery__slide img { width: 100%; height: 100%; object-fit: contain; }
-  .gallery__thumbs { display: none; }
-  .buy { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--hdr-h) + 1rem); }
-  .buy__in { display: grid; gap: var(--s-4); }
-  .buy h1 { font-size: var(--t-xl); font-stretch: 110%; text-transform: none; line-height: 1.1; }
-  .buy__price { display: flex; gap: var(--s-3); align-items: baseline; }
-  .buy__price .price { font-size: 1.5rem; }
-  .buy__price s { color: var(--muted); }
-  .buy__short { color: var(--graphite); }
-  /* Skład zestawu (wariant C): bez tła, cienkie linie między elementami, zwykły krój tekstu. */
-  .kit { border-top: 1px solid var(--line); padding-top: var(--s-4); display: grid; gap: var(--s-1); }
-  .kit__title { margin: 0; font: 500 var(--t-md)/1.3 var(--f-body); color: var(--ink); }
-  .kit ol { margin: 0; padding: 0; list-style: none; }
-  .kit li { padding: .7rem 0; border-bottom: 1px solid var(--line); line-height: 1.4; }
-  .kit li::first-letter { text-transform: uppercase; }
-  .buy__form { display: grid; gap: var(--s-4); }
-  .sizes { border: 0; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
-  .sizes legend { display: flex; width: 100%; justify-content: space-between; align-items: baseline; padding: 0; margin-bottom: var(--s-3); }
-  .sizes__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.2rem, 1fr)); gap: 6px; }
+  .gallery__main { position: relative; }
+  .gallery__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--img); }
+  .gallery__track::-webkit-scrollbar { display: none; }
+  .gallery__slide { flex: 0 0 100%; margin: 0; aspect-ratio: 1 / 1; scroll-snap-align: start; }
+  .gallery__slide img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .gallery__arrow { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; background: transparent; color: var(--ink); }
+  .gallery__arrow svg { width: 26px; height: 26px; }
+  .gallery__arrow:hover { color: var(--tape); }
+  .gallery__arrow--prev { left: .25rem; }
+  .gallery__arrow--next { right: .25rem; }
+  .gallery__thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+  .gallery__thumbs a { flex: 0 0 5.25rem; aspect-ratio: 4 / 5; background: var(--img); border: 1px solid var(--line-2); }
+  .gallery__thumbs a.on { border-color: var(--ink); }
+  .gallery__thumbs img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .buy { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--hdr-h) + 1rem); padding-left: var(--s-7); border-left: 1px solid var(--line-2); }
+  .buy__in { display: grid; gap: var(--s-3); }
+  .buy__label { justify-self: start; padding: .25rem .5rem; border: 1px solid var(--ok); color: var(--ok); font: 700 var(--t-xs)/1 var(--f-body); }
+  .buy__label.is-out { border-color: var(--muted); color: var(--muted); }
+  .buy__brand { font: 600 .9375rem/1.3 var(--f-body); color: var(--muted); margin-top: .25rem; }
+  .buy h1 { font-size: clamp(1.5rem, 1.25rem + .8vw, 1.875rem); line-height: 1.2; }
+  .buy__bul { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; gap: .45rem; font-size: var(--t-md); }
+  .buy__bul li { display: flex; gap: .7rem; align-items: baseline; }
+  .buy__bul li::before { content: ""; flex: none; width: .8rem; height: .8rem; border-radius: 50%; background: var(--tape) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / .55rem no-repeat; translate: 0 .1rem; }
+  .buy__bul li::first-letter { text-transform: uppercase; }
+  .buy__form { display: grid; gap: var(--s-4); margin-top: var(--s-4); }
+  .sizebtn { justify-self: start; display: inline-flex; align-items: center; gap: .8rem; height: 3.1rem; padding: 0 1rem; border: 1px solid var(--ink); background: var(--paper); font: 600 var(--t-md)/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; }
+  .sizebtn svg { width: 22px; height: 22px; flex: none; }
+  .sizebtn .sizebtn__chev { width: 14px; height: 14px; transition: transform .15s; }
+  .sizebtn[aria-expanded="true"] .sizebtn__chev { transform: rotate(90deg); }
+  .sizebtn:hover { background: var(--ink); color: #fff; }
+  .sizes { border: 0; margin: 0; padding: 0; }
+  .sizes__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.3rem, 1fr)); gap: 6px; max-width: 26rem; }
   .size { position: relative; }
   .size input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .size span { display: grid; place-items: center; height: 3.1rem; border: 1px solid var(--line); border-radius: 8px; font: 600 var(--t-md)/1 var(--f-mono); transition: border-color .12s; }
+  .size span { display: grid; place-items: center; height: 3rem; border: 1px solid var(--line); font: 600 var(--t-md)/1 var(--f-body); transition: border-color .12s; }
   .size:hover span { border-color: var(--ink); }
   .size input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .size input:focus-visible + span { outline: 2px solid var(--tape); outline-offset: 2px; }
+  .size input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
   .size.flash span { box-shadow: 0 0 0 3px var(--tape); }
   .linkbtn { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; font-size: var(--t-sm); color: var(--ink); }
-  .sa-box { padding: var(--s-4); border: 1px solid var(--line); border-radius: 12px; background: var(--chalk); }
-  .buy__err { color: #b3261e; font-size: var(--t-sm); }
+  .sa-box { padding: var(--s-4); border: 1px solid var(--line); background: var(--chalk); }
+  .buy__err { color: var(--tape); font-size: var(--t-sm); font-weight: 600; }
   .buy__ok { font-size: var(--t-sm); color: var(--ok); }
-  /* Listy w kolumnie zakupu w jednym stylu (wariant C): wiersze oddzielone cienką linią, zwykły krój. */
-  .buy__label { font: 500 var(--t-md)/1.3 var(--f-body); color: var(--ink); }
-  .buy__facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); display: grid; font-size: var(--t-sm); color: var(--graphite); }
-  .buy__facts li { display: flex; gap: .6rem; align-items: center; padding: .7rem 0; border-bottom: 1px solid var(--line); }
-  .buy__facts li { flex-wrap: wrap; }
-  .buy__facts svg { flex: none; width: 1.15rem; height: 1.15rem; color: var(--ink); }
+  .buy__price { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: baseline; padding-top: var(--s-3); border-top: 1px solid var(--line-2); }
+  .buy__price .price { font-size: 1.75rem; }
+  .buy__pct { padding: .2rem .45rem; background: var(--tape); color: #fff; font: 700 .8rem/1 var(--f-body); }
+  .buy__omnibus { margin-top: -.6rem; font-size: var(--t-xs); color: var(--muted); }
+  .buy__facts { list-style: none; margin: 0; padding: 0; display: grid; font-size: var(--t-sm); color: var(--graphite); }
+  .buy__facts li { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: .55rem 0; border-bottom: 1px solid var(--line-2); }
+  .buy__facts svg { flex: none; width: 1.15rem; height: 1.15rem; color: var(--tape); }
   .buy__facts .dot { margin-inline: calc((1.15rem - 8px) / 2); }
-  .buy__pct { margin-left: .5rem; padding: .2rem .45rem; border-radius: 4px; background: #b3261e; color: #fff; font: 600 .8rem/1 var(--f-mono); vertical-align: middle; }
-  .buy__omnibus { margin-top: -.4rem; font-size: var(--t-xs); color: var(--muted); }
-  .twin__lead { margin: calc(-1 * var(--s-3)) 0 var(--s-5); color: var(--graphite); }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+  .twin__lead { margin-top: .4rem; color: var(--graphite); }
 
-  .details { margin-top: var(--s-8); max-width: 920px; }
-  .details details { border-top: 1px solid var(--line); }
-  .details details:last-child { border-bottom: 1px solid var(--line); }
-  .details summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: var(--s-5) 0; }
-  .details summary::-webkit-details-marker { display: none; }
-  .details summary h2 { font-size: var(--t-lg); }
-  .details summary::after { content: "+"; font: 400 1.6rem/1 var(--f-mono); }
-  .details details[open] summary::after { content: "–"; }
-  .details details > :not(summary) { padding-bottom: var(--s-6); }
+  /* Zakładki z kotwicami do sekcji opisu (przyklejone pod menu) */
+  .ptabs { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--hdr-h)); z-index: 6; margin-top: var(--s-8); background: var(--paper); border-block: 1px solid var(--line-2); }
+  .ptabs ul { list-style: none; display: flex; gap: var(--s-6); overflow-x: auto; scrollbar-width: none; }
+  .ptabs ul::-webkit-scrollbar { display: none; }
+  .ptabs a { display: flex; align-items: center; height: 3.25rem; font: 600 .9375rem/1 var(--f-display); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; white-space: nowrap; box-shadow: inset 0 -2px 0 transparent; }
+  .ptabs a:hover, .ptabs a.on { color: var(--tape); box-shadow: inset 0 -2px 0 var(--tape); }
+  .details { max-width: 980px; margin-left: max(var(--gutter-l), calc((100% - var(--wrap)) / 2 + var(--gutter-l))); margin-right: auto; padding-inline: 0; }
+  .dsec { display: grid; gap: var(--s-4); padding-block: var(--s-7) 0; scroll-margin-top: calc(var(--hdr-h) + 4.5rem); }
+  .dsec > h2 { font-size: clamp(1.4rem, 1.2rem + .7vw, 1.75rem); }
   .details__body { display: grid; gap: var(--s-4); }
   .note, .todo { font-size: var(--t-sm); color: var(--muted); }
-  .spec { list-style: none; margin: 0; padding: 0; display: grid; }
-  .spec li { display: grid; grid-template-columns: 12rem 1fr; gap: var(--s-4); padding: .7rem 0; border-bottom: 1px solid var(--line); }
-  .spec__k { font-size: var(--t-sm); color: var(--muted); }
-  .spec__plain { grid-template-columns: 1fr !important; }
-  .faq { margin: 0; display: grid; gap: var(--s-4); }
-  .faq dt { font-weight: 600; }
-  .faq dd { margin: .25rem 0 0; color: var(--graphite); }
+  .kit { margin: 0; padding: 0; list-style: none; counter-reset: k; border-top: 1px solid var(--line-2); }
+  .kit li { counter-increment: k; display: flex; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--line-2); }
+  .kit li::before { content: counter(k); flex: none; width: 1.6rem; font: 700 1rem/1.5 var(--f-display); color: var(--tape); }
+  .kit li::first-letter { text-transform: uppercase; }
+  .spec { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-2); }
+  .spec li { display: grid; grid-template-columns: 14rem 1fr; gap: var(--s-4); padding: .75rem 0; border-bottom: 1px solid var(--line-2); }
+  .spec li:nth-child(odd) { background: var(--chalk); }
+  .spec li > * { padding-inline: .75rem; }
+  .spec__k { font-weight: 600; }
+  .spec__plain { grid-template-columns: 1fr !important; padding-inline: .75rem !important; }
+  .faq { border-top: 1px solid var(--line-2); }
+  .faq details { border-bottom: 1px solid var(--line-2); }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: var(--s-4); padding: 1rem 0; font-weight: 600; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; font: 400 1.5rem/1 var(--f-body); color: var(--tape); }
+  .faq details[open] summary::after { content: "−"; }
+  .faq p { padding-bottom: 1rem; color: var(--graphite); }
 
-  .sticky-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: var(--s-3); padding: .6rem var(--gutter-r) calc(.6rem + env(safe-area-inset-bottom, 0px)) var(--gutter-l); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px -20px rgb(16 19 21 / .4); }
+  .sticky-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: var(--s-3); padding: .6rem var(--gutter-r) calc(.6rem + env(safe-area-inset-bottom, 0px)) var(--gutter-l); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px -20px rgb(0 0 0 / .4); }
   .sticky-buy__name { flex: 1; min-width: 0; font-weight: 600; font-size: var(--t-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sticky-buy .btn { min-height: 2.75rem; padding: 0 1.1rem; }
 
+  @media (max-width: 1100px) { .buy { padding-left: var(--s-5); } .pdp { gap: var(--s-5); } }
   @media (max-width: 900px) {
-    .pdp { grid-template-columns: 1fr; gap: var(--s-5); }
-    .buy { position: static; }
+    .pdp { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+    .buy { position: static; padding-left: 0; border-left: 0; }
     .gallery { margin-inline: calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r)); }
-    .gallery__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0; scrollbar-width: none; }
-    .gallery__track::-webkit-scrollbar { display: none; }
-    .gallery__slide, .gallery__slide:first-child { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 1 / 1; border-radius: 0; }
-    .gallery__thumbs { display: flex; gap: 6px; overflow-x: auto; padding-inline: var(--gutter-l) var(--gutter-r); }
-    .gallery__thumbs a { flex: 0 0 3.5rem; border-radius: 4px; overflow: hidden; background: var(--chalk); border: 1px solid transparent; }
-    .gallery__thumbs a.on { border-color: var(--ink); }
+    .gallery__thumbs { padding-inline: var(--gutter-l) var(--gutter-r); }
+    .gallery__thumbs a { flex-basis: 3.75rem; }
     .spec li { grid-template-columns: 1fr; gap: .2rem; }
+    .ptabs { margin-top: var(--s-7); }
+    .ptabs ul { gap: var(--s-5); }
+    .ptabs a { height: 3rem; font-size: .875rem; }
+    .details { margin-inline: 0; padding-inline: var(--gutter-l) var(--gutter-r); }
+    .dsec { padding-top: var(--s-6); }
   }
   .kids-dims { margin: var(--s-5) 0 0; max-width: 40rem; }
-  .kids-dims img { width: 100%; height: auto; border-radius: 4px; background: var(--paper); }
+  .kids-dims img { width: 100%; height: auto; background: var(--paper); }
   .kids-dims figcaption { margin-top: var(--s-2); }
-  #rozmiary { scroll-margin-top: 5rem; }
   .sa-box__more { display: inline-block; margin-top: var(--s-3); }
   @media (min-width: 901px) { .sticky-buy { display: none !important; } }
 </style>
@@ -269,10 +320,8 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
     var form = document.querySelector('[data-buy]'); if (!form) return;
     var err = form.querySelector('[data-err]'), ok = form.querySelector('[data-ok]'), box = form.querySelector('[data-sa-box]');
     var openSa = form.querySelector('[data-open-sa]');
-    if (openSa && box) openSa.addEventListener('click', function () { box.hidden = !box.hidden; var i = box.querySelector('input'); if (!box.hidden && i) i.focus(); });
+    if (openSa && box) openSa.addEventListener('click', function () { box.hidden = !box.hidden; openSa.setAttribute('aria-expanded', String(!box.hidden)); var i = box.querySelector('input'); if (!box.hidden && i) i.focus(); });
     // Odzież dziecięca: link pod kalkulatorem otwiera tabelę rozmiarów dla dzieci
-    var openSizes = form.querySelector('[data-open-sizes]'), sizesBox = document.getElementById('rozmiary');
-    if (openSizes && sizesBox) openSizes.addEventListener('click', function () { sizesBox.open = true; });
     document.addEventListener('gc:size', function (e) {
       var r = form.querySelector('input[name=size][value="' + e.detail + '"]');
       if (r) { r.checked = true; var l = r.closest('.size'); l.classList.add('flash'); setTimeout(function () { l.classList.remove('flash'); }, 1200); }
@@ -289,7 +338,20 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
     var track = document.querySelector('[data-track]'), thumbs = document.querySelectorAll('[data-thumb]');
     if (track && thumbs.length) {
       track.addEventListener('scroll', function () { var i = Math.round(track.scrollLeft / track.clientWidth); thumbs.forEach(function (t, k) { t.classList.toggle('on', k === i); }); }, { passive: true });
-      thumbs.forEach(function (t) { t.addEventListener('click', function (e) { if (getComputedStyle(track).display === 'flex') { e.preventDefault(); track.scrollTo({ left: track.clientWidth * Number(t.dataset.thumb), behavior: 'smooth' }); } }); });
+      thumbs.forEach(function (t) { t.addEventListener('click', function (e) { e.preventDefault(); track.scrollTo({ left: track.clientWidth * Number(t.dataset.thumb), behavior: 'smooth' }); }); });
+    }
+    var gp = document.querySelector('[data-gprev]'), gn = document.querySelector('[data-gnext]');
+    if (track && gp && gn) {
+      var cnt = track.children.length;
+      function gidx() { return Math.round(track.scrollLeft / track.clientWidth); }
+      gp.addEventListener('click', function () { track.scrollTo({ left: track.clientWidth * ((gidx() - 1 + cnt) % cnt), behavior: 'smooth' }); });
+      gn.addEventListener('click', function () { track.scrollTo({ left: track.clientWidth * ((gidx() + 1) % cnt), behavior: 'smooth' }); });
+    }
+    // Zakładki: podświetl sekcję, którą widać
+    var tabs = document.querySelectorAll('.ptabs a');
+    if (tabs.length && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) tabs.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id); }); }); }, { rootMargin: '-30% 0px -60% 0px' });
+      document.querySelectorAll('.dsec').forEach(function (s) { io.observe(s); });
     }
     // Pasek "kup" na telefonie, gdy formularz zniknie z ekranu
     var sticky = document.querySelector('[data-sticky]');

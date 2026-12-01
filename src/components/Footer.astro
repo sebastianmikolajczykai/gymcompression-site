@@ -1,4 +1,6 @@
 ---
+// Stopka wzorem dużych sklepów sportowych: cztery kafelki korzyści, ciemny pas z pomocą przy doborze rozmiaru,
+// kolumny linków i dolny pasek. Tylko potwierdzone warunki (dostawa i godziny wysyłki: strona „Wysyłka i dostawa”).
 import { company, collections } from '../data/catalog';
 import { href as hrefPl } from '../lib/shop';
 import { langOf, t } from '../i18n';
@@ -8,44 +10,63 @@ const href = (p: string) => hrefPl(p, L);
 const plOnly = L !== 'pl' ? ` (${t(L, 'po polsku')})` : '';
 const shop = ['odziez-kompresyjna-meska', 'odziez-kompresyjna-damska', 'odziez-kompresyjna-dziecieca', 'zestawy-kompresyjne', 'zestawy-kompresyjne/spartan', 'rashguardy', 'legginsy-kompresyjne', 'spodenki-kompresyjne', 'bluzy-kompresyjne'].map((p) => collections.find((c) => c.path === p)!);
 const year = new Date().getFullYear();
+const tel = company.phone.replace(/[^\d+]/g, '');
 ---
+<ul class="wrap perks" aria-label={t(L, 'Zakupy w Gym Compression')}>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4.2l3.3 3.4V16h-7.5z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><strong>{t(L, 'Darmowa dostawa')}</strong><span>{t(L, 'do Paczkomatu InPost i punktu DPD')}</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><strong>{t(L, 'Wysyłka tego samego dnia')}</strong><span>{t(L, 'InPost do 13:30, DPD do 15:30')}</span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg><strong>{t(L, 'Łatwe zwroty')}</strong><span><a href={href('refund_returns')}>{t(L, '14 dni na zwrot')}</a></span></li>
+  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><strong>{t(L, 'Bezpieczne płatności')}</strong><span>{t(L, 'online przez Przelewy24')}</span></li>
+</ul>
 <footer class="ftr">
   <div class="wrap">
-    <div class="ftr__grid">
-      <div style="display:grid;gap:1rem;align-content:start">
-        <a class="logo" href={href('')}><img src="/img/logo-white.png" width="360" height="108" alt="Gym Compression" loading="lazy" /></a>
-        <p style="max-width:34ch;font-size:.9rem">{t(L, 'Odzież kompresyjna i termoaktywna na siłownię, sporty walki, crossfit i bieganie.')}</p>
-      </div>
+    <div class="ftr__band">
       <div>
-        <h2>{t(L, 'Sklep')}</h2>
+        <h2>{t(L, 'Nie wiesz, jaki rozmiar wybrać?')}</h2>
+        <p>{t(L, 'Zadzwoń albo napisz na WhatsApp. Pomożemy dobrać rozmiar do wzrostu i wagi.')} <a href={href('tabela-rozmiarow')} style="text-decoration:underline">{t(L, 'Tabela rozmiarów')}</a></p>
+      </div>
+      <div class="ftr__cta">
+        <a class="btn" href={`tel:${tel}`}>{company.phone.replace('+48 ', '')}</a>
+        <a class="btn btn--ghost" href={`https://wa.me/${company.phone.replace(/\D/g, '')}`} rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="ftr__grid">
+      <div>
+        <h2 class="ftr__h">{t(L, 'Sklep')}</h2>
         <ul>{shop.map((c) => <li><a href={href(c.path)}>{t(L, c.name)}</a></li>)}</ul>
       </div>
       <div>
-        <h2>{t(L, 'Pomoc')}</h2>
+        <h2 class="ftr__h">{t(L, 'Zakupy')}</h2>
         <ul>
+          <li><a href={href('koszyk')}>{t(L, 'Koszyk')}</a></li>
           <li><a href={href('tabela-rozmiarow')}>{t(L, 'Tabela rozmiarów')}</a></li>
-          <li><a href={hrefPl('blog')} hreflang={L !== 'pl' ? 'pl' : undefined}>{t(L, 'Blog')}{plOnly}</a></li>
           <li><a href={href('wysylka-i-dostawa')}>{t(L, 'Wysyłka i dostawa')}</a></li>
           <li><a href={href('refund_returns')}>{t(L, 'Zwroty i reklamacje')}</a></li>
+          <li><a href={hrefPl('blog')} hreflang={L !== 'pl' ? 'pl' : undefined}>{t(L, 'Blog')}{plOnly}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="ftr__h">{t(L, 'Regulaminy')}</h2>
+        <ul>
           <li><a href={href('regulamin')}>{t(L, 'Regulamin')}</a></li>
           <li><a href={href('polityka-prywatnosci')}>{t(L, 'Polityka prywatności')}</a></li>
           <li><a href={href('polityka-cookies')}>{t(L, 'Polityka cookies')}</a></li>
           <li><a href={href('kontakt')}>{t(L, 'Kontakt')}</a></li>
         </ul>
       </div>
-      <div>
-        <h2>{t(L, 'Kontakt')}</h2>
+      <div class="ftr__about">
+        <h2 class="ftr__h" style="margin:0">{t(L, 'Kontakt')}</h2>
         <ul>
           <li>{company.street}<br />{company.postal} {company.city}</li>
-          <li class="mono"><a href={`tel:${company.phone.replace(/[^\d+]/g, '')}`}>{company.phone}</a></li>
-          <li><a href={`https://wa.me/${company.phone.replace(/\D/g, '')}`} rel="noopener">WhatsApp</a></li>
-          <li class="mono"><a href={`mailto:${company.email}`}>{company.email}</a></li>
+          <li><a href={`tel:${tel}`}>{company.phone}</a></li>
+          <li><a href={`mailto:${company.email}`}>{company.email}</a></li>
         </ul>
       </div>
     </div>
     <div class="ftr__base">
+      <a class="logo" href={href('')} aria-label="Gym Compression"><img src="/img/logo-white.png" width="360" height="108" alt="" loading="lazy" style="height:2rem" /></a>
+      <span>{t(L, 'Odzież kompresyjna i termoaktywna na siłownię, sporty walki, crossfit i bieganie.')}</span>
       <span>© {year} Gym Compression</span>
-      <span>{t(L, 'Płatności online: Przelewy24')}</span>
     </div>
   </div>
 </footer>

@@ -35,14 +35,14 @@ const data = JSON.stringify({ heights, weights, matrix, table: sizeTable, availa
   .sa { display: grid; gap: var(--s-4); }
   .sa__form { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--s-3); align-items: end; }
   .sa__form label { display: grid; gap: .35rem; }
-  .sa__field { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--line); border-radius: 10px; padding: 0 .9rem; background: var(--paper); height: 3.25rem; }
+  .sa__field { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--line); border-radius: 0; padding: 0 .9rem; background: var(--paper); height: 3.25rem; }
   .sa__field:focus-within { border-color: var(--tape); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tape) 18%, transparent); }
   .sa__field input { border: 0; outline: 0; width: 100%; min-width: 0; font: 600 1.15rem/1 var(--f-mono); background: transparent; color: var(--ink); }
   .sa__field .mono { color: var(--muted); font-size: var(--t-sm); }
   .sa__out { min-height: 3.5rem; }
   .sa :global(.sa__hint) { color: var(--muted); font-size: var(--t-sm); }
   /* Wynik wstawiany przez skrypt (innerHTML) nie ma atrybutu zakresu Astro, dlatego :global. */
-  .sa :global(.sa__res) { display: flex; gap: var(--s-4); align-items: center; padding: var(--s-4); border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
+  .sa :global(.sa__res) { display: flex; gap: var(--s-4); align-items: center; padding: var(--s-4); border-radius: 0; background: var(--paper); border: 1px solid var(--line); }
   .sa :global(.sa__size) { font: 900 2.4rem/1 var(--f-display); font-stretch: 125%; min-width: 3.5ch; color: var(--tape); }
   .sa :global(.sa__res p) { font-size: var(--t-sm); color: var(--graphite); }
   .sa :global(.sa__res .eyebrow) { display: block; color: var(--ink); margin-bottom: .25rem; }
