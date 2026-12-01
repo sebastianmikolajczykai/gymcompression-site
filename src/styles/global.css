@@ -26,8 +26,11 @@
   --wrap: 1360px;
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
-  color-scheme: light;
+  color-scheme: only light; /* strona zawsze jasna: wyłącza automatyczny ciemny tryb przeglądarek w telefonach (Chrome, Samsung Internet) */
 }
+
+/* Ciemny tryb telefonu: strona świadomie zostaje jasna (część przeglądarek, np. Samsung Internet, nie przyciemnia stron, które obsługują ten media query) */
+@media (prefers-color-scheme: dark) { :root { color-scheme: only light; } html, body { background: #fff; color: var(--ink); } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hdr-h) + 1rem); }

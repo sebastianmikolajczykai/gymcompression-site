@@ -45,11 +45,12 @@ const slides = [
   { img: IMG('2026-04-spartan-blue-and-black-koszulka2'), wide: 'sporty-walki', pos: 'center 35%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
   { img: IMG('allegro-3w1-gym-compression-noir-fit-bluza-top-legginsy-3'), wide: 'damskie', pos: 'center 30%', eyebrow: 'Damskie', title: 'Kompresja dla kobiet', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
 ];
-const tiles = [
-  { img: '2026-03-spartan-black-rashguard-dlugi-rekaw-2', label: 'Zestawy', path: 'zestawy-kompresyjne' },
+// Zdjęcia kafelków wybrane przez Sebastiana 1.12.2026 (plansze warianty-zdjec-2026-12-01): Zestawy B, Rashguardy A, Damskie D, Dziecięce C.
+const tiles: { img: string; label: string; path: string; pos?: string }[] = [
+  { img: '2026-04-spartan-zestaw-meski-5w1-black-and-grey', label: 'Zestawy', path: 'zestawy-kompresyjne' },
   { img: '2026-04-spartan-black-and-blue-rashguard-2', label: 'Rashguardy', path: 'rashguardy' },
-  { img: 'allegro-3w1-gym-compression-noir-fit-bluza-top-legginsy-4', label: 'Damskie', path: 'odziez-kompresyjna-damska' },
-  { img: 'allegro-5w1-spartan-dzieciecy-7', label: 'Dziecięce', path: 'odziez-kompresyjna-dziecieca' },
+  { img: 'allegro-top-sportowy-gym-compression-noir-fit-2', pos: 'center top', label: 'Damskie', path: 'odziez-kompresyjna-damska' },
+  { img: 'allegro-5w1-spartan-dzieciecy-9', label: 'Dziecięce', path: 'odziez-kompresyjna-dziecieca' },
 ];
 const setItems = inCollection(byPath('zestawy-kompresyjne')!).filter((p) => p.inStock).slice(0, 12);
 const spartanItems = inCollection(byPath('zestawy-kompresyjne/spartan')!).filter((p) => p.inStock).slice(0, 12);
@@ -66,26 +67,25 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   ]}
 >
   <section class="hero" aria-roledescription="carousel" aria-label={t(L, 'Polecane kategorie')} data-hero>
-    <div class="hero__track" data-hero-track>
-      {slides.map((s, i) => (
-        <div class="slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`} id={`slide-${i}`}>
-          <picture>
-            <source media="(min-width: 761px)" srcset={`/img/hero/${s.wide}-960.webp 960w, /img/hero/${s.wide}-1600.webp 1600w, /img/hero/${s.wide}-2400.webp 2400w`} sizes="100vw" width="2400" height="1000" />
-            <img class="slide__img" src={imgSrc(s.img.base, 960)} srcset={srcset(s.img.base)} sizes="100vw" width={s.img.w} height={s.img.h} alt="" style={`object-position:${s.pos}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" />
-          </picture>
-          <div class="wrap slide__in">
-            <div class="slide__copy">
-              <p class="slide__eyebrow">{t(L, s.eyebrow)}</p>
-              <h2 class="slide__title">{t(L, s.title)}</h2>
-              <a class="btn-pill" href={href(s.path)} tabindex={i === 0 ? undefined : -1}>{t(L, s.cta)}</a>
+    <div class="hero__viewport">
+      <div class="hero__track" data-hero-track aria-live="off">
+        {slides.map((s, i) => (
+          <div class={`slide${i === 0 ? ' is-active' : ''}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`} id={`slide-${i}`} style={`--bg:url(/img/hero/${s.wide}-bg.webp)`} data-slide>
+            <img class="slide__img" src={imgSrc(s.img.base, 960)} srcset={srcset(s.img.base)} sizes="(min-width: 761px) 30rem, 100vw" width={s.img.w} height={s.img.h} alt="" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" draggable="false" />
+            <div class="wrap slide__in">
+              <div class="slide__copy">
+                <p class="slide__eyebrow">{t(L, s.eyebrow)}</p>
+                <h2 class="slide__title">{t(L, s.title)}</h2>
+                <a class="btn-pill" href={href(s.path)} tabindex={i === 0 ? undefined : -1} draggable="false">{t(L, s.cta)}</a>
+              </div>
             </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
     <div class="hero__ctrl">
-      <div class="hero__dots">{slides.map((_, i) => <button type="button" aria-label={`${t(L, 'Slajd')} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} data-dot={i}></button>)}</div>
-      <button class="hero__pause" type="button" aria-label={t(L, 'Zatrzymaj przewijanie')} data-pause><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3" height="12"/><rect x="14" y="6" width="3" height="12"/></svg></button>
+      <div class="hero__dots">{slides.map((_, i) => <button type="button" aria-label={`${t(L, 'Slajd')} ${i + 1}`} aria-controls={`slide-${i}`} aria-current={i === 0 ? 'true' : undefined} data-dot={i}><span></span></button>)}</div>
+      <button class="hero__pause" type="button" aria-label={t(L, 'Zatrzymaj przewijanie')} aria-pressed="false" data-pause data-l-pause={t(L, 'Zatrzymaj przewijanie')} data-l-play={t(L, 'Wznów przewijanie')}><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3" height="12"/><rect x="14" y="6" width="3" height="12"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
     </div>
   </section>
 
@@ -97,7 +97,7 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   <section class="wrap tiles" aria-label={t(L, 'Kategorie')}>
     {tiles.map((x) => (
       <a class="tile" href={href(x.path)}>
-        <img src={imgSrc(x.img, 960)} srcset={srcset(x.img)} sizes="(max-width: 760px) 50vw, 25vw" width="960" height="1200" alt="" loading="lazy" decoding="async" />
+        <img src={imgSrc(x.img, 960)} srcset={srcset(x.img)} sizes="(max-width: 760px) 50vw, 25vw" width="960" height="1200" alt="" loading="lazy" decoding="async" style={x.pos ? `object-position:${x.pos}` : undefined} />
         <span class="tile__label">{t(L, x.label)}</span>
       </a>
     ))}
@@ -174,36 +174,61 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
 </Base>
 
 <style>
-  /* Baner: ciemne tło, tekst z lewej, zdjęcie z prawej; na telefonie zdjęcie pod tekstem na całą szerokość */
-  .hero { position: relative; background: #181516; color: #fff; }
-  .hero__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .hero__track::-webkit-scrollbar { display: none; }
-  .slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; height: clamp(24rem, 41.6vw, 36rem); overflow: hidden; }
-  /* Komputer: poziomy kadr (scripts/hero/make-hero.py), zdjęcie po prawej, ciemne tło pod tekstem po lewej */
-  .slide__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  @media (min-width: 761px) { .slide__img { object-position: 70% center !important; } }
-  .slide__in { position: relative; z-index: 1; height: 100%; display: flex; align-items: center; }
+  /* Baner: ciemne tło, tekst z lewej, zdjęcie z prawej; na telefonie zdjęcie pod tekstem na całą szerokość.
+     Karuzela wzorem dużych sklepów: przesuwa się sama co 5 s w kółko, płynne przejście, wskaźniki z paskiem postępu,
+     przesuwanie palcem, pauza. Przy prefers-reduced-motion nie przewija się sama i bez animacji. */
+  .hero { position: relative; background: #181516; color: #fff; --dur: 5000ms; }
+  .hero__viewport { overflow: hidden; touch-action: pan-y; }
+  .hero__track { display: flex; transition: transform .8s cubic-bezier(.65, 0, .35, 1); will-change: transform; }
+  .hero__track.is-dragging, .hero__track.no-anim { transition: none; }
+  .slide { position: relative; flex: 0 0 100%; height: clamp(24rem, 41.6vw, 36rem); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  /* Komputer: rozmyte tło (scripts/hero/make-hero.py) + cały pionowy kadr zdjęcia na pełną wysokość banera,
+     dzięki czemu przy żadnej szerokości ekranu nie ucina głów. */
+  .slide__img { position: absolute; z-index: 1; top: 0; left: 68%; height: 100%; width: auto; max-width: none; translate: -50% 0; object-fit: contain;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+  @media (min-width: 761px) {
+    .slide::before { content: ""; position: absolute; inset: 0; background: #181516 var(--bg) center / cover no-repeat; }
+    .slide::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgb(24 21 22 / .92) 0, rgb(24 21 22 / .7) 30%, rgb(24 21 22 / 0) 55%); }
+  }
+  .slide__in { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
   .slide__copy { display: grid; gap: var(--s-5); justify-items: start; max-width: 34rem; }
   .slide__eyebrow { display: flex; align-items: center; gap: 1rem; font: 700 var(--t-sm)/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; }
   .slide__eyebrow::before { content: ""; width: 2.25rem; height: 3px; background: var(--tape); }
   .slide__title { font: 700 var(--t-3xl)/.98 var(--f-display); text-transform: uppercase; letter-spacing: .005em; color: #fff; }
+  /* Efekty: tekst wjeżdża od dołu, zdjęcie lekko się przybliża na aktywnym slajdzie */
+  .hero.js .slide__copy > * { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .hero.js .slide.is-active .slide__copy > * { opacity: 1; transform: none; }
+  .hero.js .slide.is-active .slide__eyebrow { transition-delay: .3s; }
+  .hero.js .slide.is-active .slide__title { transition-delay: .42s; }
+  .hero.js .slide.is-active .btn-pill { transition-delay: .54s; }
+  .hero.js .slide__img { scale: 1.06; transition: scale 1.2s ease; }
+  .hero.js .slide.is-active .slide__img { scale: 1; transition: scale 7s cubic-bezier(.2, .6, .3, 1); }
   .hero__ctrl { position: absolute; z-index: 5; left: 0; right: 0; bottom: 1.1rem; display: flex; justify-content: center; pointer-events: none; }
-  .hero__dots { display: flex; gap: .55rem; pointer-events: auto; }
-  .hero__dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .45); }
-  .hero__dots button[aria-current] { background: #fff; }
-  .hero__dots button::before { content: ""; display: block; margin: -10px; width: 28px; height: 28px; }
-  .hero__pause { position: absolute; right: max(1rem, calc((100vw - var(--wrap)) / 2 + 1rem)); bottom: 0; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / .18); color: #fff; pointer-events: auto; }
+  .hero__dots { display: flex; gap: .5rem; pointer-events: auto; }
+  .hero__dots button { position: relative; width: 2rem; height: 3px; padding: 0; border: 0; border-radius: 2px; background: rgb(255 255 255 / .4); overflow: visible; }
+  .hero__dots button::before { content: ""; position: absolute; left: -4px; right: -4px; top: -14px; bottom: -14px; }
+  .hero__dots span { position: absolute; inset: 0; border-radius: inherit; background: #fff; transform: scaleX(0); transform-origin: left; }
+  .hero__dots [aria-current] span { transform: scaleX(1); }
+  .hero.is-playing .hero__dots [aria-current] span { animation: hero-fill var(--dur) linear both; }
+  @keyframes hero-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .hero__pause { position: absolute; right: max(1rem, calc((100vw - var(--wrap)) / 2 + 1rem)); bottom: -.9rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / .18); color: #fff; pointer-events: auto; }
   .hero__pause svg { width: 16px; height: 16px; }
-  .hero__pause[aria-pressed="true"] svg { opacity: .55; }
+  .hero__pause .i-play, .hero__pause[aria-pressed="true"] .i-pause { display: none; }
+  .hero__pause[aria-pressed="true"] .i-play { display: block; }
   @media (max-width: 760px) {
     .slide { height: auto; aspect-ratio: 1 / 1; max-height: 68vh; }
-    .slide__img { object-position: center 20%; }
-    .slide::after { content: ""; position: absolute; inset: 35% 0 0 0; background: linear-gradient(180deg, rgb(29 26 27 / 0), rgb(29 26 27 / .92) 70%); }
+    /* Telefon: kadr przyklejony do góry zdjęcia, więc ucinany jest tylko dół (nogi), nigdy głowa */
+    .slide__img { inset: 0; left: 0; width: 100%; height: 100%; translate: none; object-fit: cover; object-position: center top; -webkit-mask-image: none; mask-image: none; }
+    .slide::after { content: ""; position: absolute; z-index: 1; inset: 35% 0 0 0; background: linear-gradient(180deg, rgb(29 26 27 / 0), rgb(29 26 27 / .92) 70%); }
     .slide__in { align-items: end; padding-bottom: 3rem; }
     .slide__copy { gap: var(--s-4); }
     .slide__title { font-size: clamp(2rem, 9vw, 2.6rem); }
-    .hero__ctrl { bottom: 1rem; }
-    .hero__pause { display: none; }
+    .hero__ctrl { bottom: 1.25rem; }
+    .hero__pause { bottom: -1.1rem; right: .5rem; width: 2.75rem; height: 2.75rem; background: transparent; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__track, .hero.js .slide__copy > *, .hero.js .slide__img { transition: none !important; }
+    .hero.js .slide__img { scale: 1; }
   }
 
   /* Pasek zestawów (w miejscu pasa z logotypami marek) */
@@ -261,18 +286,70 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
 <script is:inline>
   (function () {
     var h = document.querySelector('[data-hero]'); if (!h) return;
-    var tr = h.querySelector('[data-hero-track]'), dots = h.querySelectorAll('[data-dot]'), pause = h.querySelector('[data-pause]');
-    var n = dots.length, cur = 0, timer = null, stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function go(i) { tr.scrollTo({ left: tr.clientWidth * i, behavior: 'smooth' }); }
-    function mark(i) { cur = i; dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); tr.querySelectorAll('.btn-pill').forEach(function (a, k) { if (k === i) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); }); }
-    tr.addEventListener('scroll', function () { var i = Math.round(tr.scrollLeft / tr.clientWidth); if (i !== cur) mark(i); }, { passive: true });
-    dots.forEach(function (d) { d.addEventListener('click', function () { go(Number(d.dataset.dot)); stop(); }); });
-    function play() { if (stopped || timer) return; timer = setInterval(function () { go((cur + 1) % n); }, 6000); }
-    function stop() { clearInterval(timer); timer = null; }
-    pause.addEventListener('click', function () { stopped = !stopped; pause.setAttribute('aria-pressed', String(stopped)); if (stopped) stop(); else play(); });
-    h.addEventListener('mouseenter', stop); h.addEventListener('mouseleave', play);
-    h.addEventListener('focusin', stop);
-    tr.addEventListener('touchstart', function () { stopped = true; stop(); }, { passive: true });
-    play();
+    var vp = h.querySelector('.hero__viewport'), tr = h.querySelector('[data-hero-track]'), dots = h.querySelectorAll('[data-dot]'), pause = h.querySelector('[data-pause]');
+    var slides = Array.prototype.slice.call(tr.querySelectorAll('[data-slide]'));
+    var n = slides.length, cur = 0, timer = null, busy = false;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var stopped = reduce; // użytkownik zatrzymał (albo ograniczony ruch)
+    var held = false;      // chwilowa pauza: fokus klawiatury, ukryta karta
+    var DUR = 5000;
+    // Kopia pierwszego slajdu na końcu: przejście z ostatniego na pierwszy jedzie dalej w tę samą stronę (pętla jak w dużych sklepach).
+    var clone = slides[0].cloneNode(true); clone.removeAttribute('id'); clone.setAttribute('aria-hidden', 'true'); clone.classList.remove('is-active');
+    clone.querySelectorAll('a').forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+    var ci = clone.querySelector('img'); if (ci) { ci.removeAttribute('fetchpriority'); ci.loading = 'lazy'; }
+    tr.appendChild(clone);
+    h.classList.add('js');
+    function setX(i, px, anim) { tr.classList.toggle('no-anim', !anim); tr.style.transform = 'translate3d(calc(' + (-i * 100) + '% + ' + (px || 0) + 'px),0,0)'; }
+    function mark(i) {
+      cur = i;
+      slides.forEach(function (s, k) { var on = k === i; s.classList.toggle('is-active', on); s.toggleAttribute('inert', !on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); var a = s.querySelector('.btn-pill'); if (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); } });
+      dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      // restart paska postępu na aktywnym wskaźniku
+      var sp = dots[i] && dots[i].querySelector('span'); if (sp) { sp.style.animation = 'none'; void sp.offsetWidth; sp.style.animation = ''; }
+    }
+    function go(i) {
+      if (busy) return;
+      if (i === n) { // na kopię pierwszego, potem bez animacji na prawdziwy pierwszy
+        busy = !reduce; clone.classList.add('is-active'); slides[n - 1].classList.remove('is-active');
+        setX(n, 0, !reduce); mark(0); slides[0].classList.remove('is-active');
+        var done = function () { busy = false; setX(0, 0, false); clone.classList.remove('is-active'); void tr.offsetWidth; slides[0].classList.add('is-active'); };
+        if (reduce) done(); else tr.addEventListener('transitionend', function te(e) { if (e.target !== tr) return; tr.removeEventListener('transitionend', te); done(); });
+        return;
+      }
+      i = (i + n) % n; setX(i, 0, !reduce); mark(i);
+    }
+    function playing() { return !stopped && !held; }
+    function tick() { clearTimeout(timer); timer = null; h.classList.toggle('is-playing', playing()); if (playing()) timer = setTimeout(function () { go(cur + 1); tick(); }, DUR); }
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(Number(d.dataset.dot)); tick(); }); });
+    pause.addEventListener('click', function () {
+      stopped = !stopped; pause.setAttribute('aria-pressed', String(stopped));
+      pause.setAttribute('aria-label', stopped ? pause.dataset.lPlay : pause.dataset.lPause);
+      tr.setAttribute('aria-live', stopped ? 'polite' : 'off'); tick();
+    });
+    // Fokus klawiatury w banerze wstrzymuje przewijanie (czytniki ekranu, nawigacja Tab).
+    h.addEventListener('focusin', function (e) { if (e.target === pause) return; held = true; tick(); });
+    h.addEventListener('focusout', function () { setTimeout(function () { if (!h.contains(document.activeElement)) { held = false; tick(); } }, 0); });
+    document.addEventListener('visibilitychange', function () { held = document.hidden; tick(); });
+    h.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(cur + 1); } else if (e.key === 'ArrowLeft') { go(cur - 1); } });
+    // Przesuwanie palcem (i myszą): slajd jedzie za palcem, puszczenie po 15% szerokości albo szybkim ruchu zmienia slajd.
+    var x0 = null, y0 = 0, dx = 0, t0 = 0, drag = false, moved = false;
+    vp.addEventListener('pointerdown', function (e) { if (busy || (e.pointerType === 'mouse' && e.button !== 0)) return; x0 = e.clientX; y0 = e.clientY; dx = 0; t0 = Date.now(); drag = false; moved = false; });
+    vp.addEventListener('pointermove', function (e) {
+      if (x0 === null) return; var mx = e.clientX - x0, my = e.clientY - y0;
+      if (!drag) { if (Math.abs(mx) < 8 || Math.abs(mx) < Math.abs(my)) { if (Math.abs(my) > 10) x0 = null; return; } drag = true; moved = true; tr.classList.add('is-dragging'); clearTimeout(timer); h.classList.remove('is-playing'); try { vp.setPointerCapture(e.pointerId); } catch (_) {} }
+      dx = mx; if ((cur === 0 && dx > 0)) dx = dx / 3; setX(cur, dx, false);
+    });
+    function end() {
+      if (x0 === null) return; x0 = null; if (!drag) return; drag = false; tr.classList.remove('is-dragging');
+      var w = vp.clientWidth, fast = Math.abs(dx) > 40 && Date.now() - t0 < 300;
+      if ((dx < -w * .15 || (fast && dx < 0))) go(cur + 1); else if ((dx > w * .15 || (fast && dx > 0)) && cur > 0) go(cur - 1); else setX(cur, 0, true);
+      tick();
+    }
+    vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
+    vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    window.addEventListener('resize', function () { setX(cur, 0, false); });
+    mark(0); setX(0, 0, false);
+    if (reduce) { pause.setAttribute('aria-pressed', 'true'); pause.setAttribute('aria-label', pause.dataset.lPlay); tr.setAttribute('aria-live', 'polite'); }
+    tick();
   })();
 </script>
