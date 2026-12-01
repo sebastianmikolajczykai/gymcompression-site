@@ -79,7 +79,9 @@ const cm = { size: t(L, 'Rozmiar'), less: t(L, 'Mniej'), more: t(L, 'Więcej'), 
     :global(.line img) { grid-area: img; width: 5rem; align-self: start; }
     :global(.line__name) { grid-area: name; }
     :global(.line .qty) { grid-area: qty; }
-    :global(.line__total) { grid-area: total; grid-column: 2 / 4; }
+    :global(.line__total) { grid-area: total; grid-column: 2 / 4; align-self: center; pointer-events: none; }
+    /* Suma zajmuje ten sam rząd co przyciski ilości: przyciski muszą być nad nią, inaczej „+” i „−” nie reagują na dotyk */
+    :global(.line .qty) { position: relative; z-index: 1; }
     :global(.line__del) { grid-area: del; align-self: start; }
   }
 </style>
