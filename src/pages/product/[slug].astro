@@ -23,7 +23,7 @@ const pln = (n: number) => plnPl(n, L);
 // Treść w wybranym języku (PL bez zmian)
 const p: Product = L === 'pl' ? p0 : { ...p0, name: pname(L, p0.name), short: t(L, p0.short), setItems: p0.setItems.map((x) => t(L, x)), spec: p0.spec.map((x) => t(L, x)), faq: p0.faq.map((f) => ({ q: t(L, f.q), a: t(L, f.a) })), stockText: t(L, p0.stockText), seoTitle: '', seoDesc: '' };
 const path = productPath(p);
-const col = primaryCollection(p);
+const col = primaryCollection(p0);
 const crumbs = [{ name: t(L, 'Strona główna'), path: '' }, ...trail(col).map((c) => ({ name: t(L, c.name), path: c.path })), { name: p.name, path }];
 const ldCrumbs = crumbs.map((x) => ({ ...x, path: lp(L, x.path) }));
 // Ten sam wzór w innych produktach (np. rashguard + legginsy + bluza Shadow Matrix), potem reszta kategorii bez powtórek.

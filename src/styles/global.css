@@ -54,6 +54,7 @@ p { margin: 0; }
 .prose pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font: inherit; }
 .prose { min-width: 0; overflow-wrap: break-word; }
 .prose a { color: var(--ink); }
+.prose video { display: block; width: 100%; max-width: 420px; max-height: 75vh; height: auto; background: #000; }
 
 /* Przyciski: prostokątne, grafitowe, napis wersalikami */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 3.125rem; padding: 0 1.75rem; border: 1px solid var(--ink); border-radius: 0; background: var(--ink); color: var(--paper); font: 600 var(--t-md)/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; transition: background .15s, color .15s, border-color .15s; }
