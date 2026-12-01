@@ -14,10 +14,9 @@ const tel = company.phone.replace(/[^\d+]/g, '');
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>
         <strong>{t(L, 'Darmowa dostawa do Paczkomatu InPost i punktu DPD')}</strong>
       </a>
-      <span class="topbar__more">{t(L, 'Wysyłka nawet tego samego dnia roboczego')}</span>
-      <span class="topbar__more">{t(L, '14 dni na zwrot')}</span>
     </p>
     <nav class="topbar__links" aria-label={t(L, 'Pomoc')}>
+      <a href={hrefPl('tabela-rozmiarow', L)}>{t(L, 'Tabela rozmiarów')}</a>
       <a href={hrefPl('wysylka-i-dostawa', L)}>{t(L, 'Wysyłka i dostawa')}</a>
       <a href={hrefPl('refund_returns', L)}>{t(L, 'Zwroty i reklamacje')}</a>
       <a href={hrefPl('kontakt', L)}>{t(L, 'Kontakt')}</a>
@@ -33,11 +32,10 @@ const tel = company.phone.replace(/[^\d+]/g, '');
   .topbar a:hover { text-decoration: underline; }
   .topbar strong { font-weight: 600; }
   .topbar svg { flex: none; width: 1.1rem; height: 1.1rem; }
-  .topbar__more { opacity: .8; }
   .topbar__links { display: flex; gap: var(--s-5); white-space: nowrap; }
   .topbar__links a { opacity: .85; }
   .topbar__links a:hover { opacity: 1; }
-  @media (max-width: 1439px) { .topbar__more { display: none; } }
+  @media (max-width: 1180px) { .topbar__links { gap: var(--s-4); } .topbar__links a[href^="tel:"] { display: none; } }
   @media (min-width: 961px) { .topbar__msg { white-space: nowrap; } }
-  @media (max-width: 960px) { .topbar__links { display: none; } .topbar__in { justify-content: center; text-align: center; } .topbar__more { display: none; } }
+  @media (max-width: 960px) { .topbar__links { display: none; } .topbar__in { justify-content: center; text-align: center; } }
 </style>

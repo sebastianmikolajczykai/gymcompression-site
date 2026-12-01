@@ -201,9 +201,9 @@ export const collections: Collection[] = [
 
 export const byPath = (p: string) => collections.find((c) => c.path === p);
 
-// Główne menu (kolejność = priorytet sprzedażowy). Wzorzec nawigacji jak w dużych sklepach sportowych:
-// kilka głównych pozycji (dla kogo + zestawy), a rodzaje odzieży w rozwijanym panelu z kolumnami.
-// Mężczyźni / Kobiety na początku (uwaga Michała 26.11.2026). „Blog” jest w górnym pasku i w stopce.
+// Główne menu wzorem sport2000.pl (zrzut od Sebastiana 1.12.2026): Nowości, Męskie, Damskie, Dziecięce.
+// Rodzaje odzieży są w podmenu (na komputerze panel z kolumnami, na telefonie drugi ekran ze strzałką).
+// „Nowości” prowadzą do wszystkich produktów, które domyślnie są sortowane od najnowszych.
 export interface NavLink { path: string; label?: string; sub?: boolean }
 export interface NavItem { label: string; path: string; cols?: { title: string; links: NavLink[] }[]; all?: string }
 const SETS: NavLink[] = [
@@ -212,8 +212,9 @@ const SETS: NavLink[] = [
   { path: 'zestawy-kompresyjne/spartan' },
 ];
 export const mainNav: NavItem[] = [
+  { label: 'Nowości', path: 'sklep' },
   {
-    label: 'Mężczyźni', path: 'odziez-kompresyjna-meska', all: 'Cała odzież męska',
+    label: 'Męskie', path: 'odziez-kompresyjna-meska', all: 'Cała odzież męska',
     cols: [
       { title: 'Zestawy', links: SETS },
       { title: 'Odzież', links: [
@@ -227,18 +228,13 @@ export const mainNav: NavItem[] = [
     ],
   },
   {
-    label: 'Kobiety', path: 'odziez-kompresyjna-damska', all: 'Cała odzież damska',
-    cols: [{ title: 'Kobiety', links: [{ path: 'odziez-kompresyjna-damska/zestawy' }, { path: 'odziez-kompresyjna-damska/pojedyncze' }] }],
+    label: 'Damskie', path: 'odziez-kompresyjna-damska', all: 'Cała odzież damska',
+    cols: [{ title: 'Odzież', links: [{ path: 'odziez-kompresyjna-damska/zestawy' }, { path: 'odziez-kompresyjna-damska/pojedyncze' }] }],
   },
-  { label: 'Dzieci', path: 'odziez-kompresyjna-dziecieca' },
   {
-    label: 'Zestawy', path: 'zestawy-kompresyjne', all: 'Wszystkie zestawy',
-    cols: [
-      { title: 'Zestawy męskie', links: SETS.slice(1) },
-      { title: 'Dla kobiet i dzieci', links: [{ path: 'odziez-kompresyjna-damska/zestawy' }, { path: 'odziez-kompresyjna-dziecieca', label: 'Dzieci' }] },
-    ],
+    label: 'Dziecięce', path: 'odziez-kompresyjna-dziecieca', all: 'Cała odzież dziecięca',
+    cols: [{ title: 'Odzież', links: [{ path: 'odziez-kompresyjna-dziecieca', label: 'Zestawy dla dzieci' }] }],
   },
-  { label: 'Wszystkie produkty', path: 'sklep' },
 ];
 
 // Dostawa: ceny ze strony „Wysyłka i dostawa” obecnego sklepu (gymcompression.pl/wysylka-i-dostawa/, sprawdzone 26.11.2026).

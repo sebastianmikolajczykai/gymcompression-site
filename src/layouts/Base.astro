@@ -100,12 +100,39 @@ const org = {
         clear: function () { write([]); }
       };
       paint(read());
-      // Menu mobilne
+      // Menu mobilne: szuflada z zakładkami (Menu, Pomoc, Ustawienia) i podmenu na drugim ekranie
       var btn = document.querySelector('[data-menu-open]'), dr = document.querySelector('[data-drawer]');
       if (btn && dr) {
-        btn.addEventListener('click', function () { dr.hidden = false; btn.setAttribute('aria-expanded', 'true'); dr.querySelector('a,button').focus(); });
-        dr.addEventListener('click', function (e) { if (e.target === dr || e.target.closest('[data-menu-close]')) { dr.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.focus(); } });
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dr.hidden) { dr.hidden = true; btn.focus(); } });
+        var main = dr.querySelector('[data-dmain]');
+        function sub(i) {
+          dr.querySelectorAll('[data-dsub]').forEach(function (el) { el.hidden = el.dataset.dsub !== i; });
+          dr.querySelectorAll('[data-dsub-open]').forEach(function (b) { b.setAttribute('aria-expanded', String(b.dataset.dsubOpen === i)); });
+          main.hidden = i !== null;
+          var focus = i !== null ? dr.querySelector('[data-dsub="' + i + '"] [data-dsub-back]') : dr.querySelector('[data-dsub-open="' + last + '"]');
+          if (focus) focus.focus();
+        }
+        var last = null;
+        function tab(name) {
+          dr.querySelectorAll('[data-tab]').forEach(function (b) { var on = b.dataset.tab === name; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+          dr.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.dataset.pane !== name; });
+        }
+        function close() { dr.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = ''; btn.focus(); }
+        btn.addEventListener('click', function () { tab('menu'); last = null; sub(null); dr.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.documentElement.style.overflow = 'hidden'; dr.querySelector('[data-tab="menu"]').focus(); });
+        dr.addEventListener('click', function (e) {
+          var t = e.target;
+          if (t === dr || t.closest('[data-menu-close]')) return close();
+          var o = t.closest('[data-dsub-open]'); if (o) { last = o.dataset.dsubOpen; return sub(last); }
+          if (t.closest('[data-dsub-back]')) return sub(null);
+          var tb = t.closest('[data-tab]'); if (tb) return tab(tb.dataset.tab);
+        });
+        dr.addEventListener('keydown', function (e) {
+          var tb = e.target.closest && e.target.closest('[data-tab]');
+          if (tb && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+            var all = Array.prototype.slice.call(dr.querySelectorAll('[data-tab]')); var i = all.indexOf(tb);
+            var n = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; tab(n.dataset.tab); n.focus();
+          }
+        });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dr.hidden) close(); });
       }
     })();
   </script>

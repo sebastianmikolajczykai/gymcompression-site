@@ -51,46 +51,66 @@ const langPath = path === '404' ? '' : path;
           )}
         </li>
       ))}
-      <li class="nav__item nav__item--aux"><a class="top" href={href('tabela-rozmiarow')} aria-current={active === 'tabela-rozmiarow' ? 'page' : undefined}>{t(L, 'Tabela rozmiarów')}</a></li>
     </ul>
   </nav>
 </header>
 <div class="msearch"><div class="wrap"><Search id="q-mob" variant="mob" /></div></div>
 <div class="drawer" data-drawer hidden>
   <div class="drawer__panel" role="dialog" aria-modal="true" aria-label={t(L, 'Menu')}>
-    <div class="drawer__head">
-      <a class="logo" href={href('')}><img src="/img/logo-black.png" width="360" height="108" alt="Gym Compression" loading="lazy" /></a>
-      <button class="icon-btn" type="button" aria-label={t(L, 'Zamknij menu')} data-menu-close>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <div class="dtabs" role="tablist">
+      <button type="button" role="tab" id="dt-menu" aria-controls="dp-menu" aria-selected="true" data-tab="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>{t(L, 'Menu')}
+      </button>
+      <button type="button" role="tab" id="dt-help" aria-controls="dp-help" aria-selected="false" tabindex="-1" data-tab="help">{t(L, 'Pomoc')}</button>
+      <button type="button" role="tab" id="dt-set" aria-controls="dp-set" aria-selected="false" tabindex="-1" data-tab="set">{t(L, 'Ustawienia')}</button>
+      <button class="dtabs__close" type="button" aria-label={t(L, 'Zamknij menu')} data-menu-close>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <nav class="drawer__nav" aria-label={t(L, 'Menu mobilne')}>
-      {mainNav.map((n) => n.cols ? (
-        <details class="grp">
-          <summary>{t(L, n.label)}</summary>
-          <div class="grp__in">
-            <a class="child child--all" href={href(n.path)}>{t(L, n.all ?? 'Zobacz wszystko')}</a>
-            {n.cols.map((col) => (
-              <>
-                {n.cols!.length > 1 && <p class="grp__title">{t(L, col.title)}</p>}
-                {col.links.map((l) => <a class={l.sub ? 'child is-sub' : 'child'} href={href(l.path)}>{linkName(l)}</a>)}
-              </>
-            ))}
-          </div>
-        </details>
-      ) : (
-        <a class="top" href={href(n.path)}>{t(L, n.label)}</a>
+
+    <div class="dpane" role="tabpanel" id="dp-menu" aria-labelledby="dt-menu" data-pane="menu">
+      <div data-dmain>
+        <Search id="q-drw" variant="drw" />
+        <nav class="dlist" aria-label={t(L, 'Menu mobilne')}>
+          {mainNav.map((n, i) => n.cols ? (
+            <button type="button" class="dlist__row" data-dsub-open={i} aria-expanded="false" aria-controls={`dsub-${i}`}>{t(L, n.label)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+          ) : (
+            <a class="dlist__row" href={href(n.path)}>{t(L, n.label)}</a>
+          ))}
+        </nav>
+      </div>
+      {mainNav.map((n, i) => n.cols && (
+        <div class="dsub" id={`dsub-${i}`} data-dsub={i} hidden>
+          <button type="button" class="dsub__back" data-dsub-back>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>{t(L, n.label)}
+          </button>
+          <a class="dlist__row dlist__row--all" href={href(n.path)}>{t(L, n.all ?? 'Zobacz wszystko')}</a>
+          {n.cols.map((col) => (
+            <>
+              {n.cols!.length > 1 && <p class="dsub__title">{t(L, col.title)}</p>}
+              {col.links.map((l) => <a class={l.sub ? 'dlist__row is-sub' : 'dlist__row'} href={href(l.path)}>{linkName(l)}</a>)}
+            </>
+          ))}
+        </div>
       ))}
-    </nav>
-    <div class="drawer__help">
-      <p class="eyebrow">{t(L, 'Pomoc i kontakt')}</p>
-      <a href={href('tabela-rozmiarow')}>{t(L, 'Tabela rozmiarów')}</a>
-      <a href={href('wysylka-i-dostawa')}>{t(L, 'Wysyłka i dostawa')}</a>
-      <a href={href('refund_returns')}>{t(L, 'Zwroty i reklamacje')}</a>
-      <a href={href('kontakt')}>{t(L, 'Kontakt')}</a>
-      <a href={hrefPl('blog')} hreflang={L !== 'pl' ? 'pl' : undefined}>{t(L, 'Blog')}{L !== 'pl' ? ` (${t(L, 'po polsku')})` : ''}</a>
-      <a class="drawer__tel mono" href={`tel:${tel}`}>{company.phone}</a>
     </div>
-    <nav class="lang lang--drawer" aria-label={t(L, 'Język')}>{LANGS.map((l) => <a href={hrefPl(langPath, l)} hreflang={l} lang={l} aria-current={l === L ? 'true' : undefined} title={LANG_NAME[l]}><LangFlag lang={l} uid="-d" /><span>{LANG_LABEL[l]}</span></a>)}</nav>
+
+    <div class="dpane" role="tabpanel" id="dp-help" aria-labelledby="dt-help" data-pane="help" hidden>
+      <nav class="dlist" aria-label={t(L, 'Pomoc')}>
+        <a class="dlist__row" href={href('tabela-rozmiarow')}>{t(L, 'Tabela rozmiarów')}</a>
+        <a class="dlist__row" href={href('wysylka-i-dostawa')}>{t(L, 'Wysyłka i dostawa')}</a>
+        <a class="dlist__row" href={href('refund_returns')}>{t(L, 'Zwroty i reklamacje')}</a>
+        <a class="dlist__row" href={href('kontakt')}>{t(L, 'Kontakt')}</a>
+        <a class="dlist__row" href={hrefPl('blog')} hreflang={L !== 'pl' ? 'pl' : undefined}>{t(L, 'Blog')}{L !== 'pl' ? ` (${t(L, 'po polsku')})` : ''}</a>
+        <a class="dlist__row mono" href={`tel:${tel}`}>{company.phone}</a>
+      </nav>
+    </div>
+
+    <div class="dpane" role="tabpanel" id="dp-set" aria-labelledby="dt-set" data-pane="set" hidden>
+      <p class="dsub__title">{t(L, 'Język')}</p>
+      <nav class="dlist" aria-label={t(L, 'Język')}>
+        {LANGS.map((l) => <a class="dlist__row dlang" href={hrefPl(langPath, l)} hreflang={l} lang={l} aria-current={l === L ? 'true' : undefined}><span><LangFlag lang={l} uid="-d" />{LANG_NAME[l]}</span>{l === L && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>}</a>)}
+      </nav>
+    </div>
   </div>
 </div>

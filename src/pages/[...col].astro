@@ -30,8 +30,8 @@ const chips = children.length ? children : siblings;
 // Filtr linii (Gym Compression / Spartan) tylko tam, gdzie są obie linie.
 const lines = [...new Set(items.map(line))].sort();
 const root = trail(c)[0]?.path;
-// Aktywna pozycja menu: zestawy męskie podświetlają „Zestawy”, reszta swoją grupę (Mężczyźni, Kobiety, Dzieci, Wszystkie produkty).
-const activeNav = trail(c).some((x) => x.path === 'zestawy-kompresyjne') ? 'zestawy-kompresyjne' : root;
+// Aktywna pozycja menu: grupa, do której należy kategoria (Nowości, Męskie, Damskie, Dziecięce).
+const activeNav = root;
 ---
 <Base title={title} description={description} path={c.path} noindex={c.noindex} activeNav={activeNav}
   jsonld={[breadcrumbLd(ldCrumbs), itemListLd(items.map((p) => ({ url: abs(lp(L, productPath(p))), name: pname(L, p.name) })))]}>
