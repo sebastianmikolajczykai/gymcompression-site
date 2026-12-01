@@ -6,6 +6,8 @@ import metaRaw from '../data/meta.json';
 import { collections, company, type Collection } from '../data/catalog';
 import { productOverrides, pageOverrides, fixTypos } from '../data/overrides';
 import { pagesI18n } from '../data/pages-i18n';
+import { trHtml } from '../i18n/html';
+import type { Lang } from '../i18n';
 // Zdjęcia na białym tle z aukcji Allegro Daniela (konto Sportodziez_GC), zgoda Michała 25.11.2026. Pierwsze w galerii, stare zostają dalej.
 import allegroImagesRaw from '../data/allegro-images.json';
 // Damska linia Noir Fit z aukcji Allegro Daniela (dane i zdjęcia zweryfikowane przez Sebastiana 26.11.2026). Nie ma ich w obecnym sklepie, więc bez oldUrl.
@@ -21,8 +23,10 @@ export interface Product {
   lowest30?: number;
   // Odzież dziecięca: osobna tabela rozmiarów (wzrost i waga dziecka) zamiast męskiej, plus grafika z wymiarami ubrań.
   kids?: boolean; sizeImage?: Img;
+  // Surowy opis (przed fixHtml): z niego tłumaczymy bloki na EN/UA
+  descRaw?: string;
 }
-export interface Category { slug: string; name: string; descHtml: string; seoTitle: string; seoDesc: string; oldUrl: string }
+export interface Category { slug: string; name: string; descHtml: string; seoTitle: string; seoDesc: string; oldUrl: string; descRaw?: string }
 
 // Treści przeniesione ze starego sklepu: puste <img>/<video> (bez src) out, stare adresy -> nowe.
 const OLD_TO_NEW: Record<string, string> = Object.fromEntries([
@@ -55,8 +59,8 @@ const withAllegro = (p: Product): Img[] => {
   const a = allegroImages[p.slug];
   return a ? [{ base: a.base, w: a.w, h: a.h, alt: a.alt, original: a.original }, ...p.images] : p.images;
 };
-export const products = [...(productsRaw as Product[]), ...(allegroProductsRaw as Product[])].map((p) => { const o = { ...p, ...productOverrides[p.slug] }; return { ...o, short: fixTypos(o.short), seoDesc: fixTypos(o.seoDesc), images: withAllegro(p), descHtml: fixHtml(p.descHtml) }; }).sort((a, b) => b.id - a.id);
-export const categories = (categoriesRaw as Category[]).map((c) => ({ ...c, descHtml: fixHtml(c.descHtml) }));
+export const products = [...(productsRaw as Product[]), ...(allegroProductsRaw as Product[])].map((p) => { const o = { ...p, ...productOverrides[p.slug] }; return { ...o, short: fixTypos(o.short), seoDesc: fixTypos(o.seoDesc), images: withAllegro(p), descRaw: p.descHtml, descHtml: fixHtml(p.descHtml) }; }).sort((a, b) => b.id - a.id);
+export const categories = (categoriesRaw as Category[]).map((c) => ({ ...c, descRaw: c.descHtml, descHtml: fixHtml(c.descHtml) }));
 export interface Post { id: number; date: string; modified: string; slug: string; url: string; title: string; excerpt: string; image: { src: string; w: number; h: number; alt: string; original: string } | null; html: string }
 // Wpisy bloga (scripts/fetch-posts.mjs). Adresy jak w obecnym sklepie: /<slug>/.
 export const posts = (postsRaw as Post[]).map((p) => ({ ...p, html: fixHtml(p.html) })).sort((a, b) => b.date.localeCompare(a.date));
@@ -73,6 +77,11 @@ export function pageIn(slug: string, lang: string = 'pl'): { title: string; html
   return { title: tr.title, seoDesc: withPhone(tr.seoDesc), html: localizeLinks(withPhone(fixHtml(tr.html)), lang) };
 }
 export const pageSlugs = () => Object.keys(pages);
+// Opis produktu lub kategorii w danym języku: tłumaczenie bloków z surowego HTML, potem fixHtml i linki z prefiksem języka.
+export function descIn(x: { descHtml: string; descRaw?: string }, lang: string = 'pl'): string {
+  if (lang === 'pl') return x.descHtml;
+  return localizeLinks(fixHtml(trHtml(lang as Lang, x.descRaw ?? x.descHtml)), lang);
+}
 function localizeLinks(html: string, lang: string): string {
   const postSlugs = new Set(posts.map((p) => p.slug));
   return html.replace(/href="\/(?!\/)([^"#]*)(#[^"]*)?"/g, (m, path: string, hash = '') => {

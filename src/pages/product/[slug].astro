@@ -9,7 +9,7 @@ import KidsSizeTable from '../../components/KidsSizeTable.astro';
 import KidsSizeAdvisor from '../../components/KidsSizeAdvisor.astro';
 import WomenSizeAdvisor from '../../components/WomenSizeAdvisor.astro';
 import WomenSizeTable from '../../components/WomenSizeTable.astro';
-import { products, type Product, primaryCollection, trail, href as hrefPl, pln as plnPl, kind, imgSrc, srcset, productPath, inCollection, line, pageIn, promo, design, sameDesign } from '../../lib/shop';
+import { products, type Product, primaryCollection, trail, href as hrefPl, pln as plnPl, kind, imgSrc, srcset, productPath, inCollection, line, pageIn, promo, design, sameDesign, descIn } from '../../lib/shop';
 import { langOf, t, tf, plural, pname, lp } from '../../i18n';
 import { breadcrumbLd, productLd, faqLd } from '../../lib/schema';
 
@@ -110,10 +110,8 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
   </div>
 
   <div class="wrap details">
-    {L !== 'pl' ? (
-      <details open><summary><h2>{t(L, 'Opis')}</h2></summary><div class="prose">{p.short && <p>{p.short}</p>}<p class="note">{t(L, 'Pełny opis produktu jest na razie dostępny po polsku.')} <a href={hrefPl(path, 'pl')} hreflang="pl">{t(L, 'Zobacz opis po polsku')}</a></p></div></details>
-    ) : p.descHtml ? (
-      <details open><summary><h2>{t(L, 'Opis')}</h2></summary><div class="prose" set:html={p.descHtml} /></details>
+    {p.descHtml ? (
+      <details open><summary><h2>{t(L, 'Opis')}</h2></summary><div class="prose" set:html={descIn(p0, L)} /></details>
     ) : (
       <details open><summary><h2>{t(L, 'Opis')}</h2></summary><div class="prose"><p class="todo">Opis produktu zostanie pobrany z obecnego sklepu.</p></div></details>
     )}
