@@ -9,8 +9,8 @@ SRC = 'public/img/p/'
 OUT = 'public/img/hero/'
 W, H = 1200, 500
 SLIDES = [
-  ('2026-03-spartan-black-and-white-rashguard-dlugi-rekaw3', 'spartan'),
-  ('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-koszulka-2', 'zestawy'),
+  ('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-koszulka-2', 'spartan'),
+  ('2026-03-spartan-black-and-white-rashguard-dlugi-rekaw3', 'zestawy'),
   ('hero-sporty-walki-hq', 'sporty-walki'),
   ('allegro-3w1-gym-compression-noir-fit-bluza-top-legginsy-2', 'damskie'),
 ]
