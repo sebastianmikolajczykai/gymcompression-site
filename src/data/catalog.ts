@@ -255,3 +255,13 @@ export const company = {
   phone: '+48 888 269 999',
   email: 'gymcompression@gmail.com',
 };
+
+// Zapis na newsletter w stopce (src/components/Newsletter.astro).
+// DO POTWIERDZENIA z Danielem: wysokość rabatu (10% to tylko przykład), narzędzie mailingowe, kod w WooCommerce.
+// endpoint: adres, na który formularz wysyła dane (POST, FormData). Pusty = wersja pokazowa, nic nie jest wysyłane.
+// fields: nazwy pól, jakich oczekuje wybrane narzędzie (np. MailerLite, Brevo albo wtyczka WooCommerce).
+export const newsletter = {
+  discount: '10%',
+  endpoint: '',
+  fields: { name: 'name', email: 'email', consent: 'consent', lang: 'lang' },
+};

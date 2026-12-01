@@ -4,6 +4,7 @@
 import { company, collections } from '../data/catalog';
 import { href as hrefPl } from '../lib/shop';
 import { langOf, t } from '../i18n';
+import Newsletter from './Newsletter.astro';
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
 // Strony pomocy i prawne mają wersje EN/UA; tylko blog jest po polsku.
@@ -20,6 +21,7 @@ const tel = company.phone.replace(/[^\d+]/g, '');
 </ul>
 <footer class="ftr">
   <div class="wrap">
+    <Newsletter />
     <div class="ftr__band">
       <div>
         <h2>{t(L, 'Nie wiesz, jaki rozmiar wybrać?')}</h2>
