@@ -8,9 +8,11 @@ export function GET() {
     ...collections.filter((c) => !c.noindex && inCollection(c).length).map((c) => ({ path: c.path, pri: '0.8' })),
     ...products.map((p) => ({ path: productPath(p), pri: '0.7', img: p.images.filter((i) => i.original).map((i) => i.original) })),
     { path: 'tabela-rozmiarow', pri: '0.5' },
+    // Strony informacyjne i prawne mają wersje EN/UA (src/data/pages-i18n.ts)
+    ...Object.keys(pages).map((slug) => ({ path: slug, pri: '0.3' })),
   ];
   // Poradnik istnieje tylko po polsku
-  const blog = [{ path: 'blog', pri: '0.6' }, ...posts.map((p) => ({ path: postPath(p), pri: '0.5', mod: (p.modified || p.date).slice(0, 10) })), ...Object.keys(pages).map((slug) => ({ path: slug, pri: '0.3' }))];
+  const blog = [{ path: 'blog', pri: '0.6' }, ...posts.map((p) => ({ path: postPath(p), pri: '0.5', mod: (p.modified || p.date).slice(0, 10) }))];
   // hreflang tylko gdy indeksujemy więcej niż jeden język (INDEXED_LANGS w src/i18n)
   const alt = (path: string) => INDEXED_LANGS.length < 2 ? '' :
     INDEXED_LANGS.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${abs(lp(l, path))}"/>`).join('') +

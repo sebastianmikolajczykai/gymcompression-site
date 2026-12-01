@@ -4,6 +4,7 @@ import { href as hrefPl } from '../lib/shop';
 import { langOf, t } from '../i18n';
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
+// Strony pomocy i prawne mają wersje EN/UA; tylko blog jest po polsku.
 const plOnly = L !== 'pl' ? ` (${t(L, 'po polsku')})` : '';
 const shop = ['odziez-kompresyjna-meska', 'odziez-kompresyjna-damska', 'odziez-kompresyjna-dziecieca', 'zestawy-kompresyjne', 'zestawy-kompresyjne/spartan', 'rashguardy', 'legginsy-kompresyjne', 'spodenki-kompresyjne', 'bluzy-kompresyjne'].map((p) => collections.find((c) => c.path === p)!);
 const year = new Date().getFullYear();
@@ -23,11 +24,13 @@ const year = new Date().getFullYear();
         <h2>{t(L, 'Pomoc')}</h2>
         <ul>
           <li><a href={href('tabela-rozmiarow')}>{t(L, 'Tabela rozmiarów')}</a></li>
-          <li><a href={hrefPl('blog')} hreflang="pl">{t(L, 'Blog')}{plOnly}</a></li>
-          <li><a href={hrefPl('wysylka-i-dostawa')} hreflang="pl">{t(L, 'Wysyłka i dostawa')}{plOnly}</a></li>
-          <li><a href={hrefPl('refund_returns')} hreflang="pl">{t(L, 'Zwroty i reklamacje')}{plOnly}</a></li>
-          <li><a href={hrefPl('regulamin')} hreflang="pl">{t(L, 'Regulamin')}{plOnly}</a></li>
-          <li><a href={hrefPl('polityka-prywatnosci')} hreflang="pl">{t(L, 'Polityka prywatności')}{plOnly}</a></li>
+          <li><a href={hrefPl('blog')} hreflang={L !== 'pl' ? 'pl' : undefined}>{t(L, 'Blog')}{plOnly}</a></li>
+          <li><a href={href('wysylka-i-dostawa')}>{t(L, 'Wysyłka i dostawa')}</a></li>
+          <li><a href={href('refund_returns')}>{t(L, 'Zwroty i reklamacje')}</a></li>
+          <li><a href={href('regulamin')}>{t(L, 'Regulamin')}</a></li>
+          <li><a href={href('polityka-prywatnosci')}>{t(L, 'Polityka prywatności')}</a></li>
+          <li><a href={href('polityka-cookies')}>{t(L, 'Polityka cookies')}</a></li>
+          <li><a href={href('kontakt')}>{t(L, 'Kontakt')}</a></li>
         </ul>
       </div>
       <div>

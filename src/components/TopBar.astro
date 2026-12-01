@@ -7,7 +7,7 @@ const L = langOf(Astro.url.pathname);
 ---
 <div class="topbar" role="note">
   <div class="wrap topbar__in">
-    <a href={hrefPl('wysylka-i-dostawa')} hreflang="pl">
+    <a href={hrefPl('wysylka-i-dostawa', L)}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>
       <strong>{t(L, 'Darmowa dostawa do Paczkomatu InPost i punktu DPD')}</strong>
     </a>

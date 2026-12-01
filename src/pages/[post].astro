@@ -2,7 +2,8 @@
 // Pojedynczy wpis poradnika albo strona informacyjna (regulamin, dostawa, kontakt…) pod tym samym adresem co w obecnym sklepie: /<slug>/.
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { posts, pages, postPath, href, abs, type Post } from '../lib/shop';
+import { posts, pages, pageIn, postPath, href as hrefPl, abs, type Post } from '../lib/shop';
+import { langOf, t, lp, HTML_LANG } from '../i18n';
 import { byPath } from '../data/catalog';
 import { breadcrumbLd } from '../lib/schema';
 
@@ -12,10 +13,15 @@ export function getStaticPaths() {
     ...Object.entries(pages).map(([slug, info]) => ({ params: { post: slug }, props: { info: { slug, ...info } } })),
   ];
 }
-const { newer, older, info } = Astro.props as { p?: Post; newer?: Post; older?: Post; info?: { slug: string; title: string; html: string; seoDesc: string } };
+const { newer, older } = Astro.props as { p?: Post; newer?: Post; older?: Post };
+const L = langOf(Astro.url.pathname);
+// Strony informacyjne mają wersje EN/UA (src/data/pages-i18n.ts), wpisy bloga są tylko po polsku.
+const info0 = (Astro.props as { info?: { slug: string } }).info;
+const info = info0 ? { slug: info0.slug, ...pageIn(info0.slug, L)! } : undefined;
+const href = (x: string) => hrefPl(x, info ? L : 'pl');
 // Strona informacyjna używa tego samego szablonu bez elementów wpisu.
 const p = (Astro.props.p ?? { id: 0, date: '', modified: '', slug: info!.slug, url: `/${info!.slug}/`, title: info!.title, excerpt: info!.seoDesc, image: null, html: info!.html }) as Post;
-const crumbs = info ? [{ name: 'Strona główna', path: '' }, { name: p.title, path: postPath(p) }] : [{ name: 'Strona główna', path: '' }, { name: 'Blog', path: 'blog' }, { name: p.title, path: postPath(p) }];
+const crumbs = info ? [{ name: t(L, 'Strona główna'), path: '' }, { name: p.title, path: postPath(p) }] : [{ name: 'Strona główna', path: '' }, { name: 'Blog', path: 'blog' }, { name: p.title, path: postPath(p) }];
 const fmt = (d: string) => new Date(d).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
 const cut = (s: string, n: number) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s);
 const title = `${p.title} | Gym Compression`.length <= 65 ? `${p.title} | Gym Compression` : p.title;
@@ -24,6 +30,7 @@ const words = (s: string) => new Set(s.toLowerCase().replace(/[^\p{L}\d ]/gu, ' 
 const mine = words(p.title);
 const related = info ? [] : posts.filter((x) => x.slug !== p.slug).map((x) => ({ x, score: [...words(x.title)].filter((w) => mine.has(w)).length })).sort((a, b) => b.score - a.score).slice(0, 3).map((r) => r.x);
 const shop = ['zestawy-kompresyjne', 'rashguardy', 'legginsy-kompresyjne', 'spodenki-kompresyjne', 'bluzy-kompresyjne', 'odziez-kompresyjna-damska', 'odziez-kompresyjna-dziecieca'].map((x) => byPath(x)!);
+const pageLd = { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${abs(lp(L, postPath(p)))}#webpage`, name: p.title, description: p.excerpt, url: abs(lp(L, postPath(p))), inLanguage: HTML_LANG[L] };
 const article = {
   '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': `${abs(postPath(p))}#article`,
   headline: p.title, description: p.excerpt, datePublished: p.date, dateModified: p.modified || p.date, inLanguage: 'pl',
@@ -31,7 +38,7 @@ const article = {
   author: { '@id': 'https://gymcompression.pl/#organization' }, publisher: { '@id': 'https://gymcompression.pl/#organization' },
 };
 ---
-<Base title={title} description={cut(p.excerpt, 158)} path={postPath(p)} image={p.image?.original} ogType={info ? 'website' : 'article'} activeNav={info ? undefined : 'blog'} plOnly jsonld={info ? [breadcrumbLd(crumbs)] : [breadcrumbLd(crumbs), article]}>
+<Base title={title} description={cut(p.excerpt, 158)} path={postPath(p)} image={p.image?.original} ogType={info ? 'website' : 'article'} activeNav={info ? undefined : 'blog'} plOnly={!info} jsonld={info ? [breadcrumbLd(crumbs.map((x) => ({ ...x, path: lp(L, x.path) }))), pageLd] : [breadcrumbLd(crumbs), article]}>
   <Breadcrumbs items={crumbs} />
   <article class="wrap art">
     <header class="art__head">
@@ -42,10 +49,10 @@ const article = {
     {p.image && <img class="art__img" src={p.image.src} width={p.image.w} height={p.image.h} alt={p.image.alt} fetchpriority="high" />}
     <div class="art__cols">
       <div class="prose" set:html={p.html} />
-      <aside class="art__side" aria-label="Sklep">
-        <p class="eyebrow">Zobacz w sklepie</p>
-        <ul>{shop.map((c) => <li><a class="link-arrow" href={href(c.path)}>{c.h1}</a></li>)}</ul>
-        <a class="btn btn--block" href={href('tabela-rozmiarow')}>Dobierz rozmiar</a>
+      <aside class="art__side" aria-label={t(L, 'Sklep')}>
+        <p class="eyebrow">{t(L, 'Zobacz w sklepie')}</p>
+        <ul>{shop.map((c) => <li><a class="link-arrow" href={href(c.path)}>{t(L, c.h1)}</a></li>)}</ul>
+        <a class="btn btn--block" href={href('tabela-rozmiarow')}>{t(L, 'Dobierz rozmiar')}</a>
       </aside>
     </div>
     {!info && (

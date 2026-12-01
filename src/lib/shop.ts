@@ -5,6 +5,7 @@ import pagesRaw from '../data/pages.json';
 import metaRaw from '../data/meta.json';
 import { collections, company, type Collection } from '../data/catalog';
 import { productOverrides, pageOverrides, fixTypos } from '../data/overrides';
+import { pagesI18n } from '../data/pages-i18n';
 // Zdjęcia na białym tle z aukcji Allegro Daniela (konto Sportodziez_GC), zgoda Michała 25.11.2026. Pierwsze w galerii, stare zostają dalej.
 import allegroImagesRaw from '../data/allegro-images.json';
 // Damska linia Noir Fit z aukcji Allegro Daniela (dane i zdjęcia zweryfikowane przez Sebastiana 26.11.2026). Nie ma ich w obecnym sklepie, więc bez oldUrl.
@@ -61,6 +62,25 @@ export interface Post { id: number; date: string; modified: string; slug: string
 export const posts = (postsRaw as Post[]).map((p) => ({ ...p, html: fixHtml(p.html) })).sort((a, b) => b.date.localeCompare(a.date));
 export const postPath = (p: { slug: string }) => p.slug;
 export const pages = Object.fromEntries(Object.entries(pagesRaw as Record<string, { title: string; html: string; seoDesc: string }>).map(([k, v]) => { const o = pageOverrides[k] || {}; return [k, { ...v, ...o, html: withPhone(fixHtml(o.html ?? v.html)), seoDesc: withPhone(o.seoDesc ?? v.seoDesc) }]; }));
+// Strona informacyjna w danym języku (EN/UA z pages-i18n.ts). Linki wewnętrzne dostają prefiks języka,
+// z wyjątkiem bloga (wpisy są tylko po polsku) i plików ze starego sklepu.
+export function pageIn(slug: string, lang: string = 'pl'): { title: string; html: string; seoDesc: string } | undefined {
+  const base = pages[slug];
+  if (!base) return undefined;
+  if (lang === 'pl') return base;
+  const tr = (pagesI18n as Record<string, Record<string, { title: string; html: string; seoDesc: string }>>)[lang]?.[slug];
+  if (!tr) return base;
+  return { title: tr.title, seoDesc: withPhone(tr.seoDesc), html: localizeLinks(withPhone(fixHtml(tr.html)), lang) };
+}
+export const pageSlugs = () => Object.keys(pages);
+function localizeLinks(html: string, lang: string): string {
+  const postSlugs = new Set(posts.map((p) => p.slug));
+  return html.replace(/href="\/(?!\/)([^"#]*)(#[^"]*)?"/g, (m, path: string, hash = '') => {
+    const clean = path.replace(/\.html$/, '').replace(/^index$/, '').replace(/\/$/, '');
+    if (clean === 'blog' || postSlugs.has(clean) || clean.startsWith('wp-content') || /\.\w{2,4}$/.test(clean)) return m;
+    return `href="${href(clean, lang)}${hash}"`;
+  });
+}
 // Jeden numer w całym serwisie: company.phone (strony ze sklepu miały prywatny numer Daniela wpisany na sztywno).
 function withPhone(html = ''): string {
   return html.replace(/\+48[\s\u00a0]?696[\s\u00a0]?943[\s\u00a0]?756/g, company.phone).replaceAll('{{TEL}}', company.phone.replace(/[^\d+]/g, '')).replaceAll('{{PHONE}}', company.phone).replaceAll('{{WA}}', company.phone.replace(/\D/g, ''));

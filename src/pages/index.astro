@@ -186,8 +186,8 @@ const latestPosts = L === 'pl' ? posts.slice(0, 3) : [];
       <div class="section__head"><h2 id="help-h">{t(L, 'Jak możemy pomóc?')}</h2></div>
       <ul class="help">
         <li><a href={href('tabela-rozmiarow')}><strong>{t(L, 'Tabela rozmiarów')}</strong><span>{t(L, 'Wymiary i dobór rozmiaru krok po kroku')}</span></a></li>
-        <li><a href={hrefPl('wysylka-i-dostawa')} hreflang="pl"><strong>{t(L, 'Wysyłka i dostawa')}</strong><span>{t(L, 'Darmowa dostawa do Paczkomatu InPost i punktu DPD')}</span></a></li>
-        <li><a href={hrefPl('refund_returns')} hreflang="pl"><strong>{t(L, 'Zwroty i reklamacje')}</strong><span>{t(L, '14 dni na zwrot bez podania przyczyny')}</span></a></li>
+        <li><a href={href('wysylka-i-dostawa')}><strong>{t(L, 'Wysyłka i dostawa')}</strong><span>{t(L, 'Darmowa dostawa do Paczkomatu InPost i punktu DPD')}</span></a></li>
+        <li><a href={href('refund_returns')}><strong>{t(L, 'Zwroty i reklamacje')}</strong><span>{t(L, '14 dni na zwrot bez podania przyczyny')}</span></a></li>
         <li><div class="help__c"><strong>{t(L, 'Kontakt')}</strong><a class="mono" href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a><a class="mono" href={`mailto:${company.email}`}>{company.email}</a></div></li>
       </ul>
     </div>

@@ -1,0 +1,9 @@
+---
+// Strony informacyjne i prawne po angielsku i ukraińsku: /en/<slug>/, /uk/<slug>/ (treści w src/data/pages-i18n.ts).
+// Wpisy bloga nie mają tłumaczeń, więc tu ich nie generujemy.
+import Page from '../[post].astro';
+import { pages } from '../../lib/shop';
+import { FOREIGN } from '../../i18n';
+export const getStaticPaths = () => FOREIGN.flatMap((lang) => Object.keys(pages).map((slug) => ({ params: { lang, post: slug }, props: { info: { slug } } })));
+---
+<Page {...Astro.props} />
