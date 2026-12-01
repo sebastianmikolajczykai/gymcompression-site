@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Shipping from '../components/Shipping.astro';
 import { href as hrefPl, pln, isShowcase } from '../lib/shop';
-import { langOf, t, NUM_LOCALE } from '../i18n';
+import { langOf, t, tf, NUM_LOCALE } from '../i18n';
+import { account } from '../data/account';
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
 const cm = { size: t(L, 'Rozmiar'), less: t(L, 'Mniej'), more: t(L, 'Więcej'), del: t(L, 'Usuń'), loc: NUM_LOCALE[L] };
@@ -30,6 +31,11 @@ const cm = { size: t(L, 'Rozmiar'), less: t(L, 'Mniej'), more: t(L, 'Więcej'), 
         </dl>
         <button class="btn btn--block" type="button" data-checkout disabled>{t(L, 'Przejdź do kasy')}</button>
         <p class="muted small" data-note hidden role="status">{isShowcase ? <>{t(L, 'Płatności online na tej stronie uruchomimy wkrótce. Do tego czasu zamówienie złożysz w obecnym sklepie:')}{' '}<a href="https://gymcompression.pl/shop/">gymcompression.pl</a></> : t(L, 'To prototyp: zamówienie nie zostanie złożone. W wersji produkcyjnej ten przycisk prowadzi do kasy WooCommerce z płatnością Przelewy24.')}</p>
+        <div class="sum__acc">
+          <p class="sum__acc-h">{t(L, 'Zamówienie bez zakładania konta')}</p>
+          <p class="muted small">{t(L, 'Konto nie jest potrzebne. Możesz je założyć przy zamówieniu albo później.')}</p>
+          <p class="small"><a href={href('moje-konto')}>{t(L, 'Masz konto? Zaloguj się')}</a> · <a href={href('moje-konto') + '#rejestracja'}>{tf(L, 'Załóż konto i odbierz −{n}%', { n: account.discountPct })}</a></p>
+        </div>
         <Shipping compact />
       </aside>
     </div>
@@ -74,6 +80,10 @@ const cm = { size: t(L, 'Rozmiar'), less: t(L, 'Mniej'), more: t(L, 'Więcej'), 
   :global(.line__del) { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 0; background: none; color: var(--muted); }
   :global(.line__del:hover) { color: var(--tape); }
   :global(.line__del svg) { width: 18px; height: 18px; }
+  .sum__acc { display: grid; gap: .35rem; padding-top: var(--s-3); border-top: 1px solid var(--line-2); }
+  .sum__acc-h { font-weight: 700; display: flex; align-items: center; gap: .5rem; }
+  .sum__acc-h::before { content: ""; width: 1rem; height: 1rem; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a7f37' stroke-width='2.4'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .sum__acc a { color: var(--ink); }
   .sum .btn:disabled { opacity: .4; cursor: not-allowed; }
   @media (max-width: 960px) { .cart__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } .sum { position: static; } }
   .cbar { display: none; }

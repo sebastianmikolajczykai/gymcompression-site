@@ -15,6 +15,119 @@ Główne kategorie	Main categories	Основні категорії
 Wszystkie	All	Усі
 Język	Language	Мова
 Koszyk	Cart	Кошик
+Nie pamiętasz hasła?	Forgot your password?	Забули пароль?
+Ustaw nowe hasło do konta Gym Compression.	Set a new password for your Gym Compression account.	Встановіть новий пароль до акаунта Gym Compression.
+Wróć do logowania	Back to sign in	Назад до входу
+Podaj adres e-mail konta. Wyślemy na niego link do ustawienia nowego hasła.	Enter your account email address. We will send you a link to set a new password.	Вкажіть email акаунта. Ми надішлемо на нього посилання для встановлення нового пароля.
+Adres e-mail	Email address	Email
+Wyślij link	Send link	Надіслати посилання
+Sprawdź skrzynkę.	Check your inbox.	Перевірте пошту.
+Jeśli konto z tym adresem istnieje, wysłaliśmy link do zmiany hasła. Zajrzyj też do folderu spam.	If an account with this address exists, we have sent a password reset link. Please check your spam folder too.	Якщо акаунт із цією адресою існує, ми надіслали посилання для зміни пароля. Перевірте також папку «Спам».
+Wersja pokazowa: żaden e-mail nie został wysłany.	Demo version: no email has been sent.	Демоверсія: жоден лист не було надіслано.
+Podgląd drugiego kroku	Preview of the next step	Попередній перегляд наступного кроку
+Ustaw nowe hasło	Set a new password	Встановіть новий пароль
+Ten formularz klient zobaczy po kliknięciu linku z e-maila.	The customer will see this form after clicking the link in the email.	Цю форму клієнт побачить після переходу за посиланням із листа.
+Nowe hasło	New password	Новий пароль
+Co najmniej 8 znaków. Najlepiej litery, cyfry i znak specjalny.	At least 8 characters. Ideally letters, numbers and a special character.	Щонайменше 8 символів. Найкраще літери, цифри та спеціальний символ.
+Powtórz nowe hasło	Repeat new password	Повторіть новий пароль
+Zapisz hasło	Save password	Зберегти пароль
+Wersja pokazowa.	Demo version.	Демоверсія.
+Hasło nie zostało zmienione. Po podłączeniu do sklepu klient zaloguje się nowym hasłem.	The password has not been changed. Once connected to the store, the customer will sign in with the new password.	Пароль не змінено. Після підключення до магазину клієнт увійде з новим паролем.
+Zamówienie	Order	Замовлення
+Data	Date	Дата
+Status	Status	Статус
+Zamówienia	Orders	Замовлення
+Akcje	Actions	Дії
+nr {n}	no. {n}	№ {n}
+za {n}	for {n}	за {n}
+Dane konta	Account details	Дані акаунта
+Imię	First name	Ім’я
+Nazwisko	Last name	Прізвище
+Nazwa wyświetlana	Display name	Відображуване ім’я
+Tak przywitamy Cię w panelu konta.	This is how we will greet you in your account.	Так ми вітатимемо вас в акаунті.
+Zmiana hasła	Change password	Зміна пароля
+Zostaw puste, jeśli nie chcesz zmieniać hasła.	Leave blank if you do not want to change your password.	Залиште порожнім, якщо не хочете змінювати пароль.
+Obecne hasło	Current password	Поточний пароль
+Zapisz zmiany	Save changes	Зберегти зміни
+Zmiany nie zostały zapisane. Po podłączeniu do sklepu zapiszą się w koncie klienta.	The changes have not been saved. Once connected to the store, they will be saved in the customer account.	Зміни не збережено. Після підключення до магазину вони збережуться в акаунті клієнта.
+Usunięcie konta	Delete account	Видалення акаунта
+Chcesz usunąć konto i swoje dane? Napisz do nas z adresu e-mail przypisanego do konta.	Want to delete your account and your data? Write to us from the email address linked to your account.	Хочете видалити акаунт і свої дані? Напишіть нам з email, прив’язаного до акаунта.
+Moje konto	My account	Мій акаунт
+Panel	Dashboard	Панель
+Ostatnie zamówienie	Latest order	Останнє замовлення
+Zamówienie nr {n}	Order no. {n}	Замовлення № {n}
+Zalogowano jako {e}.	Signed in as {e}.	Ви увійшли як {e}.
+Potrzebujesz pomocy z zamówieniem? Napisz do nas.	Need help with an order? Write to us.	Потрібна допомога із замовленням? Напишіть нам.
+Zaloguj się lub załóż konto	Sign in or create an account	Увійдіть або створіть акаунт
+Zaloguj się do konta Gym Compression albo załóż nowe konto.	Sign in to your Gym Compression account or create a new one.	Увійдіть в акаунт Gym Compression або створіть новий.
+Zaloguj się	Sign in	Увійти
+Załóż konto	Create account	Створити акаунт
+Masz już konto? Zaloguj się, żeby zobaczyć zamówienia i szybciej zamawiać.	Already have an account? Sign in to see your orders and order faster.	Вже маєте акаунт? Увійдіть, щоб бачити замовлення й замовляти швидше.
+Hasło	Password	Пароль
+Zapamiętaj mnie	Remember me	Запам’ятати мене
+Logowanie zadziała po podłączeniu strony do sklepu. Nic nie zostało wysłane.	Sign-in will work once the site is connected to the store. Nothing has been sent.	Вхід запрацює після підключення сайту до магазину. Нічого не надіслано.
+Zobacz przykładowy panel konta	See a sample account dashboard	Переглянути приклад панелі акаунта
+Nie musisz mieć konta, żeby zamówić.	You do not need an account to order.	Для замовлення акаунт не потрібен.
+Możesz kupić jako gość, a konto założyć później albo wcale.	You can buy as a guest and create an account later, or not at all.	Можна купити як гість, а акаунт створити пізніше або взагалі не створювати.
+Rabat {n}% na pierwsze zamówienie	{n}% off your first order	Знижка {n}% на перше замовлення
+za założenie konta.	when you create an account.	за створення акаунта.
+Wysokość i warunki rabatu do potwierdzenia.	Discount amount and terms to be confirmed.	Розмір і умови знижки ще уточнюються.
+Historia i status zamówień w jednym miejscu	Order history and status in one place	Історія та статус замовлень в одному місці
+Zapisane adresy, więc zamówienie składasz szybciej	Saved addresses, so you check out faster	Збережені адреси, тож замовлення оформлюється швидше
+Łatwiej zamówić ponownie ten sam rozmiar	Easier to reorder the same size	Легше повторно замовити той самий розмір
+Akceptuję	I accept the	Я приймаю
+Regulamin sklepu	store terms and conditions	правила магазину
+Chcę dostawać e-maile o nowościach i promocjach. Zgoda jest dobrowolna i możesz ją wycofać w każdej chwili.	I want to receive emails about new products and promotions. Consent is voluntary and you can withdraw it at any time.	Хочу отримувати листи про новинки та акції. Згода добровільна, її можна відкликати будь-коли.
+Twoje dane przetwarzamy, żeby prowadzić konto i realizować zamówienia. Szczegóły i Twoje prawa opisuje	We process your data to run your account and fulfil your orders. Details and your rights are described in the	Ми обробляємо ваші дані, щоб вести акаунт і виконувати замовлення. Деталі та ваші права описує
+Konto nie zostało założone. Po podłączeniu do sklepu klient od razu trafi do swojego panelu.	No account has been created. Once connected to the store, the customer will go straight to their dashboard.	Акаунт не створено. Після підключення до магазину клієнт одразу потрапить до своєї панелі.
+Kurier	Courier	Кур’єр
+Wszystkie zamówienia	All orders	Усі замовлення
+Złożone {d}	Placed on {d}	Оформлено {d}
+Płatność	Payment	Оплата
+Zamów ponownie	Order again	Замовити знову
+Adres	Address	Адреса
+Coś się nie zgadza?	Something not right?	Щось не так?
+Napisz do nas i podaj numer zamówienia.	Write to us and include your order number.	Напишіть нам і вкажіть номер замовлення.
+Adresy	Addresses	Адреси
+Te adresy podpowiemy przy kolejnym zamówieniu.	We will fill in these addresses for your next order.	Ці адреси ми підставимо під час наступного замовлення.
+Adres do faktury	Billing address	Адреса для рахунку
+Edytuj	Edit	Редагувати
+Adres dostawy	Shipping address	Адреса доставки
+Dodaj	Add	Додати
+Nie dodano jeszcze adresu dostawy. Zamówienia wyślemy na adres do faktury albo do wybranego Paczkomatu.	No shipping address added yet. We will ship orders to your billing address or to the parcel locker you choose.	Адресу доставки ще не додано. Замовлення надішлемо на адресу для рахунку або до вибраного поштомату.
+Polska	Poland	Польща
+Nazwa firmy	Company name	Назва компанії
+Kraj	Country	Країна
+Ulica i numer domu	Street and house number	Вулиця та номер будинку
+Numer mieszkania lub lokalu	Flat or unit number	Номер квартири або приміщення
+Kod pocztowy	Postcode	Поштовий індекс
+Miasto	City	Місто
+Telefon	Phone	Телефон
+Kurier lub Paczkomat wyśle na ten numer informację o paczce.	The courier or parcel locker service will text parcel updates to this number.	Кур’єр або поштомат надішле на цей номер інформацію про посилку.
+Zapisz adres	Save address	Зберегти адресу
+Adres nie został zapisany. Po podłączeniu do sklepu zapisze się w koncie klienta.	The address has not been saved. Once connected to the store, it will be saved in the customer account.	Адресу не збережено. Після підключення до магазину вона збережеться в акаунті клієнта.
+Konto klienta w sklepie Gym Compression.	Customer account in the Gym Compression store.	Акаунт клієнта в магазині Gym Compression.
+Pokaz panelu klienta.	Customer account demo.	Демонстрація акаунта клієнта.
+Dane są przykładowe, nikt nie jest zalogowany. Po podłączeniu do sklepu klient zobaczy tu swoje zamówienia i adresy.	The data is sample data and nobody is signed in. Once connected to the store, customers will see their own orders and addresses here.	Дані умовні, ніхто не увійшов. Після підключення до магазину клієнт бачитиме тут свої замовлення та адреси.
+Cześć	Hi	Вітаємо
+Wyloguj się	Sign out	Вийти
+Hasła nie są takie same.	The passwords do not match.	Паролі не збігаються.
+opcjonalnie	optional	необов’язково
+Pokaż	Show	Показати
+Konto	Account	Акаунт
+Zamówienie bez zakładania konta	Order without an account	Замовлення без акаунта
+Konto nie jest potrzebne. Możesz je założyć przy zamówieniu albo później.	No account needed. You can create one when ordering or later.	Акаунт не потрібен. Його можна створити під час замовлення або пізніше.
+Masz konto? Zaloguj się	Have an account? Sign in	Маєте акаунт? Увійдіть
+Załóż konto i odbierz −{n}%	Create an account and get {n}% off	Створіть акаунт і отримайте −{n}%
+Oczekuje na płatność	Awaiting payment	Очікує оплати
+W realizacji	Processing	Виконується
+Zrealizowane	Completed	Виконано
+produkt	item	товар
+produkty	items	товари
+produktów	items	товарів
+Status, szczegóły i ponowne zamówienie	Status, details and reordering	Статус, деталі та повторне замовлення
+Adres do faktury i adres dostawy	Billing and shipping address	Адреса для рахунку та адреса доставки
+Imię, e-mail i zmiana hasła	Name, email and password change	Ім’я, email і зміна пароля
 Menu	Menu	Меню
 Zamknij menu	Close menu	Закрити меню
 Menu mobilne	Mobile menu	Мобільне меню

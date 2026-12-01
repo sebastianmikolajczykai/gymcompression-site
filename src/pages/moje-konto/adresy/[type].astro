@@ -1,0 +1,35 @@
+---
+// Edycja adresu (WooCommerce: myaccount/form-edit-address.php). Nazwy pól jak w WooCommerce: billing_* i shipping_*.
+import AccountShell from '../../../components/AccountShell.astro';
+import AccField from '../../../components/AccField.astro';
+import { langOf, t } from '../../../i18n';
+import { accPath, addressSlug, demoCustomer } from '../../../data/account';
+export const getStaticPaths = () => (Object.keys(addressSlug) as (keyof typeof addressSlug)[]).map((k) => ({ params: { type: addressSlug[k] }, props: { kind: k } }));
+const { kind } = Astro.props as { kind: 'billing' | 'shipping' };
+const L = langOf(Astro.url.pathname);
+const v = kind === 'billing' ? demoCustomer.billing : ({} as Record<string, string>);
+const title = kind === 'billing' ? t(L, 'Adres do faktury') : t(L, 'Adres dostawy');
+const k = (f: string) => `${kind}_${f}`;
+// Kraje sprzedaży: do potwierdzenia z Danielem (WooCommerce > Ustawienia > Ogólne). Na razie tylko Polska.
+const countries = [t(L, 'Polska')];
+---
+<AccountShell title={title} path={accPath('edit-address', addressSlug[kind])} active="edit-address" back={{ path: accPath('edit-address'), label: t(L, 'Adresy') }}>
+  <h1 class="acc-h1">{title}</h1>
+  <form class="acc-card acc-form" method="post" data-demo-form>
+    <div class="woocommerce-address-fields"><div class="woocommerce-address-fields__field-wrapper acc-fields">
+      <AccField name={k('first_name')} label={t(L, 'Imię')} autocomplete="given-name" value={v.first} pos="first" required />
+      <AccField name={k('last_name')} label={t(L, 'Nazwisko')} autocomplete="family-name" value={v.last} pos="last" required />
+      <AccField name={k('company')} label={t(L, 'Nazwa firmy')} autocomplete="organization" value={v.company} />
+      <AccField name={k('country')} label={t(L, 'Kraj')} autocomplete="country-name" options={countries} value={t(L, 'Polska')} required />
+      <AccField name={k('address_1')} label={t(L, 'Ulica i numer domu')} autocomplete="address-line1" value={v.address1} required />
+      <AccField name={k('address_2')} label={t(L, 'Numer mieszkania lub lokalu')} autocomplete="address-line2" value={v.address2} />
+      <AccField name={k('postcode')} label={t(L, 'Kod pocztowy')} autocomplete="postal-code" inputmode="numeric" value={v.postcode} pos="first" required />
+      <AccField name={k('city')} label={t(L, 'Miasto')} autocomplete="address-level2" value={v.city} pos="last" required />
+      {kind === 'billing' && <AccField name="billing_phone" label={t(L, 'Telefon')} type="tel" autocomplete="tel" value={v.phone} hint={t(L, 'Kurier lub Paczkomat wyśle na ten numer informację o paczce.')} required />}
+      {kind === 'billing' && <AccField name="billing_email" label={t(L, 'Adres e-mail')} type="email" autocomplete="email" value={v.email} required />}
+    </div>
+    <button type="submit" class="btn btn--block button" name="save_address" value="save">{t(L, 'Zapisz adres')}</button>
+    <p class="acc-msg" data-demo-msg role="status" tabindex="-1" hidden><strong>{t(L, 'Wersja pokazowa.')}</strong> {t(L, 'Adres nie został zapisany. Po podłączeniu do sklepu zapisze się w koncie klienta.')}</p>
+    </div>
+  </form>
+</AccountShell>

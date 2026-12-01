@@ -1,0 +1,76 @@
+---
+// Wspólny układ ekranów konta. guest = ekrany dla niezalogowanych (logowanie, rejestracja, reset hasła),
+// w przeciwnym razie panel z menu konta (woocommerce-MyAccount-navigation + woocommerce-MyAccount-content).
+// Prototyp nie ma sesji: panel pokazuje przykładowe dane i jasno to mówi.
+import '../styles/account.css';
+import Base from '../layouts/Base.astro';
+import { href as hrefPl } from '../lib/shop';
+import { langOf, t } from '../i18n';
+import { accountNav, accPath, demoCustomer, endpoints } from '../data/account';
+interface Props { title: string; description?: string; path: string; active?: keyof typeof endpoints; guest?: boolean; back?: { path: string; label: string } }
+const { title, description, path, active, guest = false, back } = Astro.props;
+const L = langOf(Astro.url.pathname);
+const href = (p: string) => hrefPl(p, L);
+const icons: Record<string, string> = {
+  dashboard: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  orders: '<path d="M3.5 8.5h17l-1.4 11.5H4.9z"/><path d="M8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5"/>',
+  'edit-address': '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  'edit-account': '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/>',
+  'customer-logout': '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>',
+};
+---
+<Base title={`${title} | Gym Compression`} description={description ?? t(L, 'Konto klienta w sklepie Gym Compression.')} path={path} noindex>
+  <div class:list={['wrap acc', { 'acc--guest': guest }]}>
+    {!guest && (
+      <p class="acc-demo" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+        <span><strong>{t(L, 'Pokaz panelu klienta.')}</strong> {t(L, 'Dane są przykładowe, nikt nie jest zalogowany. Po podłączeniu do sklepu klient zobaczy tu swoje zamówienia i adresy.')}</span>
+      </p>
+    )}
+    {back && <a class="acc-back" href={href(back.path)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>{back.label}</a>}
+    {guest ? <slot /> : (
+      <div class="acc-grid woocommerce">
+        <div class="acc-top">
+          <p class="eyebrow">{t(L, 'Moje konto')}</p>
+          <p class="acc-hello">{t(L, 'Cześć')}, {demoCustomer.display}</p>
+        </div>
+        <nav class="acc-nav woocommerce-MyAccount-navigation" aria-label={t(L, 'Moje konto')}>
+          <ul>
+            {accountNav.map((n) => (
+              <li class:list={['woocommerce-MyAccount-navigation-link', `woocommerce-MyAccount-navigation-link--${n.ep}`, { 'is-active': n.ep === active }]}>
+                <a href={href(accPath(n.ep))} aria-current={n.ep === active ? 'page' : undefined}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" set:html={icons[n.ep]} />{t(L, n.label)}</a>
+              </li>
+            ))}
+            <li class="woocommerce-MyAccount-navigation-link woocommerce-MyAccount-navigation-link--customer-logout">
+              <a href={href(accPath())} data-logout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" set:html={icons['customer-logout']} />{t(L, 'Wyloguj się')}</a>
+            </li>
+          </ul>
+        </nav>
+        <div class="acc-main woocommerce-MyAccount-content"><slot /></div>
+      </div>
+    )}
+  </div>
+</Base>
+<script is:inline>
+  (function () {
+    // Pokaż / ukryj hasło
+    document.querySelectorAll('[data-pass-toggle]').forEach(function (b) {
+      var i = document.getElementById(b.getAttribute('aria-controls'));
+      b.addEventListener('click', function () { var on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.setAttribute('aria-pressed', String(on)); });
+    });
+    // Formularze pokazowe: sprawdzają pola jak prawdziwe, ale niczego nie wysyłają, tylko pokazują komunikat.
+    document.querySelectorAll('form[data-demo-form]').forEach(function (f) {
+      var p1 = f.querySelector('[data-pass-new]'), p2 = f.querySelector('[data-pass-repeat]');
+      function match() { if (p1 && p2) p2.setCustomValidity(p2.value && p1.value !== p2.value ? (p2.dataset.mismatch || 'x') : ''); }
+      if (p1 && p2) { p1.addEventListener('input', match); p2.addEventListener('input', match); }
+      f.addEventListener('submit', function (e) {
+        e.preventDefault(); match();
+        if (!f.checkValidity()) { f.reportValidity(); return; }
+        var m = f.querySelector('[data-demo-msg]') || document.querySelector(f.dataset.demoMsg);
+        if (m) { m.hidden = false; m.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); m.focus({ preventScroll: true }); }
+        if (f.dataset.demoNext) document.querySelectorAll(f.dataset.demoNext).forEach(function (el) { el.hidden = false; });
+        if (f.hasAttribute('data-demo-hide')) f.hidden = true;
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,55 @@
+---
+// Szczegóły zamówienia (WooCommerce: myaccount/view-order.php + order/order-details.php + order-details-customer.php).
+import AccountShell from '../../../components/AccountShell.astro';
+import { href as hrefPl, pln, imgSrc, productPath } from '../../../lib/shop';
+import { langOf, t, tf, pname, NUM_LOCALE } from '../../../i18n';
+import { accPath, demoOrders, demoCustomer, statusLabel, type DemoOrder } from '../../../data/account';
+export const getStaticPaths = () => demoOrders.map((o) => ({ params: { id: String(o.number) }, props: { o } }));
+const { o } = Astro.props as { o: DemoOrder };
+const L = langOf(Astro.url.pathname);
+const href = (p: string) => hrefPl(p, L);
+const date = new Date(o.date + 'T12:00:00').toLocaleDateString(NUM_LOCALE[L], { day: 'numeric', month: 'long', year: 'numeric' });
+const b = demoCustomer.billing;
+// „Zamów ponownie” w prototypie dokłada te same produkty do atrapy koszyka (WooCommerce: przycisk order-again)
+const again = o.lines.map((l) => ({ id: l.p.id, name: pname(L, l.p.name), price: l.p.price, img: imgSrc(l.p.images[0].base, 480), url: href(productPath(l.p)), size: l.size, qty: l.qty }));
+const shipName = o.ship.name === 'Kurier' ? t(L, 'Kurier') : o.ship.name;
+---
+<AccountShell title={tf(L, 'Zamówienie nr {n}', { n: o.number })} path={accPath('view-order', String(o.number))} active="orders" back={{ path: accPath('orders'), label: t(L, 'Wszystkie zamówienia') }}>
+  <h1 class="acc-h1">{tf(L, 'Zamówienie nr {n}', { n: o.number })}</h1>
+  <p class="acc-meta">{tf(L, 'Złożone {d}', { d: date })} · <span class={`acc-status acc-status--${o.status}`}>{t(L, statusLabel[o.status])}</span></p>
+
+  <section class="acc-card woocommerce-order-details" aria-labelledby="h-items">
+    <h2 id="h-items" class="woocommerce-order-details__title">{t(L, 'Produkty')}</h2>
+    <ul class="acc-items woocommerce-table woocommerce-table--order-details shop_table order_details">
+      {o.lines.map((l) => (
+        <li class="woocommerce-table__line-item order_item">
+          <img src={imgSrc(l.p.images[0].base, 480)} width="80" height="80" alt="" loading="lazy" />
+          <div><a href={href(productPath(l.p))}>{pname(L, l.p.name)}</a><small>{t(L, 'Rozmiar')}: {l.size} · {t(L, 'Ilość')}: {l.qty}</small></div>
+          <strong class="price">{pln(l.total, L)}</strong>
+        </li>
+      ))}
+    </ul>
+    <dl class="acc-totals">
+      <div><dt>{t(L, 'Wartość produktów')}</dt><dd>{pln(o.sub, L)}</dd></div>
+      <div><dt>{t(L, 'Dostawa')}</dt><dd>{shipName}: {pln(o.ship.cost, L)}</dd></div>
+      <div><dt>{t(L, 'Płatność')}</dt><dd>{o.payment}</dd></div>
+      <div class="acc-totals__sum"><dt>{t(L, 'Razem')}</dt><dd class="price">{pln(o.total, L)}</dd></div>
+    </dl>
+    {o.status === 'completed' && (
+      <p class="order-again"><a class="btn btn--block" href={href('koszyk')} data-order-again>{t(L, 'Zamów ponownie')}</a></p>
+    )}
+  </section>
+
+  <section class="acc-card woocommerce-customer-details" aria-labelledby="h-addr">
+    <h2 id="h-addr">{t(L, 'Adres')}</h2>
+    <address>{b.first} {b.last}<br />{b.address1} {b.address2}<br />{b.postcode} {b.city}<br />{t(L, b.country)}<br /><span class="mono">{b.phone}</span><br />{b.email}</address>
+  </section>
+  <p class="acc-note">{t(L, 'Coś się nie zgadza?')} <a href={href('kontakt')}>{t(L, 'Napisz do nas i podaj numer zamówienia.')}</a> <a href={href('refund_returns')}>{t(L, 'Zwroty i reklamacje')}</a></p>
+</AccountShell>
+<script is:inline define:vars={{ again }}>
+  var a = document.querySelector('[data-order-again]');
+  if (a) a.addEventListener('click', function () {
+    if (!window.gcCart) return;
+    again.forEach(function (i) { for (var k = 0; k < i.qty; k++) window.gcCart.add({ id: i.id, name: i.name, price: i.price, img: new URL(i.img, document.baseURI).href, url: new URL(i.url, document.baseURI).href, size: i.size }); });
+  });
+</script>

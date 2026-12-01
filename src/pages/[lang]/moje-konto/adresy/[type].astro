@@ -1,0 +1,7 @@
+---
+import Page from '../../../moje-konto/adresy/[type].astro';
+import { FOREIGN } from '../../../../i18n';
+import { addressSlug } from '../../../../data/account';
+export const getStaticPaths = () => FOREIGN.flatMap((lang) => (Object.keys(addressSlug) as (keyof typeof addressSlug)[]).map((kind) => ({ params: { lang, type: addressSlug[kind] }, props: { kind } })));
+---
+<Page {...Astro.props} />

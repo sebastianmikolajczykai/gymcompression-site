@@ -1,0 +1,43 @@
+---
+// Reset hasła (WooCommerce: myaccount/form-lost-password.php, potem form-reset-password.php z linku w mailu).
+// W prototypie oba kroki na jednej stronie: po wysłaniu e-maila pokazujemy komunikat i podgląd drugiego kroku.
+import AccountShell from '../../components/AccountShell.astro';
+import AccField from '../../components/AccField.astro';
+import { href as hrefPl } from '../../lib/shop';
+import { langOf, t } from '../../i18n';
+import { accPath } from '../../data/account';
+const L = langOf(Astro.url.pathname);
+const href = (p: string) => hrefPl(p, L);
+---
+<AccountShell title={t(L, 'Nie pamiętasz hasła?')} description={t(L, 'Ustaw nowe hasło do konta Gym Compression.')} path="moje-konto/zapomniane-haslo" guest back={{ path: accPath(), label: t(L, 'Wróć do logowania') }}>
+  <div class="acc-narrow">
+    <h1 class="acc-h1">{t(L, 'Nie pamiętasz hasła?')}</h1>
+    <section class="acc-card">
+      <form class="woocommerce-ResetPassword lost_reset_password acc-form" method="post" data-demo-form data-demo-hide data-demo-next="[data-step2]">
+        <p class="acc-lead">{t(L, 'Podaj adres e-mail konta. Wyślemy na niego link do ustawienia nowego hasła.')}</p>
+        <AccField name="user_login" label={t(L, 'Adres e-mail')} type="email" autocomplete="username" inputmode="email" required />
+        <input type="hidden" name="wc_reset_password" value="true" />
+        <button type="submit" class="btn btn--block woocommerce-Button button" value="reset">{t(L, 'Wyślij link')}</button>
+      </form>
+      <div data-step2 hidden>
+        <p class="acc-msg acc-msg--ok woocommerce-message" role="status" tabindex="-1">
+          <strong>{t(L, 'Sprawdź skrzynkę.')}</strong> {t(L, 'Jeśli konto z tym adresem istnieje, wysłaliśmy link do zmiany hasła. Zajrzyj też do folderu spam.')}
+          <span class="acc-msg__demo">{t(L, 'Wersja pokazowa: żaden e-mail nie został wysłany.')}</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="acc-card" data-step2 hidden aria-labelledby="h-new">
+      <p class="eyebrow">{t(L, 'Podgląd drugiego kroku')}</p>
+      <h2 id="h-new">{t(L, 'Ustaw nowe hasło')}</h2>
+      <p class="acc-lead">{t(L, 'Ten formularz klient zobaczy po kliknięciu linku z e-maila.')}</p>
+      <form class="woocommerce-ResetPassword lost_reset_password acc-form" method="post" data-demo-form>
+        <AccField match="new" name="password_1" label={t(L, 'Nowe hasło')} type="password" autocomplete="new-password" minlength={8} hint={t(L, 'Co najmniej 8 znaków. Najlepiej litery, cyfry i znak specjalny.')} required />
+        <AccField match="repeat" name="password_2" label={t(L, 'Powtórz nowe hasło')} type="password" autocomplete="new-password" required />
+        <input type="hidden" name="reset_key" value="" /><input type="hidden" name="reset_login" value="" />
+        <button type="submit" class="btn btn--block woocommerce-Button button" value="save">{t(L, 'Zapisz hasło')}</button>
+        <p class="acc-msg" data-demo-msg role="status" tabindex="-1" hidden><strong>{t(L, 'Wersja pokazowa.')}</strong> {t(L, 'Hasło nie zostało zmienione. Po podłączeniu do sklepu klient zaloguje się nowym hasłem.')} <a href={href(accPath())}>{t(L, 'Wróć do logowania')}</a></p>
+      </form>
+    </section>
+  </div>
+</AccountShell>

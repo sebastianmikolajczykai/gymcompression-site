@@ -1,0 +1,30 @@
+---
+// Adresy (WooCommerce: myaccount/my-address.php): adres rozliczeniowy i adres wysyłki, każdy z linkiem „Edytuj”.
+import AccountShell from '../../../components/AccountShell.astro';
+import { href as hrefPl } from '../../../lib/shop';
+import { langOf, t } from '../../../i18n';
+import { accPath, addressSlug, demoCustomer } from '../../../data/account';
+const L = langOf(Astro.url.pathname);
+const href = (p: string) => hrefPl(p, L);
+const b = demoCustomer.billing;
+---
+<AccountShell title={t(L, 'Adresy')} path="moje-konto/adresy" active="edit-address">
+  <h1 class="acc-h1">{t(L, 'Adresy')}</h1>
+  <p class="acc-lead">{t(L, 'Te adresy podpowiemy przy kolejnym zamówieniu.')}</p>
+  <div class="acc-addrs woocommerce-Addresses addresses">
+    <section class="acc-card woocommerce-Address" aria-labelledby="h-bill">
+      <div class="acc-card__head woocommerce-Address-title title">
+        <h2 id="h-bill">{t(L, 'Adres do faktury')}</h2>
+        <a class="link-u edit" href={href(accPath('edit-address', addressSlug.billing))}>{t(L, 'Edytuj')}</a>
+      </div>
+      <address>{b.first} {b.last}<br />{b.address1} {b.address2}<br />{b.postcode} {b.city}<br />{t(L, b.country)}<br /><span class="mono">{b.phone}</span><br />{b.email}</address>
+    </section>
+    <section class="acc-card woocommerce-Address" aria-labelledby="h-ship">
+      <div class="acc-card__head woocommerce-Address-title title">
+        <h2 id="h-ship">{t(L, 'Adres dostawy')}</h2>
+        <a class="link-u edit" href={href(accPath('edit-address', addressSlug.shipping))}>{t(L, 'Dodaj')}</a>
+      </div>
+      <p class="acc-muted">{t(L, 'Nie dodano jeszcze adresu dostawy. Zamówienia wyślemy na adres do faktury albo do wybranego Paczkomatu.')}</p>
+    </section>
+  </div>
+</AccountShell>
