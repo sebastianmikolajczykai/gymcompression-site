@@ -1,0 +1,76 @@
+---
+// Zapis na newsletter z rabatem na pierwsze zamówienie (sekcja na górze stopki).
+// Statyczny prototyp nie ma serwera: bez newsletter.endpoint formularz działa w trybie pokazowym
+// (sprawdza dane i pokazuje komunikat, ale niczego nie wysyła). Po wyborze narzędzia mailingowego
+// wystarczy wpisać endpoint i nazwy pól w src/data/catalog.ts.
+import { newsletter as nl } from '../data/catalog';
+import { href as hrefPl } from '../lib/shop';
+import { langOf, t, tf } from '../i18n';
+const L = langOf(Astro.url.pathname);
+const demo = !nl.endpoint;
+const f = nl.fields;
+---
+<section class="nl" aria-labelledby="nl-h">
+  <div class="nl__txt">
+    <p class="nl__kick">{t(L, 'Newsletter')}</p>
+    <h2 id="nl-h">{tf(L, 'Odbierz {d} rabatu na pierwsze zamówienie', { d: nl.discount })}</h2>
+    <p>{t(L, 'Zapisz się, a kod rabatowy wyślemy na Twój e-mail. Potem tylko nowości i promocje Gym Compression. Z listy wypiszesz się w każdej chwili.')}</p>
+  </div>
+  <form class="nl__form" method="post" action={nl.endpoint || undefined} data-nl data-endpoint={nl.endpoint} data-demo={demo ? '1' : undefined}>
+    <div class="nl__row">
+      <label class="nl__f">
+        <span class="sr-only">{t(L, 'Imię (opcjonalnie)')}</span>
+        <input type="text" name={f.name} autocomplete="given-name" maxlength="60" placeholder={t(L, 'Imię (opcjonalnie)')} />
+      </label>
+      <label class="nl__f">
+        <span class="sr-only">{t(L, 'Adres e-mail')}</span>
+        <input type="email" name={f.email} autocomplete="email" inputmode="email" required maxlength="120" placeholder={t(L, 'Twój adres e-mail')} aria-describedby="nl-msg" />
+      </label>
+      <button class="btn nl__btn" type="submit">{t(L, 'Zapisz się')}</button>
+    </div>
+    <label class="nl__ok">
+      <input type="checkbox" name={f.consent} value="1" required />
+      <span>{t(L, 'Chcę otrzymywać newsletter Gym Compression z informacjami handlowymi na podany e-mail. Zgodę mogę wycofać w każdej chwili.')} <a href={hrefPl('polityka-prywatnosci', L)}>{t(L, 'Polityka prywatności')}</a></span>
+    </label>
+    <input type="hidden" name={f.lang} value={L} />
+    <div class="nl__hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <p id="nl-msg" class="nl__msg" role="status" aria-live="polite" hidden></p>
+    <template data-msg="email">{t(L, 'Wpisz poprawny adres e-mail.')}</template>
+    <template data-msg="consent">{t(L, 'Zaznacz zgodę, żeby zapisać się do newslettera.')}</template>
+    <template data-msg="ok">{t(L, 'Dziękujemy! Sprawdź skrzynkę i potwierdź zapis. Kod rabatowy przyjdzie zaraz potem.')}</template>
+    <template data-msg="demo">{t(L, 'Wersja pokazowa: adres nie został nigdzie wysłany ani zapisany.')}</template>
+    <template data-msg="fail">{t(L, 'Nie udało się zapisać. Spróbuj ponownie albo napisz do nas na WhatsApp.')}</template>
+  </form>
+</section>
+<script is:inline>
+  (function () {
+    var form = document.querySelector('[data-nl]'); if (!form) return;
+    form.noValidate = true;
+    var msg = form.querySelector('.nl__msg');
+    var email = form.querySelector('input[type=email]');
+    var consent = form.querySelector('input[type=checkbox]');
+    var btn = form.querySelector('button');
+    function text(k) { var el = form.querySelector('template[data-msg="' + k + '"]'); return el ? el.content.textContent.trim() : ''; }
+    function say(k, cls, extra) { msg.hidden = false; msg.className = 'nl__msg ' + (cls || ''); msg.textContent = text(k) + (extra ? ' ' + text(extra) : ''); }
+    function done() {
+      form.classList.add('is-done');
+      say('ok', 'is-ok', form.dataset.demo ? 'demo' : '');
+      form.reset();
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      email.removeAttribute('aria-invalid'); consent.removeAttribute('aria-invalid');
+      var v = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { email.setAttribute('aria-invalid', 'true'); say('email', 'is-err'); email.focus(); return; }
+      if (!consent.checked) { consent.setAttribute('aria-invalid', 'true'); say('consent', 'is-err'); consent.focus(); return; }
+      if (form.website && form.website.value) { done(); return; }
+      if (form.dataset.demo) { done(); return; }
+      btn.disabled = true;
+      var data = new FormData(form); data.delete('website');
+      fetch(form.dataset.endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok && r.type !== 'opaque') throw new Error(r.status); done(); })
+        .catch(function () { say('fail', 'is-err'); })
+        .finally(function () { btn.disabled = false; });
+    });
+  })();
+</script>
