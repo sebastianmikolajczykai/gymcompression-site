@@ -62,16 +62,11 @@ Zaloguj się lub załóż konto	Sign in or create an account	Увійдіть а
 Zaloguj się do konta Gym Compression albo załóż nowe konto.	Sign in to your Gym Compression account or create a new one.	Увійдіть в акаунт Gym Compression або створіть новий.
 Zaloguj się	Sign in	Увійти
 Załóż konto	Create account	Створити акаунт
-Masz już konto? Zaloguj się, żeby zobaczyć zamówienia i szybciej zamawiać.	Already have an account? Sign in to see your orders and order faster.	Вже маєте акаунт? Увійдіть, щоб бачити замовлення й замовляти швидше.
 Hasło	Password	Пароль
 Zapamiętaj mnie	Remember me	Запам’ятати мене
-Logowanie zadziała po podłączeniu strony do sklepu. Nic nie zostało wysłane.	Sign-in will work once the site is connected to the store. Nothing has been sent.	Вхід запрацює після підключення сайту до магазину. Нічого не надіслано.
 Zobacz przykładowy panel konta	See a sample account dashboard	Переглянути приклад панелі акаунта
 Nie musisz mieć konta, żeby zamówić.	You do not need an account to order.	Для замовлення акаунт не потрібен.
 Możesz kupić jako gość, a konto założyć później albo wcale.	You can buy as a guest and create an account later, or not at all.	Можна купити як гість, а акаунт створити пізніше або взагалі не створювати.
-Rabat {n}% na pierwsze zamówienie	{n}% off your first order	Знижка {n}% на перше замовлення
-za założenie konta.	when you create an account.	за створення акаунта.
-Wysokość i warunki rabatu do potwierdzenia.	Discount amount and terms to be confirmed.	Розмір і умови знижки ще уточнюються.
 Historia i status zamówień w jednym miejscu	Order history and status in one place	Історія та статус замовлень в одному місці
 Zapisane adresy, więc zamówienie składasz szybciej	Saved addresses, so you check out faster	Збережені адреси, тож замовлення оформлюється швидше
 Łatwiej zamówić ponownie ten sam rozmiar	Easier to reorder the same size	Легше повторно замовити той самий розмір
@@ -116,12 +111,15 @@ opcjonalnie	optional	необов’язково
 Pokaż	Show	Показати
 Konto	Account	Акаунт
 Zamówienie bez zakładania konta	Order without an account	Замовлення без акаунта
-Konto nie jest potrzebne. Możesz je założyć przy zamówieniu albo później.	No account needed. You can create one when ordering or later.	Акаунт не потрібен. Його можна створити під час замовлення або пізніше.
 Masz konto? Zaloguj się	Have an account? Sign in	Маєте акаунт? Увійдіть
-Załóż konto i odbierz −{n}%	Create an account and get {n}% off	Створіть акаунт і отримайте −{n}%
 Oczekuje na płatność	Awaiting payment	Очікує оплати
 W realizacji	Processing	Виконується
 Zrealizowane	Completed	Виконано
+Masz już konto? Zaloguj się, żeby zobaczyć zamówienia i wrócić do koszyka zapisanego na koncie.	Already have an account? Sign in to see your orders and get back to the cart saved in your account.	Вже маєте акаунт? Увійдіть, щоб бачити замовлення й повернутися до кошика, збереженого в акаунті.
+Logowanie zadziała po podłączeniu strony do sklepu, a wtedy przywróci też koszyk zapisany na koncie. Nic nie zostało wysłane.	Sign-in will work once the site is connected to the store, and it will then also restore the cart saved in the account. Nothing has been sent.	Вхід запрацює після підключення сайту до магазину і тоді також відновить кошик, збережений в акаунті. Нічого не надіслано.
+Konto jest bezpłatne i nie jest potrzebne do zakupów. Ułatwia kolejne zamówienia.	An account is free and not required to shop. It makes your next orders easier.	Акаунт безкоштовний і не потрібен для покупок. Він полегшує наступні замовлення.
+Koszyk zapisany na koncie: po zalogowaniu wrócisz do swoich produktów, także na innym urządzeniu	Cart saved in your account: sign in to get back to your products, even on another device	Кошик зберігається в акаунті: після входу ви повернетеся до своїх товарів, навіть на іншому пристрої
+Konto nie jest potrzebne. Możesz je założyć przy zamówieniu albo później. Po zalogowaniu koszyk zapisze się na koncie.	No account needed. You can create one when ordering or later. Once you sign in, your cart is saved in your account.	Акаунт не потрібен. Його можна створити під час замовлення або пізніше. Після входу кошик збережеться в акаунті.
 produkt	item	товар
 produkty	items	товари
 produktów	items	товарів

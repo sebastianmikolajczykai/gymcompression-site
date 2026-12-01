@@ -4,9 +4,7 @@
 import { products } from '../lib/shop';
 
 export const account = {
-  // Rabat za założenie konta: PRZYKŁAD, wysokość i warunki do potwierdzenia z Danielem (tak jak 10% w newsletterze).
-  discountPct: 10,
-  discountConfirmed: false,
+  // Bez rabatu za założenie konta (decyzja Sebastiana 1.12.2026): konto to sama możliwość, z korzyściami jak historia zamówień i zapisany koszyk.
   // Pusty = tryb pokazowy (formularze pokazują komunikat zamiast logowania).
   live: false,
 };

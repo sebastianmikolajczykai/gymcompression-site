@@ -4,24 +4,23 @@
 import AccountShell from '../../components/AccountShell.astro';
 import AccField from '../../components/AccField.astro';
 import { href as hrefPl } from '../../lib/shop';
-import { langOf, t, tf } from '../../i18n';
-import { account, accPath } from '../../data/account';
+import { langOf, t } from '../../i18n';
+import { accPath } from '../../data/account';
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
-const pct = account.discountPct;
 ---
 <AccountShell title={t(L, 'Zaloguj się lub załóż konto')} description={t(L, 'Zaloguj się do konta Gym Compression albo załóż nowe konto.')} path="moje-konto" guest>
   <h1 class="acc-h1">{t(L, 'Moje konto')}</h1>
 
   <div class="acc-tabs" role="tablist" aria-label={t(L, 'Moje konto')}>
     <button type="button" role="tab" id="tab-login" aria-controls="logowanie" aria-selected="true" data-acc-tab="logowanie">{t(L, 'Zaloguj się')}</button>
-    <button type="button" role="tab" id="tab-reg" aria-controls="rejestracja" aria-selected="false" tabindex="-1" data-acc-tab="rejestracja">{t(L, 'Załóż konto')}<span class="acc-tabs__badge">−{pct}%</span></button>
+    <button type="button" role="tab" id="tab-reg" aria-controls="rejestracja" aria-selected="false" tabindex="-1" data-acc-tab="rejestracja">{t(L, 'Załóż konto')}</button>
   </div>
 
   <div class="acc-auth u-columns col2-set" id="customer_login">
     <section class="acc-card u-column1 col-1" id="logowanie" role="tabpanel" aria-labelledby="tab-login" data-acc-pane="logowanie">
       <h2>{t(L, 'Zaloguj się')}</h2>
-      <p class="acc-lead">{t(L, 'Masz już konto? Zaloguj się, żeby zobaczyć zamówienia i szybciej zamawiać.')}</p>
+      <p class="acc-lead">{t(L, 'Masz już konto? Zaloguj się, żeby zobaczyć zamówienia i wrócić do koszyka zapisanego na koncie.')}</p>
       <form class="woocommerce-form woocommerce-form-login login acc-form" method="post" data-demo-form>
         <AccField name="username" label={t(L, 'Adres e-mail')} type="email" autocomplete="username" inputmode="email" required />
         <AccField name="password" label={t(L, 'Hasło')} type="password" autocomplete="current-password" required />
@@ -33,7 +32,7 @@ const pct = account.discountPct;
         </div>
         <button type="submit" class="btn btn--block woocommerce-button button woocommerce-form-login__submit" name="login" value="login">{t(L, 'Zaloguj się')}</button>
         <p class="acc-msg" data-demo-msg role="status" tabindex="-1" hidden>
-          <strong>{t(L, 'Wersja pokazowa.')}</strong> {t(L, 'Logowanie zadziała po podłączeniu strony do sklepu. Nic nie zostało wysłane.')}
+          <strong>{t(L, 'Wersja pokazowa.')}</strong> {t(L, 'Logowanie zadziała po podłączeniu strony do sklepu, a wtedy przywróci też koszyk zapisany na koncie. Nic nie zostało wysłane.')}
           <a href={href(accPath('dashboard'))}>{t(L, 'Zobacz przykładowy panel konta')}</a>
         </p>
       </form>
@@ -45,11 +44,9 @@ const pct = account.discountPct;
 
     <section class="acc-card u-column2 col-2" id="rejestracja" role="tabpanel" aria-labelledby="tab-reg" data-acc-pane="rejestracja">
       <h2>{t(L, 'Załóż konto')}</h2>
-      <div class="acc-perk">
-        <span class="acc-perk__pct">−{pct}%</span>
-        <p><strong>{tf(L, 'Rabat {n}% na pierwsze zamówienie', { n: pct })}</strong> {t(L, 'za założenie konta.')}{!account.discountConfirmed && <span class="acc-perk__todo"> {t(L, 'Wysokość i warunki rabatu do potwierdzenia.')}</span>}</p>
-      </div>
+      <p class="acc-lead">{t(L, 'Konto jest bezpłatne i nie jest potrzebne do zakupów. Ułatwia kolejne zamówienia.')}</p>
       <ul class="acc-benefits">
+        <li>{t(L, 'Koszyk zapisany na koncie: po zalogowaniu wrócisz do swoich produktów, także na innym urządzeniu')}</li>
         <li>{t(L, 'Historia i status zamówień w jednym miejscu')}</li>
         <li>{t(L, 'Zapisane adresy, więc zamówienie składasz szybciej')}</li>
         <li>{t(L, 'Łatwiej zamówić ponownie ten sam rozmiar')}</li>

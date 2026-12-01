@@ -28,13 +28,17 @@ Slugi punktów końcowych ustawia się w WooCommerce > Ustawienia > Zaawansowane
 - Adres: `billing_first_name`, `billing_last_name`, `billing_company`, `billing_country`, `billing_address_1`, `billing_address_2`, `billing_postcode`, `billing_city`, `billing_phone`, `billing_email`; analogicznie `shipping_*` bez telefonu i e-maila. Przycisk `save_address`.
 - Klasy WooCommerce są w HTML (woocommerce-form-login, woocommerce-MyAccount-navigation, woocommerce-orders-table itd.), wygląd trzyma się na klasach `acc-*` w `src/styles/account.css`, więc nie zależy od stylów motywu Astra.
 
+## Koszyk zapisany na koncie
+
+WooCommerce w standardzie zapisuje koszyk zalogowanego klienta na koncie i przywraca go po zalogowaniu, także na innym urządzeniu. W prototypie koszyk jest tylko w pamięci przeglądarki, więc ekrany opisują tę korzyść, ale jej nie udają.
+
 ## Zakup bez konta
 
 Zostaje. W koszyku jest blok „Zamówienie bez zakładania konta” z linkami do logowania i rejestracji. Strony kasy (checkout) w prototypie jeszcze nie ma. Przy wdrożeniu w WooCommerce > Ustawienia > Konta i prywatność włączyć: zamówienia bez konta, logowanie w trakcie zamówienia, zakładanie konta w trakcie zamówienia (pole `createaccount`).
 
 ## Do decyzji lub potwierdzenia z Danielem
 
-1. Rabat za założenie konta: 10% to przykład (`account.discountPct`, `discountConfirmed: false` pokazuje dopisek „do potwierdzenia”). Trzeba ustalić wysokość, czy łączy się z rabatem z newslettera i jak go wydawać (np. jednorazowy kod WooCommerce z limitem 1 na klienta, wysyłany w mailu powitalnym).
+1. Rabatu za założenie konta na razie nie ma (decyzja Sebastiana 1.12.2026). Konto jest opcjonalne, korzyści: zapisany koszyk, historia zamówień, zapisane adresy.
 2. Regulamin wspomina „obsługę konta Klienta”, ale nie opisuje usługi konta (założenie, usunięcie, warunki). Przed włączeniem kont warto go uzupełnić.
 3. Zgoda marketingowa ma sens dopiero po wyborze narzędzia mailingowego (ta sama decyzja co przy newsletterze).
 4. Kraje sprzedaży: w formularzu adresu na razie tylko Polska.

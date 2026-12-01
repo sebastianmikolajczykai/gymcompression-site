@@ -2,8 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Shipping from '../components/Shipping.astro';
 import { href as hrefPl, pln, isShowcase } from '../lib/shop';
-import { langOf, t, tf, NUM_LOCALE } from '../i18n';
-import { account } from '../data/account';
+import { langOf, t, NUM_LOCALE } from '../i18n';
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
 const cm = { size: t(L, 'Rozmiar'), less: t(L, 'Mniej'), more: t(L, 'Więcej'), del: t(L, 'Usuń'), loc: NUM_LOCALE[L] };
@@ -33,8 +32,8 @@ const cm = { size: t(L, 'Rozmiar'), less: t(L, 'Mniej'), more: t(L, 'Więcej'), 
         <p class="muted small" data-note hidden role="status">{isShowcase ? <>{t(L, 'Płatności online na tej stronie uruchomimy wkrótce. Do tego czasu zamówienie złożysz w obecnym sklepie:')}{' '}<a href="https://gymcompression.pl/shop/">gymcompression.pl</a></> : t(L, 'To prototyp: zamówienie nie zostanie złożone. W wersji produkcyjnej ten przycisk prowadzi do kasy WooCommerce z płatnością Przelewy24.')}</p>
         <div class="sum__acc">
           <p class="sum__acc-h">{t(L, 'Zamówienie bez zakładania konta')}</p>
-          <p class="muted small">{t(L, 'Konto nie jest potrzebne. Możesz je założyć przy zamówieniu albo później.')}</p>
-          <p class="small"><a href={href('moje-konto')}>{t(L, 'Masz konto? Zaloguj się')}</a> · <a href={href('moje-konto') + '#rejestracja'}>{tf(L, 'Załóż konto i odbierz −{n}%', { n: account.discountPct })}</a></p>
+          <p class="muted small">{t(L, 'Konto nie jest potrzebne. Możesz je założyć przy zamówieniu albo później. Po zalogowaniu koszyk zapisze się na koncie.')}</p>
+          <p class="small"><a href={href('moje-konto')}>{t(L, 'Masz konto? Zaloguj się')}</a> · <a href={href('moje-konto') + '#rejestracja'}>{t(L, 'Załóż konto')}</a></p>
         </div>
         <Shipping compact />
       </aside>
