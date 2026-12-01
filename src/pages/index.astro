@@ -45,11 +45,12 @@ const slides = [
   { img: IMG('2026-04-spartan-blue-and-black-koszulka2'), wide: 'sporty-walki', pos: 'center 35%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
   { img: IMG('allegro-3w1-gym-compression-noir-fit-bluza-top-legginsy-3'), wide: 'damskie', pos: 'center 30%', eyebrow: 'Damskie', title: 'Kompresja dla kobiet', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
 ];
-const tiles = [
-  { img: '2026-03-spartan-black-rashguard-dlugi-rekaw-2', label: 'Zestawy', path: 'zestawy-kompresyjne' },
+// Zdjęcia kafelków wybrane przez Sebastiana 1.12.2026 (plansze warianty-zdjec-2026-12-01): Zestawy B, Rashguardy A, Damskie D, Dziecięce C.
+const tiles: { img: string; label: string; path: string; pos?: string }[] = [
+  { img: '2026-04-spartan-zestaw-meski-5w1-black-and-grey', label: 'Zestawy', path: 'zestawy-kompresyjne' },
   { img: '2026-04-spartan-black-and-blue-rashguard-2', label: 'Rashguardy', path: 'rashguardy' },
-  { img: 'allegro-3w1-gym-compression-noir-fit-bluza-top-legginsy-4', label: 'Damskie', path: 'odziez-kompresyjna-damska' },
-  { img: 'allegro-5w1-spartan-dzieciecy-7', label: 'Dziecięce', path: 'odziez-kompresyjna-dziecieca' },
+  { img: 'allegro-top-sportowy-gym-compression-noir-fit-2', pos: 'center top', label: 'Damskie', path: 'odziez-kompresyjna-damska' },
+  { img: 'allegro-5w1-spartan-dzieciecy-9', label: 'Dziecięce', path: 'odziez-kompresyjna-dziecieca' },
 ];
 const setItems = inCollection(byPath('zestawy-kompresyjne')!).filter((p) => p.inStock).slice(0, 12);
 const spartanItems = inCollection(byPath('zestawy-kompresyjne/spartan')!).filter((p) => p.inStock).slice(0, 12);
@@ -96,7 +97,7 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   <section class="wrap tiles" aria-label={t(L, 'Kategorie')}>
     {tiles.map((x) => (
       <a class="tile" href={href(x.path)}>
-        <img src={imgSrc(x.img, 960)} srcset={srcset(x.img)} sizes="(max-width: 760px) 50vw, 25vw" width="960" height="1200" alt="" loading="lazy" decoding="async" />
+        <img src={imgSrc(x.img, 960)} srcset={srcset(x.img)} sizes="(max-width: 760px) 50vw, 25vw" width="960" height="1200" alt="" loading="lazy" decoding="async" style={x.pos ? `object-position:${x.pos}` : undefined} />
         <span class="tile__label">{t(L, x.label)}</span>
       </a>
     ))}
