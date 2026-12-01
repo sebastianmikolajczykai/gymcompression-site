@@ -182,7 +182,7 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
   /* Całe zdjęcie, bez ucinania (zdjęcia mają różne proporcje: 1:1 i 2:3). */
   .gallery__slide img { width: 100%; height: 100%; object-fit: contain; }
   .gallery__thumbs { display: none; }
-  .buy { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 5rem); }
+  .buy { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--hdr-h) + 1rem); }
   .buy__in { display: grid; gap: var(--s-4); }
   .buy h1 { font-size: var(--t-xl); font-stretch: 110%; text-transform: none; line-height: 1.1; }
   .buy__price { display: flex; gap: var(--s-3); align-items: baseline; }

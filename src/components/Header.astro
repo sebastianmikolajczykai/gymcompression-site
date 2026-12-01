@@ -1,35 +1,25 @@
 ---
-import { mainNav, byPath } from '../data/catalog';
-import { href as hrefPl, inCollection } from '../lib/shop';
+// Nagłówek: logo, wyszukiwarka, język, koszyk; pod spodem kilka głównych pozycji menu z panelem kategorii.
+// Na telefonie: logo + ikony w przyklejonym pasku, pole wyszukiwania pod nim, menu w szufladzie.
+import { mainNav, byPath, company, type NavLink } from '../data/catalog';
+import { href as hrefPl } from '../lib/shop';
 import { langOf, t, LANGS, LANG_LABEL, LANG_NAME } from '../i18n';
 import LangFlag from './LangFlag.astro';
+import Search from './Search.astro';
 const { active, path = '' } = Astro.props as { active?: string; path?: string };
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
-const count = (p: string) => inCollection(byPath(p)!).length;
+const linkName = (l: NavLink) => t(L, l.label ?? byPath(l.path)!.name);
+const tel = company.phone.replace(/[^\d+]/g, '');
+const langPath = path === '404' ? '' : path;
 ---
 <header class="hdr">
   <div class="wrap hdr__in">
     <a class="logo" href={href('')} aria-label={`Gym Compression – ${t(L, 'strona główna')}`}><img src="/img/logo-black.png" width="360" height="108" alt="" /></a>
-    <nav class="nav" aria-label={t(L, 'Główne kategorie')}>
-      {mainNav.map((n) => (
-        <div>
-          <a class="top" href={href(n.path)} aria-current={active === n.path ? 'page' : undefined}>{t(L, n.label)}</a>
-          {n.children && (
-            <div class="sub">
-              {n.children.map((c) => { const col = byPath(c)!; return <a href={href(c)}>{t(L, col.name)}<small>{count(c)}</small></a>; })}
-              <a href={href(n.path)}><strong>{t(L, 'Wszystkie')}</strong><small>{count(n.path)}</small></a>
-            </div>
-          )}
-        </div>
-      ))}
-    </nav>
+    <Search id="q-top" variant="top" />
     <div class="tools">
-      <nav class="lang" aria-label={t(L, 'Język')}>{LANGS.map((l) => <a href={hrefPl(path === '404' ? '' : path, l)} hreflang={l} lang={l} aria-current={l === L ? 'true' : undefined} title={LANG_NAME[l]}><LangFlag lang={l} uid="-h" /><span>{LANG_LABEL[l]}</span></a>)}</nav>
-      <a class="icon-btn" href={href('tabela-rozmiarow')} aria-label={t(L, 'Tabela rozmiarów')} title={t(L, 'Tabela rozmiarów')}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 8h18v8H3z"/><path d="M7 8v3M11 8v4M15 8v3M19 8v4"/></svg>
-      </a>
-      <a class="icon-btn" href={href('koszyk')} aria-label={t(L, 'Koszyk')}>
+      <nav class="lang" aria-label={t(L, 'Język')}>{LANGS.map((l) => <a href={hrefPl(langPath, l)} hreflang={l} lang={l} aria-current={l === L ? 'true' : undefined} title={LANG_NAME[l]}><LangFlag lang={l} uid="-h" /><span>{LANG_LABEL[l]}</span></a>)}</nav>
+      <a class="icon-btn" href={href('koszyk')} aria-label={t(L, 'Koszyk')} title={t(L, 'Koszyk')}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="cart-count" data-cart-count></span>
       </a>
@@ -38,30 +28,69 @@ const count = (p: string) => inCollection(byPath(p)!).length;
       </button>
     </div>
   </div>
+  <nav class="nav" aria-label={t(L, 'Główne kategorie')}>
+    <ul class="wrap nav__list">
+      {mainNav.map((n) => (
+        <li class="nav__item">
+          <a class="top" href={href(n.path)} aria-current={active === n.path ? 'page' : undefined}>{t(L, n.label)}</a>
+          {n.cols && (
+            <div class="mega">
+              <div class="wrap mega__in">
+                {n.cols.map((col) => (
+                  <div class="mega__col">
+                    <p class="mega__title">{t(L, col.title)}</p>
+                    <ul>{col.links.map((l) => <li><a class={l.sub ? 'is-sub' : undefined} href={href(l.path)}>{linkName(l)}</a></li>)}</ul>
+                  </div>
+                ))}
+                <div class="mega__col mega__col--end">
+                  <a class="mega__all" href={href(n.path)}>{t(L, n.all ?? 'Zobacz wszystko')} <span aria-hidden="true">→</span></a>
+                  <a class="mega__help" href={href('tabela-rozmiarow')}>{t(L, 'Tabela rozmiarów')}</a>
+                </div>
+              </div>
+            </div>
+          )}
+        </li>
+      ))}
+      <li class="nav__item nav__item--aux"><a class="top" href={href('tabela-rozmiarow')} aria-current={active === 'tabela-rozmiarow' ? 'page' : undefined}>{t(L, 'Tabela rozmiarów')}</a></li>
+    </ul>
+  </nav>
 </header>
+<div class="msearch"><div class="wrap"><Search id="q-mob" variant="mob" /></div></div>
 <div class="drawer" data-drawer hidden>
-  <div class="drawer__panel" role="dialog" aria-label={t(L, 'Menu')}>
-    <div style="display:flex;justify-content:space-between;align-items:center">
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label={t(L, 'Menu')}>
+    <div class="drawer__head">
       <a class="logo" href={href('')}><img src="/img/logo-black.png" width="360" height="108" alt="Gym Compression" loading="lazy" /></a>
       <button class="icon-btn" type="button" aria-label={t(L, 'Zamknij menu')} data-menu-close>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <nav aria-label={t(L, 'Menu mobilne')}>
-      {mainNav.map((n) => n.children ? (
+    <nav class="drawer__nav" aria-label={t(L, 'Menu mobilne')}>
+      {mainNav.map((n) => n.cols ? (
         <details class="grp">
           <summary>{t(L, n.label)}</summary>
           <div class="grp__in">
-            <a class="child" href={href(n.path)}><strong>{t(L, 'Wszystkie')}</strong> <small>{count(n.path)}</small></a>
-            {n.children.map((c) => <a class="child" href={href(c)}>{t(L, byPath(c)!.name)} <small>{count(c)}</small></a>)}
+            <a class="child child--all" href={href(n.path)}>{t(L, n.all ?? 'Zobacz wszystko')}</a>
+            {n.cols.map((col) => (
+              <>
+                {n.cols!.length > 1 && <p class="grp__title">{t(L, col.title)}</p>}
+                {col.links.map((l) => <a class={l.sub ? 'child is-sub' : 'child'} href={href(l.path)}>{linkName(l)}</a>)}
+              </>
+            ))}
           </div>
         </details>
       ) : (
-        <a href={href(n.path)}>{t(L, n.label)}</a>
+        <a class="top" href={href(n.path)}>{t(L, n.label)}</a>
       ))}
-      <a class="minor" href={href('tabela-rozmiarow')}>{t(L, 'Tabela rozmiarów')}</a>
-      <a class="minor" href={hrefPl('blog')} hreflang="pl">{t(L, 'Blog')}</a>
     </nav>
-    <nav class="lang lang--drawer" aria-label={t(L, 'Język')}>{LANGS.map((l) => <a href={hrefPl(path === '404' ? '' : path, l)} hreflang={l} lang={l} aria-current={l === L ? 'true' : undefined} title={LANG_NAME[l]}><LangFlag lang={l} uid="-d" /><span>{LANG_LABEL[l]}</span></a>)}</nav>
+    <div class="drawer__help">
+      <p class="eyebrow">{t(L, 'Pomoc i kontakt')}</p>
+      <a href={href('tabela-rozmiarow')}>{t(L, 'Tabela rozmiarów')}</a>
+      <a href={href('wysylka-i-dostawa')}>{t(L, 'Wysyłka i dostawa')}</a>
+      <a href={href('refund_returns')}>{t(L, 'Zwroty i reklamacje')}</a>
+      <a href={href('kontakt')}>{t(L, 'Kontakt')}</a>
+      <a href={hrefPl('blog')} hreflang={L !== 'pl' ? 'pl' : undefined}>{t(L, 'Blog')}{L !== 'pl' ? ` (${t(L, 'po polsku')})` : ''}</a>
+      <a class="drawer__tel mono" href={`tel:${tel}`}>{company.phone}</a>
+    </div>
+    <nav class="lang lang--drawer" aria-label={t(L, 'Język')}>{LANGS.map((l) => <a href={hrefPl(langPath, l)} hreflang={l} lang={l} aria-current={l === L ? 'true' : undefined} title={LANG_NAME[l]}><LangFlag lang={l} uid="-d" /><span>{LANG_LABEL[l]}</span></a>)}</nav>
   </div>
 </div>

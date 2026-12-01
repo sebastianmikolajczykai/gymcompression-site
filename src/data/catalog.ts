@@ -201,17 +201,44 @@ export const collections: Collection[] = [
 
 export const byPath = (p: string) => collections.find((c) => c.path === p);
 
-// Główne menu (kolejność = priorytet sprzedażowy)
-// Mężczyźni / Kobiety na początku (uwaga Michała 26.11.2026), potem kategorie męskie. „Blog” jest w stopce.
-export const mainNav = [
-  { label: 'Mężczyźni', path: 'odziez-kompresyjna-meska', children: ['zestawy-kompresyjne', 'zestawy-kompresyjne/spartan', 'rashguardy', 'legginsy-kompresyjne', 'spodenki-kompresyjne', 'bluzy-kompresyjne'] },
-  { label: 'Kobiety', path: 'odziez-kompresyjna-damska', children: ['odziez-kompresyjna-damska/zestawy', 'odziez-kompresyjna-damska/pojedyncze'] },
+// Główne menu (kolejność = priorytet sprzedażowy). Wzorzec nawigacji jak w dużych sklepach sportowych:
+// kilka głównych pozycji (dla kogo + zestawy), a rodzaje odzieży w rozwijanym panelu z kolumnami.
+// Mężczyźni / Kobiety na początku (uwaga Michała 26.11.2026). „Blog” jest w górnym pasku i w stopce.
+export interface NavLink { path: string; label?: string; sub?: boolean }
+export interface NavItem { label: string; path: string; cols?: { title: string; links: NavLink[] }[]; all?: string }
+const SETS: NavLink[] = [
+  { path: 'zestawy-kompresyjne', label: 'Wszystkie zestawy' },
+  ...['2w1', '3w1', '4w1', '5w1', '7w1'].map((n) => ({ path: `zestawy-kompresyjne/${n}` })),
+  { path: 'zestawy-kompresyjne/spartan' },
+];
+export const mainNav: NavItem[] = [
+  {
+    label: 'Mężczyźni', path: 'odziez-kompresyjna-meska', all: 'Cała odzież męska',
+    cols: [
+      { title: 'Zestawy', links: SETS },
+      { title: 'Odzież', links: [
+        { path: 'rashguardy' },
+        { path: 'rashguardy/krotki-rekaw', sub: true },
+        { path: 'rashguardy/dlugi-rekaw', sub: true },
+        { path: 'legginsy-kompresyjne' },
+        { path: 'spodenki-kompresyjne' },
+        { path: 'bluzy-kompresyjne' },
+      ] },
+    ],
+  },
+  {
+    label: 'Kobiety', path: 'odziez-kompresyjna-damska', all: 'Cała odzież damska',
+    cols: [{ title: 'Kobiety', links: [{ path: 'odziez-kompresyjna-damska/zestawy' }, { path: 'odziez-kompresyjna-damska/pojedyncze' }] }],
+  },
   { label: 'Dzieci', path: 'odziez-kompresyjna-dziecieca' },
-  { label: 'Zestawy', path: 'zestawy-kompresyjne', children: ['zestawy-kompresyjne/2w1', 'zestawy-kompresyjne/3w1', 'zestawy-kompresyjne/4w1', 'zestawy-kompresyjne/5w1', 'zestawy-kompresyjne/7w1', 'zestawy-kompresyjne/spartan'] },
-  { label: 'Rashguardy', path: 'rashguardy', children: ['rashguardy/krotki-rekaw', 'rashguardy/dlugi-rekaw'] },
-  { label: 'Legginsy', path: 'legginsy-kompresyjne' },
-  { label: 'Spodenki', path: 'spodenki-kompresyjne' },
-  { label: 'Bluzy', path: 'bluzy-kompresyjne' },
+  {
+    label: 'Zestawy', path: 'zestawy-kompresyjne', all: 'Wszystkie zestawy',
+    cols: [
+      { title: 'Zestawy męskie', links: SETS.slice(1) },
+      { title: 'Dla kobiet i dzieci', links: [{ path: 'odziez-kompresyjna-damska/zestawy' }, { path: 'odziez-kompresyjna-dziecieca', label: 'Dzieci' }] },
+    ],
+  },
+  { label: 'Wszystkie produkty', path: 'sklep' },
 ];
 
 // Dostawa: ceny ze strony „Wysyłka i dostawa” obecnego sklepu (gymcompression.pl/wysylka-i-dostawa/, sprawdzone 26.11.2026).

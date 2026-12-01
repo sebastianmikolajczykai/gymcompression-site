@@ -1,0 +1,88 @@
+---
+// Pole wyszukiwania z podpowiedziami (produkty i kategorie). Indeks: /szukaj.json, wyniki: /szukaj/?q=
+import { href as hrefPl } from '../lib/shop';
+import { langOf, t, NUM_LOCALE } from '../i18n';
+const L = langOf(Astro.url.pathname);
+const { id, variant = 'top' } = Astro.props as { id: string; variant?: 'top' | 'mob' | 'page' };
+const q = Astro.props.value ?? '';
+---
+<form class={`search search--${variant}`} role="search" action={hrefPl('szukaj', L)} method="get" data-search data-lang={L} data-locale={NUM_LOCALE[L]}
+  data-l-products={t(L, 'Produkty')} data-l-cats={t(L, 'Kategorie')} data-l-all={t(L, 'Pokaż wszystkie wyniki')} data-l-none={t(L, 'Brak wyników. Sprawdź pisownię albo wybierz kategorię z menu.')}>
+  <script type="application/json" data-index-src set:html={JSON.stringify({ u: '/szukaj.json' })}></script>
+  <label class="sr-only" for={id}>{t(L, 'Szukaj w sklepie')}</label>
+  <input id={id} class="search__input" type="search" name="q" value={q} placeholder={t(L, 'Czego szukasz?')} autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls={`${id}-pop`} aria-autocomplete="list" />
+  <button class="search__btn" type="submit" aria-label={t(L, 'Szukaj')}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+  </button>
+  {variant !== 'page' && <div class="search__pop" id={`${id}-pop`} role="listbox" hidden data-pop></div>}
+</form>
+
+<script>
+  type Rec = { n: Record<string, string>; k: Record<string, string>; c: Record<string, string>; u: Record<string, string>; i: string; pr: number; s: string; o: number; ln: string };
+  type Cat = { n: Record<string, string>; h: Record<string, string>; u: Record<string, string>; q: number };
+  type Index = { p: Rec[]; c: Cat[] };
+  let cache: Promise<Index> | null = null;
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/[‐-―-]/g, ' ').replace(/(\d)\s*(w|in|в)\s*1\b/g, '$1w1').replace(/\s+/g, ' ').trim();
+  function load(form: HTMLFormElement): Promise<Index> {
+    if (!cache) {
+      const src = JSON.parse(form.querySelector('[data-index-src]')!.textContent || '{}').u;
+      cache = fetch(src).then((r) => r.json());
+    }
+    return cache;
+  }
+  function find(ix: Index, q: string, L: string) {
+    const words = norm(q).split(' ').filter(Boolean);
+    if (!words.length) return { p: [] as Rec[], c: [] as Cat[] };
+    const hit = (hay: string) => words.every((w) => hay.includes(w));
+    const p = ix.p.filter((r) => hit(norm([r.n[L], r.n.pl, r.k[L], r.k.pl, r.c[L], r.c.pl].join(' '))));
+    // Dostępne najpierw, potem trafienie w nazwie
+    p.sort((a, b) => b.o - a.o || Number(hit(norm(b.n[L]))) - Number(hit(norm(a.n[L]))));
+    const c = ix.c.filter((x) => hit(norm([x.n[L], x.h[L], x.n.pl, x.h.pl].join(' '))));
+    return { p, c };
+  }
+  const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+  (window as any).gcSearch = { load, find, norm, esc };
+
+  document.querySelectorAll<HTMLFormElement>('[data-search]').forEach((form) => {
+    const input = form.querySelector<HTMLInputElement>('input[name=q]')!;
+    const pop = form.querySelector<HTMLElement>('[data-pop]');
+    const L = form.dataset.lang!;
+    const fmt = new Intl.NumberFormat(form.dataset.locale, { style: 'currency', currency: 'PLN' });
+    form.addEventListener('submit', (e) => { if (!input.value.trim()) { e.preventDefault(); input.focus(); } });
+    if (!pop) return;
+    const close = () => { pop.hidden = true; input.setAttribute('aria-expanded', 'false'); };
+    let seq = 0;
+    async function update() {
+      const q = input.value.trim();
+      const my = ++seq;
+      if (q.length < 2) return close();
+      const ix = await load(form);
+      if (my !== seq) return;
+      const { p, c } = find(ix, q, L);
+      const d = form.dataset;
+      let html = '';
+      if (c.length) html += `<p class="search__h">${esc(d.lCats!)}</p>` + c.slice(0, 3).map((x) => `<a class="search__cat" role="option" href="${x.u[L]}">${esc(x.n[L])} <small>${x.q}</small></a>`).join('');
+      if (p.length) html += `<p class="search__h">${esc(d.lProducts!)}</p>` + p.slice(0, 5).map((r) => `<a class="search__item" role="option" href="${r.u[L]}"><img src="${r.i}" alt="" width="48" height="60" /><span><strong>${esc(r.n[L])}</strong><small>${esc(r.k[L])} · ${r.s}</small></span><span class="price">${fmt.format(r.pr)}</span></a>`).join('');
+      if (p.length > 5) html += `<button type="submit" class="search__all">${esc(d.lAll!)} (${p.length})</button>`;
+      if (!html) html = `<p class="search__none">${esc(d.lNone!)}</p>`;
+      pop.innerHTML = html;
+      pop.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    }
+    input.addEventListener('focus', () => { load(form); if (input.value.trim().length > 1) update(); });
+    input.addEventListener('input', update);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { close(); return; }
+      if (e.key === 'ArrowDown' && !pop.hidden) { e.preventDefault(); pop.querySelector<HTMLElement>('a,button')?.focus(); }
+    });
+    pop.addEventListener('keydown', (e) => {
+      const items = Array.from(pop.querySelectorAll<HTMLElement>('a,button'));
+      const i = items.indexOf(document.activeElement as HTMLElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[Math.min(i + 1, items.length - 1)]?.focus(); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); (i <= 0 ? input : items[i - 1]).focus(); }
+      if (e.key === 'Escape') { close(); input.focus(); }
+    });
+    document.addEventListener('click', (e) => { if (!form.contains(e.target as Node)) close(); });
+    form.addEventListener('focusout', (e) => { if (!form.contains(e.relatedTarget as Node)) setTimeout(() => { if (!form.contains(document.activeElement)) close(); }, 0); });
+  });
+</script>
