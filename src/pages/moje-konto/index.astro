@@ -1,0 +1,92 @@
+---
+// Logowanie i rejestracja (WooCommerce: myaccount/form-login.php z włączoną rejestracją na stronie „Moje konto”).
+// Telefon: dwie zakładki. Komputer: dwie kolumny obok siebie, jak w szablonie WooCommerce (col2-set: col-1 i col-2).
+import AccountShell from '../../components/AccountShell.astro';
+import AccField from '../../components/AccField.astro';
+import { href as hrefPl } from '../../lib/shop';
+import { langOf, t } from '../../i18n';
+import { accPath } from '../../data/account';
+const L = langOf(Astro.url.pathname);
+const href = (p: string) => hrefPl(p, L);
+---
+<AccountShell title={t(L, 'Zaloguj się lub załóż konto')} description={t(L, 'Zaloguj się do konta Gym Compression albo załóż nowe konto.')} path="moje-konto" guest>
+  <h1 class="acc-h1">{t(L, 'Moje konto')}</h1>
+
+  <div class="acc-tabs" role="tablist" aria-label={t(L, 'Moje konto')}>
+    <button type="button" role="tab" id="tab-login" aria-controls="logowanie" aria-selected="true" data-acc-tab="logowanie">{t(L, 'Zaloguj się')}</button>
+    <button type="button" role="tab" id="tab-reg" aria-controls="rejestracja" aria-selected="false" tabindex="-1" data-acc-tab="rejestracja">{t(L, 'Załóż konto')}</button>
+  </div>
+
+  <div class="acc-auth u-columns col2-set" id="customer_login">
+    <section class="acc-card u-column1 col-1" id="logowanie" role="tabpanel" aria-labelledby="tab-login" data-acc-pane="logowanie">
+      <h2>{t(L, 'Zaloguj się')}</h2>
+      <p class="acc-lead">{t(L, 'Masz już konto? Zaloguj się, żeby zobaczyć zamówienia i wrócić do koszyka zapisanego na koncie.')}</p>
+      <form class="woocommerce-form woocommerce-form-login login acc-form" method="post" data-demo-form>
+        <AccField name="username" label={t(L, 'Adres e-mail')} type="email" autocomplete="username" inputmode="email" required />
+        <AccField name="password" label={t(L, 'Hasło')} type="password" autocomplete="current-password" required />
+        <div class="acc-row">
+          <label class="acc-check woocommerce-form__label woocommerce-form__label-for-checkbox woocommerce-form-login__rememberme">
+            <input class="woocommerce-form__input woocommerce-form__input-checkbox" name="rememberme" type="checkbox" id="rememberme" value="forever" /><span>{t(L, 'Zapamiętaj mnie')}</span>
+          </label>
+          <a class="link-u woocommerce-LostPassword lost_password" href={href(accPath('lost-password'))}>{t(L, 'Nie pamiętasz hasła?')}</a>
+        </div>
+        <button type="submit" class="btn btn--block woocommerce-button button woocommerce-form-login__submit" name="login" value="login">{t(L, 'Zaloguj się')}</button>
+        <p class="acc-msg" data-demo-msg role="status" tabindex="-1" hidden>
+          <strong>{t(L, 'Wersja pokazowa.')}</strong> {t(L, 'Logowanie zadziała po podłączeniu strony do sklepu, a wtedy przywróci też koszyk zapisany na koncie. Nic nie zostało wysłane.')}
+          <a href={href(accPath('dashboard'))}>{t(L, 'Zobacz przykładowy panel konta')}</a>
+        </p>
+      </form>
+      <div class="acc-guest">
+        <p><strong>{t(L, 'Nie musisz mieć konta, żeby zamówić.')}</strong> {t(L, 'Możesz kupić jako gość, a konto założyć później albo wcale.')}</p>
+        <a class="link-u" href={href('koszyk')}>{t(L, 'Przejdź do koszyka')}</a>
+      </div>
+    </section>
+
+    <section class="acc-card u-column2 col-2" id="rejestracja" role="tabpanel" aria-labelledby="tab-reg" data-acc-pane="rejestracja">
+      <h2>{t(L, 'Załóż konto')}</h2>
+      <p class="acc-lead">{t(L, 'Konto jest bezpłatne i nie jest potrzebne do zakupów. Ułatwia kolejne zamówienia.')}</p>
+      <ul class="acc-benefits">
+        <li>{t(L, 'Koszyk zapisany na koncie: po zalogowaniu wrócisz do swoich produktów, także na innym urządzeniu')}</li>
+        <li>{t(L, 'Historia i status zamówień w jednym miejscu')}</li>
+        <li>{t(L, 'Zapisane adresy, więc zamówienie składasz szybciej')}</li>
+        <li>{t(L, 'Łatwiej zamówić ponownie ten sam rozmiar')}</li>
+      </ul>
+      <form class="woocommerce-form woocommerce-form-register register acc-form" method="post" data-demo-form>
+        <AccField name="email" id="reg_email" label={t(L, 'Adres e-mail')} type="email" autocomplete="email" inputmode="email" required />
+        <AccField name="password" id="reg_password" label={t(L, 'Hasło')} type="password" autocomplete="new-password" minlength={8} hint={t(L, 'Co najmniej 8 znaków. Najlepiej litery, cyfry i znak specjalny.')} required />
+        <div class="acc-consents">
+          <label class="acc-check">
+            <input type="checkbox" name="gc_terms" id="gc_terms" value="1" required />
+            <span>{t(L, 'Akceptuję')} <a href={href('regulamin')} target="_blank" rel="noopener">{t(L, 'Regulamin sklepu')}</a>. <span class="required" aria-hidden="true">*</span></span>
+          </label>
+          <label class="acc-check">
+            <input type="checkbox" name="gc_marketing" id="gc_marketing" value="1" />
+            <span>{t(L, 'Chcę dostawać e-maile o nowościach i promocjach. Zgoda jest dobrowolna i możesz ją wycofać w każdej chwili.')}</span>
+          </label>
+          <p class="acc-privacy woocommerce-privacy-policy-text">{t(L, 'Twoje dane przetwarzamy, żeby prowadzić konto i realizować zamówienia. Szczegóły i Twoje prawa opisuje')} <a href={href('polityka-prywatnosci')} target="_blank" rel="noopener">{t(L, 'Polityka prywatności')}</a>.</p>
+        </div>
+        <button type="submit" class="btn btn--block woocommerce-Button woocommerce-button button woocommerce-form-register__submit" name="register" value="register">{t(L, 'Załóż konto')}</button>
+        <p class="acc-msg" data-demo-msg role="status" tabindex="-1" hidden>
+          <strong>{t(L, 'Wersja pokazowa.')}</strong> {t(L, 'Konto nie zostało założone. Po podłączeniu do sklepu klient od razu trafi do swojego panelu.')}
+          <a href={href(accPath('dashboard'))}>{t(L, 'Zobacz przykładowy panel konta')}</a>
+        </p>
+      </form>
+    </section>
+  </div>
+</AccountShell>
+<script is:inline>
+  (function () {
+    // Zakładki tylko na telefonie (na komputerze obie kolumny są widoczne). Adres z #rejestracja otwiera rejestrację.
+    var tabs = document.querySelectorAll('[data-acc-tab]'), panes = document.querySelectorAll('[data-acc-pane]');
+    function pick(id, focus) {
+      tabs.forEach(function (b) { var on = b.dataset.accTab === id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+      panes.forEach(function (p) { p.classList.toggle('is-off', p.dataset.accPane !== id); });
+    }
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () { pick(b.dataset.accTab); history.replaceState(null, '', '#' + b.dataset.accTab); });
+      b.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') pick(b.dataset.accTab === 'logowanie' ? 'rejestracja' : 'logowanie', true); });
+    });
+    function fromHash() { pick(location.hash === '#rejestracja' ? 'rejestracja' : 'logowanie'); }
+    fromHash(); window.addEventListener('hashchange', fromHash);
+  })();
+</script>

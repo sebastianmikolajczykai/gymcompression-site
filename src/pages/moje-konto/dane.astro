@@ -1,0 +1,35 @@
+---
+// Dane konta (WooCommerce: myaccount/form-edit-account.php). Pola account_* i password_current / password_1 / password_2.
+import AccountShell from '../../components/AccountShell.astro';
+import AccField from '../../components/AccField.astro';
+import { href as hrefPl } from '../../lib/shop';
+import { langOf, t } from '../../i18n';
+import { demoCustomer } from '../../data/account';
+const L = langOf(Astro.url.pathname);
+const href = (p: string) => hrefPl(p, L);
+const c = demoCustomer;
+---
+<AccountShell title={t(L, 'Dane konta')} path="moje-konto/dane" active="edit-account">
+  <h1 class="acc-h1">{t(L, 'Dane konta')}</h1>
+  <form class="acc-card acc-form woocommerce-EditAccountForm edit-account" method="post" data-demo-form>
+    <div class="acc-fields">
+      <AccField name="account_first_name" label={t(L, 'Imię')} autocomplete="given-name" value={c.first} pos="first" required />
+      <AccField name="account_last_name" label={t(L, 'Nazwisko')} autocomplete="family-name" value={c.last} pos="last" required />
+      <AccField name="account_display_name" label={t(L, 'Nazwa wyświetlana')} value={c.display} hint={t(L, 'Tak przywitamy Cię w panelu konta.')} required />
+      <AccField name="account_email" label={t(L, 'Adres e-mail')} type="email" autocomplete="email" value={c.email} required />
+    </div>
+    <fieldset class="acc-fieldset">
+      <legend>{t(L, 'Zmiana hasła')}</legend>
+      <p class="acc-muted">{t(L, 'Zostaw puste, jeśli nie chcesz zmieniać hasła.')}</p>
+      <AccField name="password_current" label={t(L, 'Obecne hasło')} type="password" autocomplete="current-password" />
+      <AccField match="new" name="password_1" label={t(L, 'Nowe hasło')} type="password" autocomplete="new-password" minlength={8} />
+      <AccField match="repeat" name="password_2" label={t(L, 'Powtórz nowe hasło')} type="password" autocomplete="new-password" />
+    </fieldset>
+    <button type="submit" class="btn btn--block woocommerce-Button button" name="save_account_details" value="save">{t(L, 'Zapisz zmiany')}</button>
+    <p class="acc-msg" data-demo-msg role="status" tabindex="-1" hidden><strong>{t(L, 'Wersja pokazowa.')}</strong> {t(L, 'Zmiany nie zostały zapisane. Po podłączeniu do sklepu zapiszą się w koncie klienta.')}</p>
+  </form>
+  <section class="acc-card acc-danger" aria-labelledby="h-del">
+    <h2 id="h-del">{t(L, 'Usunięcie konta')}</h2>
+    <p class="acc-muted">{t(L, 'Chcesz usunąć konto i swoje dane? Napisz do nas z adresu e-mail przypisanego do konta.')} <a href={href('kontakt')}>{t(L, 'Kontakt')}</a></p>
+  </section>
+</AccountShell>

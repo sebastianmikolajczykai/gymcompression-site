@@ -1,0 +1,32 @@
+---
+// Lista zamówień (WooCommerce: myaccount/orders.php, tabela woocommerce-orders-table shop_table_responsive).
+// Na telefonie wiersze tabeli układają się w karty (etykiety z data-title, jak w WooCommerce).
+import AccountShell from '../../components/AccountShell.astro';
+import { href as hrefPl, pln } from '../../lib/shop';
+import { langOf, t, tf, plural, NUM_LOCALE } from '../../i18n';
+import { accPath, demoOrders, statusLabel } from '../../data/account';
+const L = langOf(Astro.url.pathname);
+const href = (p: string) => hrefPl(p, L);
+const date = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(NUM_LOCALE[L], { day: 'numeric', month: 'short', year: 'numeric' });
+const cols = { number: t(L, 'Zamówienie'), date: t(L, 'Data'), status: t(L, 'Status'), total: t(L, 'Razem') };
+---
+<AccountShell title={t(L, 'Zamówienia')} path="moje-konto/zamowienia" active="orders">
+  <h1 class="acc-h1">{t(L, 'Zamówienia')}</h1>
+  <table class="acc-orders woocommerce-orders-table woocommerce-MyAccount-orders shop_table shop_table_responsive my_account_orders account-orders-table">
+    <thead><tr><th scope="col">{cols.number}</th><th scope="col">{cols.date}</th><th scope="col">{cols.status}</th><th scope="col">{cols.total}</th><th scope="col"><span class="sr-only">{t(L, 'Akcje')}</span></th></tr></thead>
+    <tbody>
+      {demoOrders.map((o) => {
+        const n = o.lines.reduce((s, l) => s + l.qty, 0);
+        return (
+          <tr class={`woocommerce-orders-table__row woocommerce-orders-table__row--status-${o.status} order`}>
+            <th scope="row" class="woocommerce-orders-table__cell-order-number" data-title={cols.number}><a href={href(accPath('view-order', String(o.number)))}>{tf(L, 'nr {n}', { n: o.number })}</a></th>
+            <td class="woocommerce-orders-table__cell-order-date" data-title={cols.date}><time datetime={o.date}>{date(o.date)}</time></td>
+            <td class="woocommerce-orders-table__cell-order-status" data-title={cols.status}><span class={`acc-status acc-status--${o.status}`}>{t(L, statusLabel[o.status])}</span></td>
+            <td class="woocommerce-orders-table__cell-order-total" data-title={cols.total}><strong class="price">{pln(o.total, L)}</strong> <span class="acc-muted">{tf(L, 'za {n}', { n })} {plural(L, n, ['produkt', 'produkty', 'produktów'])}</span></td>
+            <td class="woocommerce-orders-table__cell-order-actions"><a class="btn btn--ghost acc-sm woocommerce-button button view" href={href(accPath('view-order', String(o.number)))}>{t(L, 'Szczegóły')}</a></td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</AccountShell>

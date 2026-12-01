@@ -1,0 +1,32 @@
+---
+// Pole formularza konta w strukturze WooCommerce (p.woocommerce-form-row > label + input.woocommerce-Input),
+// żeby szablony myaccount/*.php dało się przepisać 1:1. Hasło ma przycisk „Pokaż”.
+import { langOf, t } from '../i18n';
+const L = langOf(Astro.url.pathname);
+interface Props {
+  name: string; id?: string; label: string; type?: string; required?: boolean; autocomplete?: string;
+  value?: string; hint?: string; pos?: 'first' | 'last'; minlength?: number; inputmode?: string; options?: string[];
+  match?: 'new' | 'repeat'; // para „nowe hasło” + „powtórz”: skrypt sprawdza, czy są takie same
+}
+const { name, id = name, label, type = 'text', required = false, autocomplete, value, hint, pos, minlength, inputmode, options, match } = Astro.props;
+const matchAttrs = match === 'new' ? { 'data-pass-new': '' } : match === 'repeat' ? { 'data-pass-repeat': '', 'data-mismatch': t(L, 'Hasła nie są takie same.') } : {};
+const hintId = hint ? `${id}-hint` : undefined;
+// Dwa pola w rzędzie jak w WooCommerce: form-row-first + form-row-last (na telefonie jedno pod drugim)
+const rowCls = ['woocommerce-form-row', 'form-row', pos ? `form-row-${pos}` : 'form-row-wide', 'acc-field', pos && 'acc-field--half'].filter(Boolean).join(' ');
+---
+<p class={rowCls}>
+  <label for={id}>{label}{required ? <span class="required" aria-hidden="true"> *</span> : <span class="optional"> ({t(L, 'opcjonalnie')})</span>}</label>
+  {options ? (
+    <select class="acc-input" name={name} id={id} autocomplete={autocomplete} required={required}>
+      {options.map((o) => <option selected={o === value}>{o}</option>)}
+    </select>
+  ) : type === 'password' ? (
+    <span class="acc-pass password-input">
+      <input class="woocommerce-Input woocommerce-Input--text input-text acc-input" type="password" name={name} id={id} autocomplete={autocomplete} required={required} minlength={minlength} aria-describedby={hintId} {...matchAttrs} />
+      <button type="button" class="acc-pass__btn show-password-input" data-pass-toggle aria-pressed="false" aria-controls={id}>{t(L, 'Pokaż')}</button>
+    </span>
+  ) : (
+    <input class="woocommerce-Input woocommerce-Input--text input-text acc-input" type={type} name={name} id={id} autocomplete={autocomplete} required={required} value={value} inputmode={inputmode} aria-describedby={hintId} />
+  )}
+  {hint && <small class="acc-hint" id={hintId}>{hint}</small>}
+</p>

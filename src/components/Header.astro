@@ -1,5 +1,5 @@
 ---
-// Nagłówek: logo, wyszukiwarka, język, koszyk; pod spodem kilka głównych pozycji menu z panelem kategorii.
+// Nagłówek: logo, wyszukiwarka, język, konto, koszyk; pod spodem kilka głównych pozycji menu z panelem kategorii.
 // Na telefonie: logo + ikony w przyklejonym pasku, pole wyszukiwania pod nim, menu w szufladzie.
 import { mainNav, byPath, company, type NavLink } from '../data/catalog';
 import { href as hrefPl, pln } from '../lib/shop';
@@ -25,6 +25,10 @@ const langPath = path === '404' ? '' : path;
         <summary aria-label={`${t(L, 'Język')}: ${LANG_NAME[L]}`}><LangFlag lang={L} uid="-s" /><span>{LANG_LABEL[L]}</span></summary>
         <nav class="lang__list" aria-label={t(L, 'Język')}>{LANGS.map((l) => <a href={hrefPl(langPath, l)} hreflang={l} lang={l} aria-current={l === L ? 'true' : undefined}><LangFlag lang={l} uid="-h" /><span>{LANG_NAME[l]}</span></a>)}</nav>
       </details>
+      <a class="icon-btn acc-btn" href={href('moje-konto')} aria-label={t(L, 'Moje konto')} title={t(L, 'Moje konto')}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/></svg>
+        <span class="acc-btn__label">{t(L, 'Konto')}</span>
+      </a>
       <a class="icon-btn cart-btn" href={href('koszyk')} aria-label={t(L, 'Koszyk')} title={t(L, 'Koszyk')}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5h17l-1.4 11.5H4.9z"/><path d="M8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5"/></svg>
         <span class="cart-count" data-cart-count></span>
@@ -82,6 +86,7 @@ const langPath = path === '404' ? '' : path;
             <a class="dlist__row" href={href(n.path)}>{t(L, n.label)}</a>
           ))}
         </nav>
+        <a class="dlist__row dacc" href={href('moje-konto')}><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/></svg>{t(L, 'Zaloguj się lub załóż konto')}</span></a>
       </div>
       {mainNav.map((n, i) => n.cols && (
         <div class="dsub" id={`dsub-${i}`} data-dsub={i} hidden>

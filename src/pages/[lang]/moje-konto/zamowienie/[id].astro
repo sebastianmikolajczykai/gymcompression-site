@@ -1,0 +1,7 @@
+---
+import Page from '../../../moje-konto/zamowienie/[id].astro';
+import { FOREIGN } from '../../../../i18n';
+import { demoOrders } from '../../../../data/account';
+export const getStaticPaths = () => FOREIGN.flatMap((lang) => demoOrders.map((o) => ({ params: { lang, id: String(o.number) }, props: { o } })));
+---
+<Page {...Astro.props} />
