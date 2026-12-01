@@ -4,7 +4,7 @@ import ProductCard from '../components/ProductCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SetCompare from '../components/SetCompare.astro';
 import { collections, type Collection } from '../data/catalog';
-import { inCollection, catBySlug, trail, href as hrefPl, abs, productPath, line } from '../lib/shop';
+import { inCollection, catBySlug, trail, href as hrefPl, abs, productPath, line, descIn } from '../lib/shop';
 import { langOf, t, tf, pname, lp } from '../i18n';
 import { breadcrumbLd, itemListLd } from '../lib/schema';
 
@@ -19,13 +19,13 @@ const children = collections.filter((x) => x.parent === c.path);
 const siblings = c.parent ? collections.filter((x) => x.parent === c.parent) : [];
 const parent = c.parent ? collections.find((x) => x.path === c.parent) : undefined;
 // Opis kategorii i meta z obecnego sklepu (pierwsza pasująca kategoria WooCommerce)
-const woo = L === 'pl' && !c.ownSeo ? c.woo.map(catBySlug).find(Boolean) : undefined;
+const woo = !c.ownSeo ? c.woo.map(catBySlug).find(Boolean) : undefined;
 const crumbs = [{ name: t(L, 'Strona główna'), path: '' }, ...trail(c).map((x) => ({ name: t(L, x.name), path: x.path }))];
 const ldCrumbs = crumbs.map((x) => ({ ...x, path: lp(L, x.path) }));
 const sizes = [...new Set(items.flatMap((p) => p.sizes))].sort((a, b) => ['S', 'M', 'L', 'XL', 'XXL', '3XL'].indexOf(a) - ['S', 'M', 'L', 'XL', 'XXL', '3XL'].indexOf(b));
 // Tytuł z H1 (słowa kluczowe kategorii), nie z AIOSEO, gdzie były same „Bluzy”, „Legginsy”.
 const title = L === 'pl' && c.title ? c.title : `${t(L, c.h1)} | Gym Compression`;
-const description = (L === 'pl' && c.desc) || woo?.seoDesc || `${t(L, c.intro)} ${tf(L, '{n} produktów w rozmiarach {a}–{b}.', { n: items.length, a: sizes[0], b: sizes.at(-1)! })}`;
+const description = (L === 'pl' && c.desc) || (L === 'pl' ? woo?.seoDesc : '') || `${t(L, c.intro)} ${tf(L, '{n} produktów w rozmiarach {a}–{b}.', { n: items.length, a: sizes[0], b: sizes.at(-1)! })}`;
 const chips = children.length ? children : siblings;
 // Filtr linii (Gym Compression / Spartan) tylko tam, gdzie są obie linie.
 const lines = [...new Set(items.map(line))].sort();
@@ -82,8 +82,8 @@ const activeNav = root === 'odziez-kompresyjna-meska' ? (trail(c)[1]?.path ?? ro
   </div>
 
   {woo?.descHtml && (
-    <section class="section section--chalk seo-copy" aria-label={`O kategorii ${c.name}`} style="margin-top:var(--s-8)">
-      <div class="wrap"><div class="prose" set:html={woo.descHtml} /></div>
+    <section class="section section--chalk seo-copy" aria-label={`${t(L, 'O kategorii')} ${t(L, c.name)}`} style="margin-top:var(--s-8)">
+      <div class="wrap"><div class="prose" set:html={descIn(woo, L)} /></div>
     </section>
   )}
 </Base>

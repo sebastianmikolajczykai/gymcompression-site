@@ -19,6 +19,19 @@ for (const f of fs.readdirSync(dir).filter((x) => /^c\d+\.tsv$/.test(x)).sort())
     if (pl.trim() !== pl) { en[pl.trim()] = e; uk[pl.trim()] = u; }
   }
 }
+// Opisy produktów i kategorii: bloki z desc.json (extract-desc.mjs), tłumaczenia w d*.tsv (indeks\ten\tuk).
+const desc = JSON.parse(read('desc.json'));
+for (const f of fs.readdirSync(dir).filter((x) => /^d\d+\.tsv$/.test(x)).sort()) {
+  for (const line of read(f).split('\n')) {
+    if (!line.trim()) continue;
+    const [i, e, u] = line.split('\t');
+    const pl = desc[+i];
+    if (pl == null || !e || !u) throw new Error(`${f}: zły wiersz ${i}`);
+    en[pl] = e.trim(); uk[pl] = u.trim();
+  }
+}
+const descMiss = desc.filter((s) => !(s in en) || !(s in uk));
+console.log('opisy:', desc.length, 'bez tłumaczenia:', descMiss.length);
 const out = new URL('../../src/i18n/', dir);
 fs.writeFileSync(new URL('en.json', out), JSON.stringify(en, null, 1));
 fs.writeFileSync(new URL('uk.json', out), JSON.stringify(uk, null, 1));
