@@ -59,10 +59,12 @@ export function fixHtml(html = ''): string {
     });
 }
 
-const allegroImages = allegroImagesRaw as Record<string, Img>;
+const allegroImages = allegroImagesRaw as Record<string, Img & { replaceFirst?: boolean }>;
 const withAllegro = (p: Product): Img[] => {
   const a = allegroImages[p.slug];
-  return a ? [{ base: a.base, w: a.w, h: a.h, alt: a.alt, original: a.original }, ...p.images] : p.images;
+  if (!a) return p.images;
+  // replaceFirst: biały kolaż z Allegro zastępuje ciemną grafikę zestawu (wzór Michała 1.12.2026), reszta galerii bez zmian
+  return [{ base: a.base, w: a.w, h: a.h, alt: a.alt, original: a.original }, ...(a.replaceFirst ? p.images.slice(1) : p.images)];
 };
 export const products = [...(productsRaw as Product[]), ...(allegroProductsRaw as Product[])].map((p) => { const o = { ...p, ...productOverrides[p.slug] }; return { ...o, short: fixTypos(o.short), seoDesc: fixTypos(o.seoDesc), images: withAllegro(p), descRaw: p.descHtml, descHtml: fixHtml(p.descHtml) }; }).sort((a, b) => b.id - a.id);
 export const categories = (categoriesRaw as Category[]).map((c) => ({ ...c, descRaw: c.descHtml, descHtml: fixHtml(c.descHtml) }));
