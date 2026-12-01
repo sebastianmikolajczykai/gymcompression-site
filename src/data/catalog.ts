@@ -231,10 +231,8 @@ export const mainNav: NavItem[] = [
     label: 'Damskie', path: 'odziez-kompresyjna-damska', all: 'Cała odzież damska',
     cols: [{ title: 'Odzież', links: [{ path: 'odziez-kompresyjna-damska/zestawy' }, { path: 'odziez-kompresyjna-damska/pojedyncze' }] }],
   },
-  {
-    label: 'Dziecięce', path: 'odziez-kompresyjna-dziecieca', all: 'Cała odzież dziecięca',
-    cols: [{ title: 'Odzież', links: [{ path: 'odziez-kompresyjna-dziecieca', label: 'Zestawy dla dzieci' }] }],
-  },
+  // Dziecięce mają jedną kategorię, więc bez rozwijanego panelu (wcześniej dwa linki prowadziły na tę samą stronę).
+  { label: 'Dziecięce', path: 'odziez-kompresyjna-dziecieca' },
   // Wyróżniona na czerwono ostatnia pozycja (na sport2000.pl to „Marki”, u nas zestawy, główny produkt sklepu).
   { label: 'Zestawy', path: 'zestawy-kompresyjne', all: 'Wszystkie zestawy', hot: true, cols: [{ title: 'Zestawy', links: SETS.slice(1) }] },
 ];
