@@ -4,7 +4,7 @@ import ProductCard from '../components/ProductCard.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import SetCompare from '../components/SetCompare.astro';
 import { collections, type Collection } from '../data/catalog';
-import { inCollection, catBySlug, trail, href as hrefPl, abs, productPath, line, descIn } from '../lib/shop';
+import { inCollection, catBySlug, trail, href as hrefPl, abs, productPath, line, descIn, kind } from '../lib/shop';
 import { langOf, t, tf, pname, lp } from '../i18n';
 import { breadcrumbLd, itemListLd } from '../lib/schema';
 
@@ -32,129 +32,176 @@ const lines = [...new Set(items.map(line))].sort();
 const root = trail(c)[0]?.path;
 // Aktywna pozycja menu: grupa, do której należy kategoria (Nowości, Męskie, Damskie, Dziecięce).
 const activeNav = root;
+// Rodzaje produktu (filtr „Rodzaj”) tylko tam, gdzie jest ich więcej niż jeden.
+const kinds = [...new Set(items.map((p) => kind(p)))];
+// Boczna lista kategorii jak na sport2000.pl: rodzeństwo albo podkategorie bieżącej kategorii.
+const sideParent = children.length ? c : parent;
+const side = sideParent ? [sideParent, ...collections.filter((x) => x.parent === sideParent.path)] : [c];
 ---
 <Base title={title} description={description} path={c.path} noindex={c.noindex} activeNav={activeNav}
   jsonld={[breadcrumbLd(ldCrumbs), itemListLd(items.map((p) => ({ url: abs(lp(L, productPath(p))), name: pname(L, p.name) })))]}>
   <Breadcrumbs items={crumbs} />
   <header class="wrap plp-head">
     <h1>{t(L, c.h1)}</h1>
-    <p class="plp-lead">{t(L, c.intro)}</p>
-    {chips.length > 0 && (
-      <nav class="chips" aria-label={t(L, 'Podkategorie')}>
-        {children.length > 0
-          ? <a class="chip" href={href(c.path)} aria-current="page">{t(L, 'Wszystkie')} <span class="mono">{items.length}</span></a>
-          : parent && <a class="chip" href={href(parent.path)}>{t(L, 'Wszystkie')} <span class="mono">{inCollection(parent).length}</span></a>}
-        {chips.map((x) => <a class="chip" href={href(x.path)} aria-current={x.path === c.path ? 'page' : undefined}>{t(L, x.name)} <span class="mono">{inCollection(x).length}</span></a>)}
-      </nav>
-    )}
+    <p class="plp-lead">{t(L, c.intro)}{woo?.descHtml && <> <a class="plp-more" href="#opis">{t(L, 'Czytaj więcej')}</a></>}</p>
   </header>
 
-  {c.path.startsWith('zestawy-kompresyjne') && <div class="wrap" style="padding-bottom:var(--s-5)"><SetCompare /></div>}
-
   <div class="wrap plp" data-plp>
-    <div class="toolbar">
-      <p class="mono count" aria-live="polite">{t(L, 'Produkty')}: <span data-count>{items.length}</span></p>
-      <div class="filters">
-        <fieldset class="sizes-f">
-          <legend class="sr-only">{t(L, 'Rozmiar')}</legend>
-          {sizes.map((s) => <label class="sz"><input type="checkbox" value={s} data-size /> <span>{s}</span></label>)}
-        </fieldset>
-        {lines.length > 1 && (
-          <fieldset class="lines-f">
-            <legend class="sr-only">{t(L, 'Linia')}</legend>
-            <label class="ln"><input type="radio" name="line" value="" data-ln checked /> <span>{t(L, 'Wszystkie')}</span></label>
-            {lines.map((l) => <label class="ln"><input type="radio" name="line" value={l} data-ln /> <span>{l}</span></label>)}
-          </fieldset>
-        )}
-        <label class="sort"><span class="sr-only">{t(L, 'Sortuj')}</span>
-          <select data-sort>
-            <option value="new">{t(L, 'Najnowsze')}</option>
-            <option value="asc">{t(L, 'Cena: od najniższej')}</option>
-            <option value="desc">{t(L, 'Cena: od najwyższej')}</option>
-          </select>
-        </label>
+    <div class="fbar" data-fbar>
+      <details class="dd" data-dd>
+        <summary><span>{t(L, 'Sortuj')}: <b data-sort-label>{t(L, 'Najnowsze')}</b></span></summary>
+        <div class="dd__pop">
+          {[['new', 'Najnowsze'], ['asc', 'Cena: od najniższej'], ['desc', 'Cena: od najwyższej']].map(([v, l], i) => <label class="opt"><input type="radio" name="sort" value={v} data-sort checked={i === 0} /><span>{t(L, l)}</span></label>)}
+        </div>
+      </details>
+      <details class="dd" data-dd>
+        <summary><span>{t(L, 'Rozmiar')} <b data-n="size"></b></span></summary>
+        <div class="dd__pop dd__pop--sizes">
+          {sizes.map((s) => <label class="opt opt--box"><input type="checkbox" value={s} data-size /><span>{s}</span></label>)}
+        </div>
+      </details>
+      {kinds.length > 1 && (
+        <details class="dd" data-dd>
+          <summary><span>{t(L, 'Rodzaj')} <b data-n="kind"></b></span></summary>
+          <div class="dd__pop">{kinds.map((k) => <label class="opt"><input type="checkbox" value={k} data-kind /><span>{t(L, k)}</span></label>)}</div>
+        </details>
+      )}
+      {lines.length > 1 && (
+        <details class="dd" data-dd>
+          <summary><span>{t(L, 'Linia')} <b data-n="line"></b></span></summary>
+          <div class="dd__pop">{lines.map((l) => <label class="opt"><input type="checkbox" value={l} data-ln /><span>{l}</span></label>)}</div>
+        </details>
+      )}
+      <button type="button" class="fbar__reset" data-reset hidden>{t(L, 'Wyczyść filtry')}</button>
+      <p class="fbar__count" aria-live="polite">{t(L, 'Produkty')}: <span data-count>{items.length}</span></p>
+    </div>
+
+    <div class="plp__body">
+      <nav class="side" aria-label={t(L, 'Podkategorie')}>
+        <ul>
+          {side.map((x, i) => <li><a class:list={[{ 'is-parent': i === 0 && side.length > 1 }]} href={href(x.path)} aria-current={x.path === c.path ? 'page' : undefined}>{i === 0 && side.length > 1 ? t(L, 'Wszystkie') : t(L, x.name)} <span>{inCollection(x).length}</span></a></li>)}
+        </ul>
+      </nav>
+      <div class="plp__main">
+        {c.path.startsWith('zestawy-kompresyjne') && <div style="margin-bottom:var(--s-5)"><SetCompare /></div>}
+        <h2 class="sr-only">{t(L, 'Produkty w kategorii')}</h2>
+        <div class="grid plp__grid" data-grid>
+          {items.map((p, i) => <div data-item data-price={p.price} data-id={p.id} data-line={line(p)} data-kind={kind(p)} data-sizes={p.sizes.join(' ')}><ProductCard p={p} eager={i < 3} sizes="(max-width: 760px) 50vw, (max-width: 1280px) 30vw, 22vw" /></div>)}
+        </div>
+        <p class="empty" data-empty hidden>{t(L, 'Brak produktów w wybranym rozmiarze.')} <button type="button" class="linkbtn" data-reset2>{t(L, 'Wyczyść filtr')}</button></p>
       </div>
     </div>
-    <h2 class="sr-only">{t(L, 'Produkty w kategorii')}</h2>
-    <div class="grid" data-grid>
-      {items.map((p, i) => <div data-item data-price={p.price} data-id={p.id} data-line={line(p)} data-sizes={p.sizes.join(' ')}><ProductCard p={p} eager={i < 4} /></div>)}
-    </div>
-    <p class="empty" data-empty hidden>{t(L, 'Brak produktów w wybranym rozmiarze.')} <button type="button" class="linkbtn" data-reset>{t(L, 'Wyczyść filtr')}</button></p>
   </div>
 
   {woo?.descHtml && (
-    <section class="section section--chalk seo-copy" aria-label={`${t(L, 'O kategorii')} ${t(L, c.name)}`} style="margin-top:var(--s-8)">
-      <div class="wrap"><div class="prose" set:html={descIn(woo, L)} /></div>
+    <section class="wrap seo-copy" id="opis" aria-label={`${t(L, 'O kategorii')} ${t(L, c.name)}`}>
+      <div class="prose" set:html={descIn(woo, L)} />
     </section>
   )}
 </Base>
 
 <style>
-  .plp-head { display: grid; gap: var(--s-4); padding-bottom: var(--s-5); }
-  .plp-lead { color: var(--graphite); max-width: 60ch; font-size: var(--t-lg); }
-  .chips { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-  .chip { display: inline-flex; gap: .45rem; align-items: center; padding: .55rem 1rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: var(--t-sm); }
-  .chip .mono { color: var(--muted); font-weight: 400; }
-  .chip:hover { border-color: var(--ink); color: var(--ink); }
-  .chip[aria-current] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .chip[aria-current] .mono { color: #b8bec2; }
-  .toolbar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--hdr-h)); z-index: 5; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3); padding-block: var(--s-3); margin-bottom: var(--s-5); background: var(--paper); border-bottom: 1px solid var(--line); }
-  .count { color: var(--muted); font-size: var(--t-sm); }
-  .filters { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
-  .sizes-f { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
-  .sz { position: relative; }
-  .sz input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .sz span { display: inline-grid; place-items: center; min-width: 2.75rem; height: 2.5rem; padding: 0 .6rem; border: 1px solid var(--line); border-radius: 8px; font: 500 var(--t-sm)/1 var(--f-mono); }
-  .sz input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .sz input:focus-visible + span { outline: 2px solid var(--tape); outline-offset: 2px; }
-  .lines-f { border: 0; padding: 0; margin: 0; display: flex; gap: 4px; }
-  .ln { position: relative; }
-  .ln input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
-  .ln span { display: inline-grid; place-items: center; height: 2.5rem; padding: 0 .9rem; border: 1px solid var(--line); border-radius: 999px; font-size: var(--t-sm); font-weight: 600; white-space: nowrap; }
-  .ln input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .ln input:focus-visible + span { outline: 2px solid var(--tape); outline-offset: 2px; }
-  .sort select { height: 2.5rem; border: 1px solid var(--line); border-radius: 8px; padding: 0 .8rem; background: var(--paper); font: inherit; font-size: var(--t-sm); color: var(--ink); }
+  .plp-head { display: grid; gap: var(--s-4); padding-block: var(--s-4) var(--s-6); }
+  .plp-head h1 { font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.5rem); }
+  .plp-lead { color: var(--ink); max-width: 95ch; font-size: .9375rem; line-height: 1.7; }
+  .plp-more { display: inline-block; margin-top: .9rem; text-decoration: underline; text-underline-offset: 4px; }
+  .plp-head .plp-more { display: table; }
+
+  /* Pasek filtrów: listy rozwijane w jednym rzędzie */
+  .fbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); padding-bottom: var(--s-5); border-bottom: 1px solid var(--line-2); margin-bottom: var(--s-5); }
+  .dd { position: relative; }
+  .dd summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-width: 11rem; height: 3.1rem; padding: 0 1rem; border: 1px solid var(--line); background: var(--paper); cursor: pointer; font-size: var(--t-md); white-space: nowrap; }
+  .dd summary::-webkit-details-marker { display: none; }
+  .dd summary::after { content: ""; flex: none; width: .5rem; height: .5rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .15s; }
+  .dd[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+  .dd summary:hover, .dd[open] summary { border-color: var(--ink); }
+  .dd summary b { font-weight: 600; }
+  .dd__pop { position: absolute; top: calc(100% - 1px); left: 0; z-index: 20; display: grid; min-width: 100%; width: max-content; max-width: min(22rem, 90vw); padding: .4rem 0; background: var(--paper); border: 1px solid var(--ink); box-shadow: 0 16px 28px -18px rgb(0 0 0 / .4); }
+  .dd__pop--sizes { grid-template-columns: repeat(3, minmax(3.2rem, 1fr)); gap: 6px; padding: .75rem; }
+  .opt { position: relative; display: flex; align-items: center; gap: .7rem; padding: .6rem 1rem; cursor: pointer; font-size: var(--t-md); }
+  .opt:hover { background: var(--chalk); }
+  .opt input { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--ink); flex: none; }
+  .opt--box { padding: 0; justify-content: center; }
+  .opt--box input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .opt--box span { display: grid; place-items: center; width: 100%; height: 2.6rem; border: 1px solid var(--line); font-weight: 600; }
+  .opt--box:hover { background: none; }
+  .opt--box:hover span { border-color: var(--ink); }
+  .opt--box input:checked + span { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .opt--box input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .fbar__reset { height: 3.1rem; padding: 0 1.2rem; border: 1px solid var(--tape); background: var(--paper); color: var(--tape); font-size: var(--t-md); }
+  .fbar__reset:hover { background: var(--tape); color: #fff; }
+  .fbar__reset[hidden] { display: none; }
+  .fbar__count { margin-left: auto; color: var(--muted); font-size: var(--t-sm); }
+
+  /* Lista kategorii z lewej i siatka produktów */
+  .plp__body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+  .side ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
+  .side li { border-bottom: 1px solid var(--line-2); }
+  .side a { display: flex; justify-content: space-between; gap: .5rem; padding: .8rem 0; font: 400 1.0625rem/1.3 var(--f-display); letter-spacing: .03em; text-decoration: none; color: var(--ink); }
+  .side a span { font: 400 var(--t-xs)/1.6 var(--f-body); color: var(--muted); }
+  .side a:hover, .side a[aria-current] { color: var(--tape); }
+  .side a.is-parent { font-weight: 600; }
+  .plp__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1280px) { .plp__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .empty { padding: var(--s-7) 0; text-align: center; color: var(--muted); }
   .linkbtn { background: none; border: 0; padding: 0; text-decoration: underline; color: var(--ink); }
   [data-item][hidden] { display: none; }
-  /* Telefon: pasek filtrów nie przykleja się nad produktami i jest niższy. */
+  .seo-copy { margin-top: var(--s-8); padding-top: var(--s-7); border-top: 1px solid var(--line-2); }
+
+  @media (max-width: 960px) {
+    .plp__body { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+    .side { order: -1; }
+    .side ul { display: flex; gap: var(--s-2); overflow-x: auto; border: 0; margin-inline: calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r)); padding: 0 var(--gutter-r) 4px var(--gutter-l); scrollbar-width: none; }
+    .side ul::-webkit-scrollbar { display: none; }
+    .side li { border: 0; flex: none; }
+    .side a { padding: .55rem .9rem; border: 1px solid var(--line); font-size: 1rem; white-space: nowrap; }
+    .side a[aria-current] { border-color: var(--tape); }
+    .plp__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
   @media (max-width: 760px) {
-    .plp-head { gap: var(--s-3); padding-bottom: var(--s-4); }
-    .plp-lead { font-size: var(--t-md); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    /* Podkategorie w jednym przewijanym rzędzie, żeby produkty były wyżej na ekranie. */
-    .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r)); padding: 2px var(--gutter-r) 6px var(--gutter-l); scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip { flex: none; white-space: nowrap; padding: .5rem .9rem; }
-    .toolbar { position: static; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-2) var(--s-3); padding-block: var(--s-2) var(--s-3); }
-    .filters { display: contents; }
-    .sort { grid-row: 1; grid-column: 2; }
-    .sort select { height: 2.25rem; padding: 0 .5rem; }
-    .sizes-f { grid-column: 1 / -1; flex-wrap: nowrap; }
-    .sz { flex: 1; }
-    .sz span { display: grid; min-width: 0; width: 100%; padding: 0 .3rem; }
-    .lines-f { grid-column: 1 / -1; }
-    .ln { flex: 1; }
-    .ln span { display: grid; width: 100%; height: 2.25rem; padding: 0 .4rem; }
+    .plp-head { gap: var(--s-3); padding-block: var(--s-2) var(--s-4); }
+    .plp-lead { font-size: var(--t-md); }
+    .fbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); padding-bottom: var(--s-4); margin-bottom: var(--s-4); }
+    .dd summary { min-width: 0; height: 2.9rem; padding: 0 .8rem; }
+    .dd summary span { overflow: hidden; text-overflow: ellipsis; }
+    .dd:nth-of-type(even) .dd__pop { left: auto; right: 0; }
+    .fbar__reset { height: 2.9rem; }
+    .fbar__count { grid-column: 1 / -1; margin: 0; }
+    .plp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .seo-copy { margin-top: var(--s-7); padding-top: var(--s-6); }
   }
 </style>
 <script is:inline>
   (function () {
     var root = document.querySelector('[data-plp]'); if (!root) return;
     var grid = root.querySelector('[data-grid]'), items = Array.prototype.slice.call(root.querySelectorAll('[data-item]'));
-    var sort = root.querySelector('[data-sort]'), boxes = root.querySelectorAll('[data-size]'), lines = root.querySelectorAll("[data-ln]");
+    var $ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+    var sorts = $('[data-sort]'), sizes = $('[data-size]'), kinds = $('[data-kind]'), lines = $('[data-ln]'), dds = $('[data-dd]');
+    var resets = $('[data-reset], [data-reset2]');
+    function on(list) { return list.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }); }
+    function badge(name, n) { var b = root.querySelector('[data-n="' + name + '"]'); if (b) b.textContent = n ? '(' + n + ')' : ''; }
     function apply() {
-      var want = Array.prototype.filter.call(boxes, function (b) { return b.checked; }).map(function (b) { return b.value; });
-      var n = 0;
-      var ln = (Array.prototype.find.call(lines, function (r) { return r.checked; }) || {}).value || '';
-      items.forEach(function (el) { var s = el.dataset.sizes.split(' '); var ok = (!want.length || want.some(function (w) { return s.indexOf(w) > -1; })) && (!ln || el.dataset.line === ln); el.hidden = !ok; if (ok) n++; });
-      var v = sort.value;
+      var ws = on(sizes), wk = on(kinds), wl = on(lines), n = 0;
+      items.forEach(function (el) {
+        var s = el.dataset.sizes.split(' ');
+        var ok = (!ws.length || ws.some(function (w) { return s.indexOf(w) > -1; })) && (!wk.length || wk.indexOf(el.dataset.kind) > -1) && (!wl.length || wl.indexOf(el.dataset.line) > -1);
+        el.hidden = !ok; if (ok) n++;
+      });
+      var sv = (sorts.find(function (r) { return r.checked; }) || sorts[0]);
+      var v = sv.value;
+      root.querySelector('[data-sort-label]').textContent = sv.nextElementSibling.textContent;
       items.slice().sort(function (a, b) { return v === 'asc' ? a.dataset.price - b.dataset.price : v === 'desc' ? b.dataset.price - a.dataset.price : b.dataset.id - a.dataset.id; }).forEach(function (el) { grid.appendChild(el); });
+      badge('size', ws.length); badge('kind', wk.length); badge('line', wl.length);
       root.querySelector('[data-count]').textContent = n;
       root.querySelector('[data-empty]').hidden = n > 0;
+      root.querySelector('[data-reset]').hidden = !(ws.length || wk.length || wl.length);
     }
-    sort.addEventListener('change', apply);
-    boxes.forEach(function (b) { b.addEventListener('change', apply); });
-    lines.forEach(function (b) { b.addEventListener('change', apply); });
-    root.querySelector('[data-reset]').addEventListener('click', function () { boxes.forEach(function (b) { b.checked = false; }); if (lines.length) lines[0].checked = true; apply(); });
+    sorts.concat(sizes, kinds, lines).forEach(function (b) { b.addEventListener('change', apply); });
+    sorts.forEach(function (r) { r.addEventListener('change', function () { r.closest('details').open = false; }); });
+    resets.forEach(function (r) { r.addEventListener('click', function () { sizes.concat(kinds, lines).forEach(function (b) { b.checked = false; }); apply(); }); });
+    // Jedna lista otwarta naraz; klik obok zamyka
+    dds.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) dds.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+    document.addEventListener('click', function (e) { dds.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dds.forEach(function (d) { if (d.open) { d.open = false; d.querySelector('summary').focus(); } }); });
   })();
 </script>

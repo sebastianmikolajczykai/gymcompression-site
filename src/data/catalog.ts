@@ -18,11 +18,11 @@ export interface Collection {
 
 // Opisy meta podkategorii zestawów (≤160 znaków, bez nowych twierdzeń względem opisów w sklepie)
 const ZESTAW_DESC: Record<string, string> = {
-  '2w1': 'Zestawy kompresyjne 2w1 dla mężczyzn – dwa dopasowane elementy odzieży kompresyjnej w jednym komplecie. Najprostszy start z kompresją.',
-  '3w1': 'Zestawy kompresyjne 3w1 dla mężczyzn – trzy elementy odzieży treningowej w jednym komplecie. Na siłownię, crossfit i sporty walki.',
-  '4w1': 'Zestawy kompresyjne 4w1 Gym Compression i Spartan – cztery elementy odzieży treningowej w jednym komplecie dla mężczyzn.',
-  '5w1': 'Zestawy kompresyjne 5w1 dla mężczyzn – pięć elementów odzieży treningowej na każdy rodzaj treningu. Sprawdź kolory i rozmiary.',
-  '7w1': 'Zestaw kompresyjny 7w1 – najbardziej rozbudowany komplet Gym Compression: siedem elementów odzieży treningowej w jednym zamówieniu.',
+  '2w1': 'Zestawy kompresyjne 2w1 dla mężczyzn: dwa dopasowane elementy odzieży kompresyjnej w jednym komplecie. Najprostszy start z kompresją.',
+  '3w1': 'Zestawy kompresyjne 3w1 dla mężczyzn: trzy elementy odzieży treningowej w jednym komplecie. Na siłownię, crossfit i sporty walki.',
+  '4w1': 'Zestawy kompresyjne 4w1 Gym Compression i Spartan: cztery elementy odzieży treningowej w jednym komplecie dla mężczyzn.',
+  '5w1': 'Zestawy kompresyjne 5w1 dla mężczyzn: pięć elementów odzieży treningowej na każdy rodzaj treningu. Sprawdź kolory i rozmiary.',
+  '7w1': 'Zestaw kompresyjny 7w1 to najbardziej rozbudowany komplet Gym Compression: siedem elementów odzieży treningowej w jednym zamówieniu.',
 };
 
 export const collections: Collection[] = [
@@ -51,7 +51,7 @@ export const collections: Collection[] = [
     name: 'Zestawy',
     h1: 'Zestawy kompresyjne męskie',
     title: 'Zestawy kompresyjne męskie 2w1–7w1 | Gym Compression',
-    desc: 'Zestawy kompresyjne męskie od 2w1 do 7w1 – kompletny strój treningowy w jednym zamówieniu. Na siłownię, crossfit i MMA.',
+    desc: 'Zestawy kompresyjne męskie od 2w1 do 7w1: kompletny strój treningowy w jednym zamówieniu. Na siłownię, crossfit i MMA.',
     woo: ['zestawy-kompresyjne-meskie', 'zestawy-kompresyjne-meskie-2w1', 'zestawy-kompresyjne-meskie-3w1', 'zestawy-kompresyjne-meskie-4w1', 'zestawy-kompresyjne-meskie-5w1', 'zestawy-kompresyjne-meskie-7w1'],
     old: ['/product-category/odziez-kompresyjna/odziez-meska/zestawy-kompresyjne-meskie/'],
     parent: 'odziez-kompresyjna-meska',
@@ -87,7 +87,7 @@ export const collections: Collection[] = [
     name: 'Rashguardy',
     h1: 'Rashguardy kompresyjne',
     title: 'Rashguardy kompresyjne męskie | Gym Compression',
-    desc: 'Rashguardy kompresyjne z krótkim i długim rękawem dla mężczyzn – na siłownię, BJJ, MMA i trening funkcjonalny.',
+    desc: 'Rashguardy kompresyjne z krótkim i długim rękawem dla mężczyzn: na siłownię, BJJ, MMA i trening funkcjonalny.',
     woo: ['rashguardy-dlugi-rekaw', 'rashguardy-krotki-rekaw'],
     old: [],
     ownSeo: true,
@@ -98,8 +98,8 @@ export const collections: Collection[] = [
     path: 'rashguardy/dlugi-rekaw',
     name: 'Długi rękaw',
     h1: 'Rashguardy z długim rękawem',
-    title: 'Rashguard z długim rękawem męski – MMA, BJJ | Gym Compression',
-    desc: 'Rashguardy z długim rękawem dla mężczyzn – kompresyjna koszulka na MMA, BJJ, kickboxing i crossfit. Chroni skórę i wspiera mięśnie.',
+    title: 'Rashguard z długim rękawem męski na MMA i BJJ | Gym Compression',
+    desc: 'Rashguardy z długim rękawem dla mężczyzn: kompresyjna koszulka na MMA, BJJ, kickboxing i crossfit. Chroni skórę i wspiera mięśnie.',
     woo: ['rashguardy-dlugi-rekaw'],
     old: ['/product-category/odziez-kompresyjna/odziez-meska/rashguardy-dlugi-rekaw/'],
     parent: 'rashguardy',
@@ -110,7 +110,7 @@ export const collections: Collection[] = [
     name: 'Krótki rękaw',
     h1: 'Rashguardy z krótkim rękawem',
     title: 'Rashguard z krótkim rękawem męski | Gym Compression',
-    desc: 'Rashguardy z krótkim rękawem dla mężczyzn – lżejsza koszulka kompresyjna na siłownię, crossfit i cieplejsze treningi.',
+    desc: 'Rashguardy z krótkim rękawem dla mężczyzn: lżejsza koszulka kompresyjna na siłownię, crossfit i cieplejsze treningi.',
     woo: ['rashguardy-krotki-rekaw'],
     old: ['/product-category/odziez-kompresyjna/odziez-meska/rashguardy-krotki-rekaw/'],
     parent: 'rashguardy',
@@ -120,7 +120,7 @@ export const collections: Collection[] = [
     path: 'legginsy-kompresyjne',
     name: 'Legginsy',
     h1: 'Legginsy kompresyjne męskie',
-    desc: 'Męskie legginsy kompresyjne Gym Compression – stabilizacja mięśni i komfort na siłowni, w bieganiu i sportach walki.',
+    desc: 'Męskie legginsy kompresyjne Gym Compression: stabilizacja mięśni i komfort na siłowni, w bieganiu i sportach walki.',
     woo: ['legginsy'],
     old: ['/product-category/odziez-kompresyjna/odziez-meska/legginsy/'],
     parent: 'odziez-kompresyjna-meska',
@@ -131,7 +131,7 @@ export const collections: Collection[] = [
     name: 'Spodenki',
     h1: 'Spodenki kompresyjne męskie',
     title: 'Spodenki kompresyjne i sportowe męskie | Gym Compression',
-    desc: 'Spodenki kompresyjne i sportowe dla mężczyzn – swoboda ruchu i wsparcie mięśni na siłowni, w crossficie i sportach walki.',
+    desc: 'Spodenki kompresyjne i sportowe dla mężczyzn: swoboda ruchu i wsparcie mięśni na siłowni, w crossficie i sportach walki.',
     woo: ['spodenki'],
     old: ['/product-category/odziez-kompresyjna/odziez-meska/spodenki/'],
     parent: 'odziez-kompresyjna-meska',
@@ -142,7 +142,7 @@ export const collections: Collection[] = [
     name: 'Bluzy',
     h1: 'Bluzy kompresyjne męskie',
     title: 'Bluzy kompresyjne męskie z kapturem | Gym Compression',
-    desc: 'Męskie bluzy kompresyjne z kapturem – termoaktywne, na trening i na co dzień. Łączą styl streetwear z funkcjonalnością.',
+    desc: 'Męskie bluzy kompresyjne z kapturem, termoaktywne, na trening i na co dzień. Łączą styl streetwear z funkcjonalnością.',
     woo: ['bluzy'],
     old: ['/product-category/odziez-kompresyjna/odziez-meska/bluzy/'],
     parent: 'odziez-kompresyjna-meska',
@@ -205,7 +205,7 @@ export const byPath = (p: string) => collections.find((c) => c.path === p);
 // Rodzaje odzieży są w podmenu (na komputerze panel z kolumnami, na telefonie drugi ekran ze strzałką).
 // „Nowości” prowadzą do wszystkich produktów, które domyślnie są sortowane od najnowszych.
 export interface NavLink { path: string; label?: string; sub?: boolean }
-export interface NavItem { label: string; path: string; cols?: { title: string; links: NavLink[] }[]; all?: string }
+export interface NavItem { label: string; path: string; cols?: { title: string; links: NavLink[] }[]; all?: string; hot?: boolean }
 const SETS: NavLink[] = [
   { path: 'zestawy-kompresyjne', label: 'Wszystkie zestawy' },
   ...['2w1', '3w1', '4w1', '5w1', '7w1'].map((n) => ({ path: `zestawy-kompresyjne/${n}` })),
@@ -231,10 +231,10 @@ export const mainNav: NavItem[] = [
     label: 'Damskie', path: 'odziez-kompresyjna-damska', all: 'Cała odzież damska',
     cols: [{ title: 'Odzież', links: [{ path: 'odziez-kompresyjna-damska/zestawy' }, { path: 'odziez-kompresyjna-damska/pojedyncze' }] }],
   },
-  {
-    label: 'Dziecięce', path: 'odziez-kompresyjna-dziecieca', all: 'Cała odzież dziecięca',
-    cols: [{ title: 'Odzież', links: [{ path: 'odziez-kompresyjna-dziecieca', label: 'Zestawy dla dzieci' }] }],
-  },
+  // Dziecięce mają jedną kategorię, więc bez rozwijanego panelu (wcześniej dwa linki prowadziły na tę samą stronę).
+  { label: 'Dziecięce', path: 'odziez-kompresyjna-dziecieca' },
+  // Wyróżniona na czerwono ostatnia pozycja (na sport2000.pl to „Marki”, u nas zestawy, główny produkt sklepu).
+  { label: 'Zestawy', path: 'zestawy-kompresyjne', all: 'Wszystkie zestawy', hot: true, cols: [{ title: 'Zestawy', links: SETS.slice(1) }] },
 ];
 
 // Dostawa: ceny ze strony „Wysyłka i dostawa” obecnego sklepu (gymcompression.pl/wysylka-i-dostawa/, sprawdzone 26.11.2026).

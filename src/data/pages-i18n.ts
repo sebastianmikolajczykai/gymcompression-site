@@ -26,9 +26,9 @@ export const pagesI18n: Record<'en' | 'uk', Record<string, PageText>> = {
       seoDesc: 'InPost and DPD shipping within Poland, free delivery to an InPost Paczkomat locker and a DPD pickup point. Same day dispatch for orders placed by 13:30 (InPost) or 15:30 (DPD).',
       html: `<p>We ship throughout Poland with InPost and DPD.</p>
 <h4>InPost</h4>
-<ul><li>Paczkomat parcel locker: <strong>0 zł</strong></li><li>Courier: <strong>9,99 zł</strong></li><li>Cash on delivery: <strong>14,99 zł</strong></li></ul>
+<ul><li>Paczkomat parcel locker: <strong>PLN 0</strong></li><li>Courier: <strong>PLN 9.99</strong></li><li>Cash on delivery: <strong>PLN 14.99</strong></li></ul>
 <h4>DPD</h4>
-<ul><li>Pickup point: <strong>0 zł</strong></li><li>Courier: <strong>9,99 zł</strong></li><li>Cash on delivery: <strong>14,99 zł</strong></li></ul>
+<ul><li>Pickup point: <strong>PLN 0</strong></li><li>Courier: <strong>PLN 9.99</strong></li><li>Cash on delivery: <strong>PLN 14.99</strong></li></ul>
 <hr>
 <h4>Same day dispatch</h4>
 <p>We ship on the same working day if you place and pay for your order by <strong>13:30</strong> for InPost delivery or by <strong>15:30</strong> for DPD delivery. Orders placed later are shipped on the next working day.</p>
@@ -53,7 +53,7 @@ The item should be complete, clean, without signs of use, in its original packag
 <li><strong>Send the parcel to:</strong>
 <pre><strong>Domarko Plus Sp. z o.o.</strong>
 ul. Karola Szajnochy 3A
-38-200 Jasło, Polska
+38-200 Jasło, Poland
 marked „Zwrot – Gym Compression”</pre>
 </li>
 <li><strong>Keep the proof of postage.</strong></li>
@@ -264,16 +264,16 @@ Restricting the use of cookies may, however, affect some of the shop’s functio
 <p>Ви також знайдете нас у <a href="https://www.facebook.com/p/Gym-Compression-61557335297718/" rel="noopener">Facebook</a> та <a href="https://www.instagram.com/gymcompression/" rel="noopener">Instagram</a>.</p>
 <hr>
 <p>Повернення та рекламації просимо надсилати на адресу:</p>
-<p>${ADDR}, Polska</p>`,
+<p>${ADDR}, Польща</p>`,
     },
     'wysylka-i-dostawa': {
       title: 'Відправлення та доставка: вартість і терміни',
       seoDesc: 'Доставка InPost і DPD по Польщі, у поштомат InPost і пункт DPD безкоштовно. Відправляємо в той самий день при замовленні до 13:30 (InPost) або 15:30 (DPD).',
       html: `<p>Ми відправляємо по всій Польщі через InPost і DPD.</p>
 <h4>InPost</h4>
-<ul><li>Поштомат (Paczkomat): <strong>0 zł</strong></li><li>Кур’єр: <strong>9,99 zł</strong></li><li>Накладений платіж: <strong>14,99 zł</strong></li></ul>
+<ul><li>Поштомат (Paczkomat): <strong>0 PLN</strong></li><li>Кур’єр: <strong>9,99 PLN</strong></li><li>Накладений платіж: <strong>14,99 PLN</strong></li></ul>
 <h4>DPD</h4>
-<ul><li>Пункт видачі: <strong>0 zł</strong></li><li>Кур’єр: <strong>9,99 zł</strong></li><li>Накладений платіж: <strong>14,99 zł</strong></li></ul>
+<ul><li>Пункт видачі: <strong>0 PLN</strong></li><li>Кур’єр: <strong>9,99 PLN</strong></li><li>Накладений платіж: <strong>14,99 PLN</strong></li></ul>
 <hr>
 <h4>Відправлення в той самий день</h4>
 <p>Ми відправляємо замовлення в той самий робочий день, якщо ви оформите й оплатите його до <strong>13:30</strong> при доставці InPost або до <strong>15:30</strong> при доставці DPD. Замовлення, оформлені пізніше, відправляємо наступного робочого дня.</p>
@@ -298,7 +298,7 @@ Restricting the use of cookies may, however, affect some of the shop’s functio
 <li><strong>Надішліть посилку на адресу:</strong>
 <pre><strong>Domarko Plus Sp. z o.o.</strong>
 ul. Karola Szajnochy 3A
-38-200 Jasło, Polska
+38-200 Jasło, Польща
 з позначкою „Zwrot – Gym Compression”</pre>
 </li>
 <li><strong>Збережіть підтвердження відправлення посилки.</strong></li>

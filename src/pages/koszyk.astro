@@ -5,63 +5,110 @@ import { href as hrefPl, pln, isShowcase } from '../lib/shop';
 import { langOf, t, NUM_LOCALE } from '../i18n';
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
-const cm = { size: t(L, 'Rozmiar'), less: t(L, 'Mniej'), more: t(L, 'Więcej'), loc: NUM_LOCALE[L] };
+const cm = { size: t(L, 'Rozmiar'), less: t(L, 'Mniej'), more: t(L, 'Więcej'), del: t(L, 'Usuń'), loc: NUM_LOCALE[L] };
 ---
 <Base title={`${t(L, 'Koszyk')} | Gym Compression`} description={t(L, 'Twój koszyk w sklepie Gym Compression.')} path="koszyk" noindex>
   <div class="wrap cart">
+    <ol class="steps" aria-label={t(L, 'Etapy zamówienia')}>
+      <li aria-current="step"><span>1</span>{t(L, 'Koszyk')}</li>
+      <li><span>2</span>{t(L, 'Dostawa i płatność')}</li>
+      <li><span>3</span>{t(L, 'Podsumowanie')}</li>
+    </ol>
     <h1>{t(L, 'Koszyk')}</h1>
     <div class="cart__grid">
-      <div data-cart-list><p class="muted">{t(L, 'Koszyk jest pusty.')} <a href={href('zestawy-kompresyjne')}>{t(L, 'Zobacz zestawy')}</a></p></div>
+      <div>
+        <div class="cart__head" aria-hidden="true"><span>{t(L, 'Produkt')}</span><span>{t(L, 'Ilość')}</span><span>{t(L, 'Wartość')}</span></div>
+        <div data-cart-list><p class="cart__empty">{t(L, 'Koszyk jest pusty.')} <a href={href('zestawy-kompresyjne')}>{t(L, 'Zobacz zestawy')}</a></p></div>
+        <a class="link-u cart__back" href={href('sklep')}>{t(L, 'Kontynuuj zakupy')}</a>
+      </div>
       <aside class="sum" aria-label={t(L, 'Podsumowanie')}>
         <h2>{t(L, 'Podsumowanie')}</h2>
-        <dl><div><dt>{t(L, 'Produkty')}</dt><dd class="price" data-sum>{pln(0, L)}</dd></div><div><dt>{t(L, 'Dostawa')}</dt><dd>{t(L, 'od')} {pln(0, L)}</dd></div></dl>
-        <Shipping />
+        <dl>
+          <div><dt>{t(L, 'Wartość produktów')}</dt><dd data-sum>{pln(0, L)}</dd></div>
+          <div><dt>{t(L, 'Dostawa')}</dt><dd>{t(L, 'od')} {pln(0, L)}</dd></div>
+          <div class="sum__total"><dt>{t(L, 'Razem')}</dt><dd class="price" data-sum>{pln(0, L)}</dd></div>
+        </dl>
         <button class="btn btn--block" type="button" data-checkout disabled>{t(L, 'Przejdź do kasy')}</button>
         <p class="muted small" data-note hidden role="status">{isShowcase ? <>{t(L, 'Płatności online na tej stronie uruchomimy wkrótce. Do tego czasu zamówienie złożysz w obecnym sklepie:')}{' '}<a href="https://gymcompression.pl/shop/">gymcompression.pl</a></> : t(L, 'To prototyp: zamówienie nie zostanie złożone. W wersji produkcyjnej ten przycisk prowadzi do kasy WooCommerce z płatnością Przelewy24.')}</p>
+        <Shipping compact />
       </aside>
     </div>
   </div>
 </Base>
 <style>
-  .cart { display: grid; gap: var(--s-6); padding-block: var(--s-6); }
-  .cart__grid { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: var(--s-7); align-items: start; }
+  .cart { display: grid; gap: var(--s-5); padding-block: var(--s-5) 0; }
+  .cart h1 { font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.5rem); }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; font: 600 var(--t-sm)/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .steps li { display: flex; align-items: center; gap: .6rem; }
+  .steps span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid var(--line); border-radius: 50%; font-size: .85rem; letter-spacing: 0; }
+  .steps [aria-current] { color: var(--ink); }
+  .steps [aria-current] span { background: var(--tape); border-color: var(--tape); color: #fff; }
+  .cart__grid { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: var(--s-7); align-items: start; }
+  .cart__head { display: grid; grid-template-columns: minmax(0, 1fr) 8.5rem 7rem 2.5rem; gap: var(--s-4); padding-bottom: .7rem; border-bottom: 1px solid var(--ink); font: 600 var(--t-xs)/1 var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .cart__head span:last-child { grid-column: 3; text-align: right; }
+  .cart__empty { padding: var(--s-6) 0; color: var(--muted); }
+  .cart__back { display: inline-block; margin-top: var(--s-5); }
   .muted { color: var(--muted); } .small { font-size: var(--t-sm); }
-  .sum { display: grid; gap: var(--s-4); padding: var(--s-5); background: var(--chalk); border-radius: 12px; }
-  .sum h2 { font-size: var(--t-lg); }
+  .sum { position: sticky; top: calc(var(--hdr-h) + 1rem); display: grid; gap: var(--s-4); padding: var(--s-5); border: 1px solid var(--line); background: var(--paper); }
+  .sum h2 { font-size: 1.5rem; }
   .sum dl { margin: 0; display: grid; gap: var(--s-3); }
   .sum dl div { display: flex; justify-content: space-between; gap: var(--s-3); }
-  .sum dd { margin: 0; text-align: right; }
-  :global(.line) { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: var(--s-4); align-items: center; padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
-  :global(.line img) { width: 5.5rem; aspect-ratio: 1; object-fit: contain; border-radius: 4px; background: var(--paper); border: 1px solid var(--line); }
-  :global(.line .qty) { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; }
-  :global(.line .qty button) { width: 2.4rem; height: 2.4rem; border: 0; background: none; font-size: 1.1rem; }
-  :global(.line .qty span) { min-width: 1.6rem; text-align: center; font-family: var(--f-mono); }
+  .sum dd { margin: 0; text-align: right; font-weight: 600; }
+  .sum__total { padding-top: var(--s-3); border-top: 1px solid var(--line-2); align-items: baseline; }
+  .sum__total dt { font-weight: 700; }
+  .sum__total .price { font-size: 1.5rem; }
+  :global(.line) { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 8.5rem 7rem 2.5rem; gap: var(--s-4); align-items: center; padding-block: var(--s-4); border-bottom: 1px solid var(--line-2); }
+  :global(.line img) { width: 6.5rem; aspect-ratio: 1; object-fit: contain; background: var(--img); border: 1px solid var(--line-2); mix-blend-mode: multiply; }
+  :global(.line__name) { display: grid; gap: .3rem; }
+  :global(.line__name a) { font-weight: 600; text-decoration: none; }
+  :global(.line__name small) { color: var(--muted); font-size: var(--t-sm); }
+  :global(.line .qty) { display: inline-grid; grid-template-columns: 2.5rem 2.5rem 2.5rem; align-items: center; border: 1px solid var(--line); justify-self: start; }
+  :global(.line .qty button) { height: 2.5rem; border: 0; background: none; font-size: 1.1rem; }
+  :global(.line .qty button:hover) { background: var(--chalk); }
+  :global(.line .qty span) { text-align: center; font-weight: 600; }
+  :global(.line__total) { text-align: right; font-weight: 700; white-space: nowrap; }
+  :global(.line__del) { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 0; background: none; color: var(--muted); }
+  :global(.line__del:hover) { color: var(--tape); }
+  :global(.line__del svg) { width: 18px; height: 18px; }
   .sum .btn:disabled { opacity: .4; cursor: not-allowed; }
-  @media (max-width: 860px) { .cart__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 960px) { .cart__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } .sum { position: static; } }
+  @media (max-width: 640px) {
+    .cart__head { display: none; }
+    .steps { gap: .5rem 1.25rem; font-size: .7rem; }
+    :global(.line) { grid-template-columns: 5rem minmax(0, 1fr) 2.5rem; grid-template-areas: "img name del" "img qty total"; gap: .5rem var(--s-3); }
+    :global(.line img) { grid-area: img; width: 5rem; align-self: start; }
+    :global(.line__name) { grid-area: name; }
+    :global(.line .qty) { grid-area: qty; }
+    :global(.line__total) { grid-area: total; grid-column: 2 / 4; }
+    :global(.line__del) { grid-area: del; align-self: start; }
+  }
 </style>
 <script is:inline define:vars={{ cm }}>
   (function () {
-    var list = document.querySelector('[data-cart-list]'), sum = document.querySelector('[data-sum]');
+    var list = document.querySelector('[data-cart-list]'), sums = document.querySelectorAll('[data-sum]');
     var fmt = new Intl.NumberFormat(cm.loc, { style: 'currency', currency: 'PLN' });
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     var empty = list.innerHTML, btn = document.querySelector('[data-checkout]');
     function render(c) {
       // Pusty koszyk: bez przycisku do kasy (nie ma czego zamawiać).
       btn.disabled = !c.length;
-      if (!c.length) { list.innerHTML = empty; sum.textContent = fmt.format(0); return; }
+      if (!c.length) { list.innerHTML = empty; sums.forEach(function (el) { el.textContent = fmt.format(0); }); return; }
       list.innerHTML = c.map(function (i) {
-        return '<div class="line"><img src="' + esc(i.img) + '" alt=""><div><a href="' + esc(i.url) + '"><strong>' + esc(i.name) + '</strong></a><div class="mono" style="color:var(--muted);font-size:.85rem">' + cm.size + ' ' + esc(i.size) + ' · ' + fmt.format(i.price) + '</div></div>' +
-          '<div class="qty"><button type="button" aria-label="' + cm.less + '" data-q="-1" data-id="' + i.id + '" data-s="' + esc(i.size) + '">−</button><span>' + i.qty + '</span><button type="button" aria-label="' + cm.more + '" data-q="1" data-id="' + i.id + '" data-s="' + esc(i.size) + '">+</button></div></div>';
+        return '<div class="line"><img src="' + esc(i.img) + '" alt=""><div class="line__name"><a href="' + esc(i.url) + '">' + esc(i.name) + '</a><small>' + cm.size + ': ' + esc(i.size) + ' · ' + fmt.format(i.price) + '</small></div>' +
+          '<div class="qty"><button type="button" aria-label="' + cm.less + '" data-q="-1" data-id="' + i.id + '" data-s="' + esc(i.size) + '">−</button><span>' + i.qty + '</span><button type="button" aria-label="' + cm.more + '" data-q="1" data-id="' + i.id + '" data-s="' + esc(i.size) + '">+</button></div>' +
+          '<span class="line__total">' + fmt.format(i.price * i.qty) + '</span>' +
+          '<button type="button" class="line__del" aria-label="' + cm.del + '" data-del data-id="' + i.id + '" data-s="' + esc(i.size) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
       }).join('');
-      sum.textContent = fmt.format(c.reduce(function (s, i) { return s + i.price * i.qty; }, 0));
+      var tot = fmt.format(c.reduce(function (s, i) { return s + i.price * i.qty; }, 0));
+      sums.forEach(function (el) { el.textContent = tot; });
     }
     function boot() {
       if (!window.gcCart) return;
       render(window.gcCart.read());
       list.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-q]'); if (!b) return;
+        var b = e.target.closest('[data-q], [data-del]'); if (!b) return;
         var c = window.gcCart.read(), it = c.find(function (i) { return i.id == b.dataset.id && i.size === b.dataset.s; });
-        if (it) window.gcCart.set(it.id, it.size, it.qty + Number(b.dataset.q));
+        if (it) window.gcCart.set(it.id, it.size, b.hasAttribute('data-del') ? 0 : it.qty + Number(b.dataset.q));
         render(window.gcCart.read());
       });
       btn.addEventListener('click', function () { document.querySelector('[data-note]').hidden = false; });

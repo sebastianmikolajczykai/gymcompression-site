@@ -40,11 +40,11 @@ const label = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk' ?
   </div>
 </details>
 <style>
-  .cmp { border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+  .cmp { border: 1px solid var(--line); border-radius: 0; background: var(--paper); }
   .cmp summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: var(--s-4) var(--s-5); font-weight: 700; font-size: var(--t-lg); }
   .cmp summary::-webkit-details-marker { display: none; }
   .cmp summary:hover .cmp__q { color: var(--tape); }
-  .cmp__ic { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 999px; background: var(--ink); position: relative; }
+  .cmp__ic { flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--ink); position: relative; }
   .cmp__ic::before, .cmp__ic::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: .9rem; height: 2px; background: var(--paper); transform: translate(-50%, -50%); transition: transform .15s; }
   .cmp__ic::after { transform: translate(-50%, -50%) rotate(90deg); }
   .cmp[open] .cmp__ic::after { transform: translate(-50%, -50%); }
