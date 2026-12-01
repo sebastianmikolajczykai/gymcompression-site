@@ -1,5 +1,5 @@
 ---
-// Stopka wzorem dużych sklepów sportowych: cztery kafelki korzyści, ciemny pas z pomocą przy doborze rozmiaru,
+// Stopka wzorem dużych sklepów sportowych: cztery kafelki korzyści, ciemny pas z kontaktem (telefon i WhatsApp),
 // kolumny linków i dolny pasek. Tylko potwierdzone warunki (dostawa i godziny wysyłki: strona „Wysyłka i dostawa”).
 import { company, collections } from '../data/catalog';
 import { href as hrefPl } from '../lib/shop';
@@ -22,8 +22,8 @@ const tel = company.phone.replace(/[^\d+]/g, '');
   <div class="wrap">
     <div class="ftr__band">
       <div>
-        <h2>{t(L, 'Nie wiesz, jaki rozmiar wybrać?')}</h2>
-        <p>{t(L, 'Zadzwoń albo napisz na WhatsApp. Pomożemy dobrać rozmiar do wzrostu i wagi.')} <a href={href('tabela-rozmiarow')} style="text-decoration:underline">{t(L, 'Tabela rozmiarów')}</a></p>
+        <h2>{t(L, 'Masz pytanie?')}</h2>
+        <p>{t(L, 'Zadzwoń lub napisz do nas na WhatsApp. Chętnie pomożemy w sprawie produktów, zamówień i dostawy.')}</p>
       </div>
       <div class="ftr__cta">
         <a class="btn" href={`tel:${tel}`}>{company.phone.replace('+48 ', '')}</a>
