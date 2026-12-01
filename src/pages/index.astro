@@ -38,12 +38,14 @@ const kidsP = kidsItems[0];
 const kidsImg = kidsP && (kidsP.images[1] || kidsP.images[0]);
 const latestPosts = L === 'pl' ? posts.slice(0, 3) : [];
 const IMG = (base: string) => ({ base, w: 1440, h: 1800 });
+// Baner: zdjęcia wybrane przez Sebastiana 1.12.2026 (warianty-banera-2026-12-01): Spartan B, Zestawy A (czeka na więcej wariantów), Sporty walki A w lepszej jakości, Damskie D.
+// hero-sporty-walki-hq: oryginał 1600x2000 ze sklepu powiększony do 2000x2500 i wyostrzony (scripts/hero/make-hero.py).
 // Baner: zdjęcia z sesji produktowych Daniela (obecny sklep i Allegro), każde prowadzi do istniejącej kategorii.
 const slides = [
-  { img: IMG('2026-04-spartan-black-and-grey-rashguard-1'), wide: 'spartan', pos: 'center 22%', eyebrow: 'Edycja Spartan', title: 'Kompresja na ciężki trening', cta: 'Zobacz Spartan', path: 'zestawy-kompresyjne/spartan' },
+  { img: IMG('2026-03-spartan-black-and-white-rashguard-dlugi-rekaw3'), wide: 'spartan', pos: 'center 22%', eyebrow: 'Edycja Spartan', title: 'Kompresja na ciężki trening', cta: 'Zobacz Spartan', path: 'zestawy-kompresyjne/spartan' },
   { img: IMG('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-bluza-2'), wide: 'zestawy', pos: 'center 20%', eyebrow: 'Zestawy od 2w1 do 7w1', title: 'Cały strój treningowy w jednym zestawie', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
-  { img: IMG('2026-04-spartan-blue-and-black-koszulka2'), wide: 'sporty-walki', pos: 'center 35%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
-  { img: IMG('allegro-3w1-gym-compression-noir-fit-bluza-top-legginsy-3'), wide: 'damskie', pos: 'center 30%', eyebrow: 'Damskie', title: 'Kompresja dla kobiet', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
+  { img: IMG('hero-sporty-walki-hq'), hq: true, wide: 'sporty-walki', pos: 'center 35%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
+  { img: IMG('allegro-3w1-gym-compression-noir-fit-bluza-top-legginsy-2'), wide: 'damskie', pos: 'center 30%', eyebrow: 'Damskie', title: 'Kompresja dla kobiet', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
 ];
 // Kafelki: kolejność Męskie, Damskie, Dziecięce, Zestawy (Sebastian 1.12.2026). Zdjęcia z plansz warianty-zdjec-2026-12-01:
 // Męskie = dawny kafelek Rashguardy (A), Damskie D, Dziecięce C, Zestawy B.
@@ -72,7 +74,7 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
       <div class="hero__track" id="hero-track" data-hero-track aria-live="off">
         {slides.map((s, i) => (
           <div class={`slide${i === 0 ? ' is-active' : ''}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`} id={`slide-${i}`} style={`--bg:url(/img/hero/${s.wide}-bg.webp)`} data-slide>
-            <img class="slide__img" src={imgSrc(s.img.base, 960)} srcset={srcset(s.img.base)} sizes="(min-width: 761px) 30rem, 100vw" width={s.img.w} height={s.img.h} alt="" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" draggable="false" />
+            <img class="slide__img" src={imgSrc(s.img.base, 960)} srcset={srcset(s.img.base) + (s.hq ? `, ${imgSrc(s.img.base, 2000)} 2000w` : '')} sizes="(min-width: 761px) 36rem, 100vw" width={s.img.w} height={s.img.h} alt="" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" draggable="false" />
             <div class="wrap slide__in">
               <div class="slide__copy">
                 <p class="slide__eyebrow">{t(L, s.eyebrow)}</p>
