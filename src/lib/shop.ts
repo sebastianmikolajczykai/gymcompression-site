@@ -6,8 +6,11 @@ import metaRaw from '../data/meta.json';
 import { collections, company, type Collection } from '../data/catalog';
 import { productOverrides, pageOverrides, fixTypos } from '../data/overrides';
 import { pagesI18n } from '../data/pages-i18n';
+<<<<<<< HEAD
 import { trHtml } from '../i18n/html';
 import type { Lang } from '../i18n';
+=======
+>>>>>>> origin/claude/project-thread-b0o5os
 // Zdjęcia na białym tle z aukcji Allegro Daniela (konto Sportodziez_GC), zgoda Michała 25.11.2026. Pierwsze w galerii, stare zostają dalej.
 import allegroImagesRaw from '../data/allegro-images.json';
 // Damska linia Noir Fit z aukcji Allegro Daniela (dane i zdjęcia zweryfikowane przez Sebastiana 26.11.2026). Nie ma ich w obecnym sklepie, więc bez oldUrl.
@@ -77,11 +80,14 @@ export function pageIn(slug: string, lang: string = 'pl'): { title: string; html
   return { title: tr.title, seoDesc: withPhone(tr.seoDesc), html: localizeLinks(withPhone(fixHtml(tr.html)), lang) };
 }
 export const pageSlugs = () => Object.keys(pages);
+<<<<<<< HEAD
 // Opis produktu lub kategorii w danym języku: tłumaczenie bloków z surowego HTML, potem fixHtml i linki z prefiksem języka.
 export function descIn(x: { descHtml: string; descRaw?: string }, lang: string = 'pl'): string {
   if (lang === 'pl') return x.descHtml;
   return localizeLinks(fixHtml(trHtml(lang as Lang, x.descRaw ?? x.descHtml)), lang);
 }
+=======
+>>>>>>> origin/claude/project-thread-b0o5os
 function localizeLinks(html: string, lang: string): string {
   const postSlugs = new Set(posts.map((p) => p.slug));
   return html.replace(/href="\/(?!\/)([^"#]*)(#[^"]*)?"/g, (m, path: string, hash = '') => {
