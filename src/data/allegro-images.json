@@ -222,5 +222,104 @@
   "alt": "Bluza Gym Compression Obsidian Black",
   "original": "https://a.allegroimg.com/original/110b88/e0bbedf043ae83d2d44c42657e03/bluza-gym-compression-obsidian-black",
   "allegroOffer": "17975872103"
+ },
+ "3w1-spartan-titanic-black": {
+  "base": "allegro-3w1-spartan-titanic-black",
+  "w": 1440,
+  "h": 1440,
+  "alt": "3w1 Spartan Titanic Black",
+  "original": "https://a.allegroimg.com/original/11e5d4/12e9649546f9bd418718d31b5d85/3w1-spartan-titanic-black",
+  "allegroOffer": "15943497586",
+  "replaceFirst": true
+ },
+ "3w1-spartan-black-grey": {
+  "base": "allegro-3w1-spartan-black-grey",
+  "w": 1440,
+  "h": 1440,
+  "alt": "3w1 Spartan Black & Grey",
+  "original": "https://a.allegroimg.com/original/1127b6/d9056b07477e89e08f5f94b2d73e/3w1-spartan-black-grey",
+  "allegroOffer": "18538855496",
+  "replaceFirst": true
+ },
+ "3w1-spartan-grey-black": {
+  "base": "allegro-3w1-spartan-grey-black",
+  "w": 1440,
+  "h": 1440,
+  "alt": "3w1 Spartan Grey & Black",
+  "original": "https://a.allegroimg.com/original/11f804/b90c51ec403e99e4f94a49430c2b/3w1-spartan-grey-black",
+  "allegroOffer": "18499545611",
+  "replaceFirst": true
+ },
+ "3w1-spartan-grey-camo": {
+  "base": "allegro-3w1-spartan-grey-camo",
+  "w": 1440,
+  "h": 1440,
+  "alt": "3w1 Spartan Grey & Camo",
+  "original": "https://a.allegroimg.com/original/11a310/2da2c60f4cf38aa38c9c6c3255df/3w1-spartan-grey-camo",
+  "allegroOffer": "18538233342",
+  "replaceFirst": true
+ },
+ "4w1-spartan-black-blue": {
+  "base": "allegro-4w1-spartan-black-blue",
+  "w": 1440,
+  "h": 1440,
+  "alt": "4w1 Spartan Black & Blue",
+  "original": "https://a.allegroimg.com/original/11715f/e57ab4604d9fb18953ee0a6ae1b3/4w1-spartan-black-blue",
+  "allegroOffer": "15788634155",
+  "replaceFirst": true
+ },
+ "5w1-spartan-black": {
+  "base": "allegro-5w1-spartan-black",
+  "w": 1440,
+  "h": 1440,
+  "alt": "5w1 Spartan Black",
+  "original": "https://a.allegroimg.com/original/110886/c08b45464c418fdd510099400d6b/5w1-spartan-black",
+  "allegroOffer": "18538502438",
+  "replaceFirst": true
+ },
+ "5w1-spartan-black-grey": {
+  "base": "allegro-5w1-spartan-black-grey",
+  "w": 1440,
+  "h": 1440,
+  "alt": "5w1 Spartan Black & Grey",
+  "original": "https://a.allegroimg.com/original/1161c2/30c0e1bf45aab03f144213512248/5w1-spartan-black-grey",
+  "allegroOffer": "15502053402",
+  "replaceFirst": true
+ },
+ "5w1-spartan-blue-black": {
+  "base": "allegro-5w1-spartan-blue-black",
+  "w": 1440,
+  "h": 1440,
+  "alt": "5w1 Spartan Blue & Black",
+  "original": "https://a.allegroimg.com/original/11e87b/871d3a1f4e4bb2e52261f085b5bd/5w1-spartan-blue-black",
+  "allegroOffer": "15940586481",
+  "replaceFirst": true
+ },
+ "5w1-spartan-grey-camo": {
+  "base": "allegro-5w1-spartan-grey-camo",
+  "w": 1440,
+  "h": 1440,
+  "alt": "5w1 Spartan Grey & Camo",
+  "original": "https://a.allegroimg.com/original/11d7de/9ac4d4ed4b898212768225a6218a/5w1-spartan-grey-camo",
+  "allegroOffer": "17724668792",
+  "replaceFirst": true
+ },
+ "2w1-spartan-blitz-black-white": {
+  "base": "allegro-2w1-spartan-blitz-black-white",
+  "w": 1440,
+  "h": 1440,
+  "alt": "2w1 Spartan Blitz Black & White",
+  "original": "https://a.allegroimg.com/original/1144e1/b55e6daf432fb9d058ab6b665b71/2w1-spartan-blitz-black-white",
+  "allegroOffer": "17713078881",
+  "replaceFirst": true
+ },
+ "5w1-gym-compression-obsidian-black": {
+  "base": "allegro-5w1-gym-compression-obsidian-black",
+  "w": 1440,
+  "h": 1440,
+  "alt": "5w1 Gym Compression Obsidian Black",
+  "original": "https://a.allegroimg.com/original/11a30f/db3f0b5248c0b65e49cab43941f8/5w1-gym-compression-obsidian-black",
+  "allegroOffer": "17898233711",
+  "replaceFirst": true
  }
 }

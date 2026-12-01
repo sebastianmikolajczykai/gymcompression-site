@@ -1,5 +1,6 @@
 {
  "products": "Zdjęcia produktów i logo: gymcompression.pl (wp-content/uploads), pobrane 2026-11-22. Prawa do użycia: do potwierdzenia przez właściciela sklepu.",
  "stock": [],
- "allegro": "28 zdjęć produktów na białym tle (pierwsze zdjęcie produktów pojedynczych): aukcje Allegro sklepu Daniela, konto Sportodziez_GC (Domarko Plus Sp. z o.o.), pobrane 2026-11-25 za zgodą Michała. Mapowanie: src/data/allegro-images.json."
+ "allegro": "28 zdjęć produktów na białym tle (pierwsze zdjęcie produktów pojedynczych): aukcje Allegro sklepu Daniela, konto Sportodziez_GC (Domarko Plus Sp. z o.o.), pobrane 2026-11-25 za zgodą Michała. Mapowanie: src/data/allegro-images.json.",
+ "allegroZestawy": "11 zestawów (10 Spartan i 5w1 Obsidian Black): pierwsze zdjęcie zastąpione białym kolażem z aukcji Allegro sklepu Daniela (Sportodziez_GC), wzór od Michała z 1.12.2026. Tylko kadr i tło. Mapowanie: scripts/allegro/first-white.json."
 }
