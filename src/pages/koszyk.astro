@@ -34,6 +34,10 @@ const cm = { size: t(L, 'Rozmiar'), less: t(L, 'Mniej'), more: t(L, 'Więcej'), 
       </aside>
     </div>
   </div>
+  <div class="cbar" data-cbar hidden>
+    <span class="cbar__sum"><small>{t(L, 'Razem')}</small><span class="price" data-sum>{pln(0, L)}</span></span>
+    <button class="btn" type="button" data-cbar-go>{t(L, 'Przejdź do kasy')}</button>
+  </div>
 </Base>
 <style>
   .cart { display: grid; gap: var(--s-5); padding-block: var(--s-5) 0; }
@@ -72,9 +76,23 @@ const cm = { size: t(L, 'Rozmiar'), less: t(L, 'Mniej'), more: t(L, 'Więcej'), 
   :global(.line__del svg) { width: 18px; height: 18px; }
   .sum .btn:disabled { opacity: .4; cursor: not-allowed; }
   @media (max-width: 960px) { .cart__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } .sum { position: static; } }
+  .cbar { display: none; }
   @media (max-width: 640px) {
     .cart__head { display: none; }
-    .steps { gap: .5rem 1.25rem; font-size: .7rem; }
+    /* Telefon: etapy w jednym wierszu (nazwa tylko bieżącego), stały pasek z sumą i przyciskiem do kasy */
+    .steps { flex-wrap: nowrap; gap: .5rem; font-size: .75rem; }
+    .steps li:not([aria-current]) { font-size: 0; gap: 0; }
+    .steps li:not(:last-child)::after { content: ""; width: 1.25rem; height: 1px; margin-left: .5rem; background: var(--line); }
+    .steps span { font-size: .8rem; }
+    .cbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: var(--s-3); padding: .6rem var(--gutter-r) calc(.6rem + env(safe-area-inset-bottom, 0px)) var(--gutter-l); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px -20px rgb(0 0 0 / .4); }
+    .cbar[hidden] { display: none; }
+    .cbar__sum { flex: 1; display: grid; gap: .15rem; }
+    .cbar__sum small { font-size: var(--t-xs); color: var(--muted); }
+    .cbar .btn { min-height: 3rem; padding: 0 1.15rem; }
+    .cart { padding-bottom: 4.75rem; }
+    :global(.line .qty) { grid-template-columns: 2.75rem 2.25rem 2.75rem; }
+    :global(.line .qty button) { height: 2.75rem; }
+    :global(.line__del) { width: 2.75rem; height: 2.75rem; margin: -.4rem -.6rem 0 0; }
     :global(.line) { grid-template-columns: 5rem minmax(0, 1fr) 2.5rem; grid-template-areas: "img name del" "img qty total"; gap: .5rem var(--s-3); }
     :global(.line img) { grid-area: img; width: 5rem; align-self: start; }
     :global(.line__name) { grid-area: name; }
@@ -114,6 +132,12 @@ const cm = { size: t(L, 'Rozmiar'), less: t(L, 'Mniej'), more: t(L, 'Więcej'), 
         render(window.gcCart.read());
       });
       btn.addEventListener('click', function () { document.querySelector('[data-note]').hidden = false; });
+      // Telefon: pasek z sumą na dole, gdy przycisk „Przejdź do kasy” jest poza ekranem
+      var bar = document.querySelector('[data-cbar]'), seen = false;
+      function bar_() { bar.hidden = seen || btn.disabled; }
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; bar_(); }).observe(btn);
+      document.addEventListener('gc:cart', function () { setTimeout(bar_, 0); });
+      bar.querySelector('[data-cbar-go]').addEventListener('click', function () { btn.click(); document.querySelector('[data-note]').scrollIntoView({ block: 'center', behavior: 'smooth' }); });
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   })();

@@ -71,6 +71,7 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
           ))}
         </div>
         {p.images.length > 1 && <>
+          <span class="gallery__count" aria-hidden="true"><b data-gcount>1</b> / {p.images.length}</span>
           <button class="gallery__arrow gallery__arrow--prev" type="button" aria-label={t(L, 'Poprzednie zdjęcie')} data-gprev><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
           <button class="gallery__arrow gallery__arrow--next" type="button" aria-label={t(L, 'Następne zdjęcie')} data-gnext><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
         </>}
@@ -114,7 +115,7 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
           <div class="buy__price"><span class:list={['price', { 'price--sale': sale }]}>{pln(p.price)}</span><span class="unit">/ {p0.setItems.length ? t(L, 'zestaw') : t(L, 'szt.')}</span>{sale && <><s class="price--old">{pln(sale.ref)}</s><span class="buy__pct">−{sale.pct}%</span></>}</div>
           {sale && <p class="buy__omnibus">{t(L, 'Najniższa cena z 30 dni przed obniżką:')} {pln(sale.ref)}</p>}
           <button class="btn btn--block" type="submit" disabled={!p.inStock}>{p.inStock ? t(L, 'Dodaj do koszyka') : t(L, 'Chwilowo niedostępny')}</button>
-          <p class="buy__ok" data-ok hidden role="status">{t(L, 'Dodano do koszyka.')} <a href={href('koszyk')}>{t(L, 'Przejdź do koszyka')}</a></p>
+          <div class="buy__ok" data-ok hidden role="status"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{t(L, 'Dodano do koszyka.')}</p><a class="btn btn--ghost btn--block" href={href('koszyk')}>{t(L, 'Przejdź do koszyka')}</a></div>
           <ul class="buy__facts">
             <li><span class="dot" style={p.inStock ? '' : 'background:var(--warn)'}></span>{p.inStock ? (p.stockText || t(L, 'Dostępny')) : t(L, 'Brak w magazynie')}</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>{t(L, '14 dni na zwrot bez podania przyczyny')} <a href="#dostawa">{t(L, 'szczegóły')}</a></li>
@@ -131,23 +132,30 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
   </nav>
   <div class="wrap details">
     <section id="opis" class="dsec">
-      <h2>{t(L, 'Opis produktu')}</h2>
+      <h2 class="dsec__h"><button type="button" class="dsec__t" aria-expanded="true" aria-controls="opis-c">{t(L, 'Opis produktu')}</button></h2>
+      <div class="dsec__c" id="opis-c">
       {p.descHtml ? <div class="prose" set:html={descIn(p0, L)} /> : <div class="prose"><p class="todo">Opis produktu zostanie pobrany z obecnego sklepu.</p></div>}
+    </div>
     </section>
     {p.setItems.length > 0 && (
       <section id="sklad" class="dsec">
-        <h2>{t(L, 'W zestawie')} {p.setItems.length} {plural(L, p.setItems.length, ['element', 'elementy', 'elementów'])}</h2>
+        <h2 class="dsec__h"><button type="button" class="dsec__t" aria-expanded="true" aria-controls="sklad-c">{t(L, 'W zestawie')} {p.setItems.length} {plural(L, p.setItems.length, ['element', 'elementy', 'elementów'])}</button></h2>
+      <div class="dsec__c" id="sklad-c">
         <ol class="kit">{p.setItems.map((it) => <li>{it}</li>)}</ol>
-      </section>
+      </div>
+    </section>
     )}
     {p.spec.length > 0 && (
       <section id="dane" class="dsec">
-        <h2>{t(L, 'Dane techniczne')}</h2>
+        <h2 class="dsec__h"><button type="button" class="dsec__t" aria-expanded="true" aria-controls="dane-c">{t(L, 'Dane techniczne')}</button></h2>
+      <div class="dsec__c" id="dane-c">
         <ul class="spec">{p.spec.map((s) => { const [k, ...v] = s.split(':'); return v.length ? <li><span class="spec__k">{k}</span><span>{v.join(':').trim()}</span></li> : <li class="spec__plain">{s}</li>; })}</ul>
-      </section>
+      </div>
+    </section>
     )}
     <section id="rozmiary" class="dsec">
-      <h2>{t(L, 'Tabela rozmiarów')}</h2>
+      <h2 class="dsec__h"><button type="button" class="dsec__t" aria-expanded="true" aria-controls="rozmiary-c">{t(L, 'Tabela rozmiarów')}</button></h2>
+      <div class="dsec__c" id="rozmiary-c">
       {p0.kids ? (
         <div class="details__body">
           <KidsSizeTable />
@@ -164,19 +172,24 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
       ) : (
         <div class="details__body"><SizeTable /><p class="note">{t(L, 'A: wzrost, B: obwód klatki piersiowej. W razie wątpliwości skontaktuj się z nami, pomożemy dobrać rozmiar.')} <a href={href('tabela-rozmiarow')}>{t(L, 'Jak się zmierzyć')}</a></p></div>
       )}
+    </div>
     </section>
     {p.faq.length > 0 && (
       <section id="pytania" class="dsec">
-        <h2>{t(L, 'Najczęstsze pytania')}</h2>
+        <h2 class="dsec__h"><button type="button" class="dsec__t" aria-expanded="true" aria-controls="pytania-c">{t(L, 'Najczęstsze pytania')}</button></h2>
+      <div class="dsec__c" id="pytania-c">
         <div class="faq">{p.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
-      </section>
+      </div>
+    </section>
     )}
     <section id="dostawa" class="dsec">
-      <h2>{t(L, 'Dostawa i zwroty')}</h2>
+      <h2 class="dsec__h"><button type="button" class="dsec__t" aria-expanded="true" aria-controls="dostawa-c">{t(L, 'Dostawa i zwroty')}</button></h2>
+      <div class="dsec__c" id="dostawa-c">
       <div class="prose">
         {shipping?.html ? <Fragment set:html={shipping.html} /> : <p class="todo">Warunki dostawy zostaną przeniesione ze strony „Wysyłka i dostawa”.</p>}
         {returns?.html && <Fragment set:html={returns.html} />}
       </div>
+    </div>
     </section>
   </div>
 
@@ -198,11 +211,13 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
     </section>
   )}
 
-  <div class="sticky-buy" data-sticky hidden>
-    <span class="sticky-buy__name">{p.name}</span>
-    <span class="price">{pln(p.price)}</span>
-    <a class="btn" href="#main" data-to-buy>{t(L, 'Wybierz rozmiar')}</a>
-  </div>
+  {p.inStock && (
+    <div class="sticky-buy" data-sticky hidden>
+      <span class="sticky-buy__info"><span class="sticky-buy__name">{p.name}</span><span class="price">{pln(p.price)}</span><span class="sticky-buy__size" data-sticky-size></span></span>
+      <button class="btn" type="button" data-to-buy>{t(L, 'Dodaj do koszyka')}</button>
+      <a class="btn" href={href('koszyk')} data-to-cart hidden>{t(L, 'Przejdź do koszyka')}</a>
+    </div>
+  )}
 </Base>
 
 <style>
@@ -218,6 +233,7 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
   .gallery__arrow:hover { color: var(--tape); }
   .gallery__arrow--prev { left: .25rem; }
   .gallery__arrow--next { right: .25rem; }
+  .gallery__count { display: none; }
   .gallery__thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
   .gallery__thumbs a { flex: 0 0 5.25rem; aspect-ratio: 4 / 5; background: var(--img); border: 1px solid var(--line-2); }
   .gallery__thumbs a.on { border-color: var(--ink); }
@@ -238,7 +254,7 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
   .sizebtn .sizebtn__chev { width: 14px; height: 14px; transition: transform .15s; }
   .sizebtn[aria-expanded="true"] .sizebtn__chev { transform: rotate(90deg); }
   .sizebtn:hover { background: var(--ink); color: #fff; }
-  .sizes { border: 0; margin: 0; padding: 0; }
+  .sizes { border: 0; margin: 0; padding: 0; min-width: 0; } /* fieldset: bez min-width przy 5 rozmiarach strona przewijała się w bok na telefonie 360 px */
   .sizes__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.3rem, 1fr)); gap: 6px; max-width: 26rem; }
   .size { position: relative; }
   .size input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -250,7 +266,10 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
   .linkbtn { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; font-size: var(--t-sm); color: var(--ink); }
   .sa-box { padding: var(--s-4); border: 1px solid var(--line); background: var(--chalk); }
   .buy__err { color: var(--tape); font-size: var(--t-sm); font-weight: 600; }
-  .buy__ok { font-size: var(--t-sm); color: var(--ok); }
+  .buy__ok { display: grid; gap: var(--s-2); font-size: var(--t-md); }
+  .buy__ok[hidden] { display: none; }
+  .buy__ok p { display: flex; align-items: center; gap: .5rem; color: var(--ok); font-weight: 600; }
+  .buy__ok svg { width: 1.2rem; height: 1.2rem; flex: none; }
   .buy__price { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: baseline; padding-top: var(--s-3); border-top: 1px solid var(--line-2); }
   .buy__price .price { font-size: 1.75rem; }
   .buy__pct { padding: .2rem .45rem; background: var(--tape); color: #fff; font: 700 .8rem/1 var(--f-body); }
@@ -271,6 +290,9 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
   .details { max-width: 980px; margin-left: max(var(--gutter-l), calc((100% - var(--wrap)) / 2 + var(--gutter-l))); margin-right: auto; padding-inline: 0; }
   .dsec { display: grid; gap: var(--s-4); padding-block: var(--s-7) 0; scroll-margin-top: calc(var(--hdr-h) + 4.5rem); }
   .dsec > h2 { font-size: clamp(1.4rem, 1.2rem + .7vw, 1.75rem); }
+  .dsec__c { display: grid; gap: var(--s-4); min-width: 0; }
+  /* Na komputerze nagłówek sekcji wygląda jak zwykły tytuł (przycisk działa dopiero na telefonie). */
+  .dsec__t { all: unset; display: block; cursor: default; font: inherit; }
   .details__body { display: grid; gap: var(--s-4); }
   .note, .todo { font-size: var(--t-sm); color: var(--muted); }
   .kit { margin: 0; padding: 0; list-style: none; counter-reset: k; border-top: 1px solid var(--line-2); }
@@ -292,16 +314,47 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
   .faq p { padding-bottom: 1rem; color: var(--graphite); }
 
   .sticky-buy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: var(--s-3); padding: .6rem var(--gutter-r) calc(.6rem + env(safe-area-inset-bottom, 0px)) var(--gutter-l); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px -20px rgb(0 0 0 / .4); }
-  .sticky-buy__name { flex: 1; min-width: 0; font-weight: 600; font-size: var(--t-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sticky-buy .btn { min-height: 2.75rem; padding: 0 1.1rem; }
+  .sticky-buy[hidden] { display: none; }
+  .sticky-buy__info { flex: 1; min-width: 0; display: grid; gap: .15rem; }
+  .sticky-buy__name { min-width: 0; font-size: var(--t-xs); color: var(--graphite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sticky-buy__info .price { font-size: 1.0625rem; }
+  .sticky-buy__size { font-size: var(--t-xs); color: var(--muted); }
+  .sticky-buy__size:empty { display: none; }
+  .sticky-buy .btn { flex: none; min-height: 3rem; padding: 0 1.15rem; }
+  .sticky-buy .btn[hidden] { display: none; }
 
   @media (max-width: 1100px) { .buy { padding-left: var(--s-5); } .pdp { gap: var(--s-5); } }
   @media (max-width: 900px) {
     .pdp { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
     .buy { position: static; padding-left: 0; border-left: 0; }
     .gallery { margin-inline: calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r)); }
-    .gallery__thumbs { padding-inline: var(--gutter-l) var(--gutter-r); }
-    .gallery__thumbs a { flex-basis: 3.75rem; }
+    /* Telefon: zamiast miniatur licznik zdjęć, przesuwanie palcem (jak w dużych sklepach) */
+    .gallery__thumbs { display: none; }
+    .gallery__count { display: block; position: absolute; right: var(--gutter-r); bottom: .75rem; z-index: 2; padding: .3rem .6rem; border-radius: 999px; background: rgb(255 255 255 / .9); font: 600 var(--t-xs)/1 var(--f-body); color: var(--ink); pointer-events: none; }
+    .gallery__arrow { display: none; }
+    /* Kolejność na telefonie: nazwa, cena, rozmiary, przycisk; lista cech dopiero pod zakupem */
+    .buy__in { gap: var(--s-2); }
+    .buy__bul { order: 2; margin-top: var(--s-2); }
+    .buy__form { order: 1; gap: var(--s-3); margin-top: var(--s-2); }
+    .buy__price { order: -2; padding-top: 0; border-top: 0; }
+    .buy__omnibus { order: -1; margin-top: -.4rem; }
+    .sizebtn { justify-self: stretch; justify-content: flex-start; height: 2.9rem; }
+    .sizebtn .sizebtn__chev { margin-left: auto; }
+    .sizes__grid { grid-template-columns: repeat(auto-fit, minmax(3.1rem, 1fr)); max-width: none; }
+    .size span { height: 3.1rem; }
+    /* Sekcje opisu jako rozwijane wiersze (zamiast długiej strony i zakładek) */
+    .ptabs { display: none; }
+    .details { margin-top: var(--s-6); border-top: 1px solid var(--line); }
+    .dsec { gap: 0; padding: 0 !important; border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--hdr-h) + .5rem); }
+    .dsec > h2 { font-size: 1.125rem; }
+    .dsec__t { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); width: 100%; min-height: 3.5rem; cursor: pointer; text-transform: none; }
+    .dsec__t::after { content: ""; flex: none; width: .55rem; height: .55rem; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-3px) rotate(45deg); transition: transform .15s; }
+    .dsec__t[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+    .dsec__t:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+    .dsec.is-closed .dsec__c { display: none; }
+    .dsec__c { padding-bottom: var(--s-5); }
+    .details + .section, .details ~ .section { padding-top: var(--s-6); }
+    :global(main:has(.sticky-buy)) { padding-bottom: 4.75rem; }
     .spec li { grid-template-columns: 1fr; gap: .2rem; }
     .ptabs { margin-top: var(--s-7); }
     .ptabs ul { gap: var(--s-5); }
@@ -333,11 +386,23 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
       if (!s) { err.hidden = false; form.querySelector('.sizes').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       window.gcCart && window.gcCart.add({ id: Number(form.dataset.id), name: form.dataset.name, price: Number(form.dataset.price), img: new URL(form.dataset.img, document.baseURI).href, url: new URL(form.dataset.url, document.baseURI).href, size: s.value });
       ok.hidden = false;
+      added();
+    });
+    function added() {
+      var st = document.querySelector('[data-sticky]'); if (!st) return;
+      st.querySelector('[data-to-buy]').hidden = true; st.querySelector('[data-to-cart]').hidden = false;
+    }
+    // Pasek na dole pokazuje wybrany rozmiar; po zmianie rozmiaru znów można dodać do koszyka
+    form.addEventListener('change', function () {
+      var st = document.querySelector('[data-sticky]'), s = form.querySelector('input[name=size]:checked'); if (!st) return;
+      st.querySelector('[data-sticky-size]').textContent = s ? form.querySelector('.sizes legend').textContent + ': ' + s.value : '';
+      st.querySelector('[data-to-buy]').hidden = false; st.querySelector('[data-to-cart]').hidden = true;
     });
     // Galeria mobilna: aktywna miniatura
     var track = document.querySelector('[data-track]'), thumbs = document.querySelectorAll('[data-thumb]');
     if (track && thumbs.length) {
-      track.addEventListener('scroll', function () { var i = Math.round(track.scrollLeft / track.clientWidth); thumbs.forEach(function (t, k) { t.classList.toggle('on', k === i); }); }, { passive: true });
+      var gc = document.querySelector('[data-gcount]');
+      track.addEventListener('scroll', function () { var i = Math.round(track.scrollLeft / track.clientWidth); thumbs.forEach(function (t, k) { t.classList.toggle('on', k === i); }); if (gc) gc.textContent = String(i + 1); }, { passive: true });
       thumbs.forEach(function (t) { t.addEventListener('click', function (e) { e.preventDefault(); track.scrollTo({ left: track.clientWidth * Number(t.dataset.thumb), behavior: 'smooth' }); }); });
     }
     var gp = document.querySelector('[data-gprev]'), gn = document.querySelector('[data-gnext]');
@@ -353,11 +418,24 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
       var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) tabs.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id); }); }); }, { rootMargin: '-30% 0px -60% 0px' });
       document.querySelectorAll('.dsec').forEach(function (s) { io.observe(s); });
     }
-    // Pasek "kup" na telefonie, gdy formularz zniknie z ekranu
-    var sticky = document.querySelector('[data-sticky]');
+    // Telefon: przycisk „Dodaj do koszyka” zawsze pod kciukiem (stały pasek na dole), znika tylko wtedy,
+    // gdy główny przycisk zakupu jest na ekranie. Bez wybranego rozmiaru przewija do rozmiarów.
+    var sticky = document.querySelector('[data-sticky]'), mainBtn = form.querySelector('button[type=submit]');
     if (sticky && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { sticky.hidden = en[0].isIntersecting || en[0].boundingClientRect.top > 0; }).observe(form);
-      sticky.querySelector('[data-to-buy]').addEventListener('click', function (e) { e.preventDefault(); form.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+      new IntersectionObserver(function (en) { sticky.hidden = en[0].isIntersecting; }).observe(mainBtn);
+      sticky.querySelector('[data-to-buy]').addEventListener('click', function () {
+        if (form.querySelector('input[name=size]:checked')) { form.requestSubmit ? form.requestSubmit() : mainBtn.click(); return; }
+        err.hidden = false; form.querySelector('.sizes').scrollIntoView({ block: 'center', behavior: 'smooth' });
+      });
     }
+    // Telefon: sekcje opisu zwinięte (rozwijane po dotknięciu); link do sekcji (np. „szczegóły”) ją rozwija
+    var mq = window.matchMedia('(max-width: 900px)'), secs = document.querySelectorAll('.dsec');
+    function setOpen(sec, open) { sec.classList.toggle('is-closed', !open); var b = sec.querySelector('.dsec__t'); if (b) b.setAttribute('aria-expanded', String(open)); }
+    function layout() { secs.forEach(function (sec) { setOpen(sec, !mq.matches); }); }
+    layout(); if (mq.addEventListener) mq.addEventListener('change', layout);
+    secs.forEach(function (sec) { var b = sec.querySelector('.dsec__t'); b.addEventListener('click', function () { if (mq.matches) setOpen(sec, sec.classList.contains('is-closed')); }); });
+    function openHash(h) { var sec = h && document.getElementById(h.slice(1)); if (sec && sec.classList.contains('dsec')) setOpen(sec, true); }
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (a) openHash(a.getAttribute('href')); });
+    openHash(location.hash);
   })();
 </script>
