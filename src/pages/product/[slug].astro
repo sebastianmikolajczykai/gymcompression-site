@@ -224,10 +224,10 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
   .pdp { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s-7); align-items: start; padding-top: var(--s-2); }
   .gallery { display: grid; gap: var(--s-3); min-width: 0; }
   .gallery__main { position: relative; }
-  .gallery__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--img); }
+  .gallery__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: #fff var(--white-img); }
   .gallery__track::-webkit-scrollbar { display: none; }
   .gallery__slide { flex: 0 0 100%; margin: 0; aspect-ratio: 1 / 1; scroll-snap-align: start; }
-  .gallery__slide img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .gallery__slide img { width: 100%; height: 100%; object-fit: contain; }
   .gallery__arrow { position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; background: transparent; color: var(--ink); }
   .gallery__arrow svg { width: 26px; height: 26px; }
   .gallery__arrow:hover { color: var(--tape); }
@@ -235,9 +235,9 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
   .gallery__arrow--next { right: .25rem; }
   .gallery__count { display: none; }
   .gallery__thumbs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
-  .gallery__thumbs a { flex: 0 0 5.25rem; aspect-ratio: 4 / 5; background: var(--img); border: 1px solid var(--line-2); }
+  .gallery__thumbs a { flex: 0 0 5.25rem; aspect-ratio: 4 / 5; background: #fff var(--white-img); border: 1px solid var(--line-2); }
   .gallery__thumbs a.on { border-color: var(--ink); }
-  .gallery__thumbs img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+  .gallery__thumbs img { width: 100%; height: 100%; object-fit: contain; }
   .buy { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--hdr-h) + 1rem); padding-left: var(--s-7); border-left: 1px solid var(--line-2); }
   .buy__in { display: grid; gap: var(--s-3); }
   .buy__label { justify-self: start; padding: .25rem .5rem; border: 1px solid var(--ok); color: var(--ok); font: 700 var(--t-xs)/1 var(--f-body); }
