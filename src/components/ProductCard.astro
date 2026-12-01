@@ -5,7 +5,7 @@ import { type Product, href, productPath, pln, imgSrc, srcset, promo, pieces, li
 import { langOf, t, tf, pname } from '../i18n';
 const L = langOf(Astro.url.pathname);
 interface Props { p: Product; eager?: boolean; sizes?: string }
-const { p, eager = false, sizes = '(max-width: 760px) 50vw, (max-width: 1100px) 33vw, 25vw' } = Astro.props;
+const { p, eager = false, sizes = '(max-width: 760px) calc(50vw - 36px), (max-width: 1100px) 33vw, 25vw' } = Astro.props;
 const img = p.images[0];
 const sale = promo(p);
 const n = pieces(p);

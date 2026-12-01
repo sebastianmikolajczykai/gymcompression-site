@@ -31,12 +31,12 @@ const tel = company.phone.replace(/[^\d+]/g, '');
       </div>
     </div>
     <div class="ftr__grid">
-      <div>
-        <h2 class="ftr__h">{t(L, 'Sklep')}</h2>
+      <details class="ftr__col" open data-fcol>
+        <summary><h2 class="ftr__h">{t(L, 'Sklep')}</h2></summary>
         <ul>{shop.map((c) => <li><a href={href(c.path)}>{t(L, c.name)}</a></li>)}</ul>
-      </div>
-      <div>
-        <h2 class="ftr__h">{t(L, 'Zakupy')}</h2>
+      </details>
+      <details class="ftr__col" open data-fcol>
+        <summary><h2 class="ftr__h">{t(L, 'Zakupy')}</h2></summary>
         <ul>
           <li><a href={href('koszyk')}>{t(L, 'Koszyk')}</a></li>
           <li><a href={href('tabela-rozmiarow')}>{t(L, 'Tabela rozmiarów')}</a></li>
@@ -44,16 +44,16 @@ const tel = company.phone.replace(/[^\d+]/g, '');
           <li><a href={href('refund_returns')}>{t(L, 'Zwroty i reklamacje')}</a></li>
           <li><a href={hrefPl('blog')} hreflang={L !== 'pl' ? 'pl' : undefined}>{t(L, 'Blog')}{plOnly}</a></li>
         </ul>
-      </div>
-      <div>
-        <h2 class="ftr__h">{t(L, 'Regulaminy')}</h2>
+      </details>
+      <details class="ftr__col" open data-fcol>
+        <summary><h2 class="ftr__h">{t(L, 'Regulaminy')}</h2></summary>
         <ul>
           <li><a href={href('regulamin')}>{t(L, 'Regulamin')}</a></li>
           <li><a href={href('polityka-prywatnosci')}>{t(L, 'Polityka prywatności')}</a></li>
           <li><a href={href('polityka-cookies')}>{t(L, 'Polityka cookies')}</a></li>
           <li><a href={href('kontakt')}>{t(L, 'Kontakt')}</a></li>
         </ul>
-      </div>
+      </details>
       <div class="ftr__about">
         <h2 class="ftr__h" style="margin:0">{t(L, 'Kontakt')}</h2>
         <ul>
@@ -70,3 +70,12 @@ const tel = company.phone.replace(/[^\d+]/g, '');
     </div>
   </div>
 </footer>
+<script is:inline>
+  // Telefon: kolumny linków w stopce zwinięte (rozwijane po dotknięciu), na komputerze zawsze otwarte.
+  (function () {
+    var cols = document.querySelectorAll('[data-fcol]'); if (!cols.length) return;
+    var mq = window.matchMedia('(max-width: 520px)');
+    function set() { cols.forEach(function (d) { d.open = !mq.matches; }); }
+    set(); if (mq.addEventListener) mq.addEventListener('change', set);
+  })();
+</script>

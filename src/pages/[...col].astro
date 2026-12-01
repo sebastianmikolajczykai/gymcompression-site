@@ -83,10 +83,10 @@ const side = sideParent ? [sideParent, ...collections.filter((x) => x.parent ===
         </ul>
       </nav>
       <div class="plp__main">
-        {c.path.startsWith('zestawy-kompresyjne') && <div style="margin-bottom:var(--s-5)"><SetCompare /></div>}
+        {c.path.startsWith('zestawy-kompresyjne') && <div class="plp__compare"><SetCompare /></div>}
         <h2 class="sr-only">{t(L, 'Produkty w kategorii')}</h2>
         <div class="grid plp__grid" data-grid>
-          {items.map((p, i) => <div data-item data-price={p.price} data-id={p.id} data-line={line(p)} data-kind={kind(p)} data-sizes={p.sizes.join(' ')}><ProductCard p={p} eager={i < 3} sizes="(max-width: 760px) 50vw, (max-width: 1280px) 30vw, 22vw" /></div>)}
+          {items.map((p, i) => <div data-item data-price={p.price} data-id={p.id} data-line={line(p)} data-kind={kind(p)} data-sizes={p.sizes.join(' ')}><ProductCard p={p} eager={i < 3} sizes="(max-width: 760px) calc(50vw - 36px), (max-width: 1280px) 30vw, 22vw" /></div>)}
         </div>
         <p class="empty" data-empty hidden>{t(L, 'Brak produktów w wybranym rozmiarze.')} <button type="button" class="linkbtn" data-reset2>{t(L, 'Wyczyść filtr')}</button></p>
       </div>
@@ -169,7 +169,12 @@ const side = sideParent ? [sideParent, ...collections.filter((x) => x.parent ===
     .fbar__count { grid-column: 1 / -1; margin: 0; }
     .plp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .seo-copy { margin-top: var(--s-7); padding-top: var(--s-6); }
+    /* Telefon: produkty od razu pod filtrami, porównanie zestawów pod siatką */
+    .plp__main { display: flex; flex-direction: column; }
+    .plp__compare { order: 3; margin: var(--s-5) 0 0; }
+    .fbar { padding-bottom: var(--s-3); margin-bottom: var(--s-3); }
   }
+  .plp__compare { margin-bottom: var(--s-5); }
 </style>
 <script is:inline>
   (function () {
