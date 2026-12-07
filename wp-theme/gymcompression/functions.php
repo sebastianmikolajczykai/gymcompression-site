@@ -9,6 +9,12 @@ define( 'GC_VER', '1.0.0' );
 define( 'GC_DIR', get_stylesheet_directory() );
 define( 'GC_URI', get_stylesheet_directory_uri() );
 
+/** Wersja pliku do adresu (data zmiany), żeby przeglądarki i cache brały nową wersję po aktualizacji. */
+function gc_v( $rel ) {
+	$p = GC_DIR . '/' . $rel;
+	return file_exists( $p ) ? GC_VER . '.' . filemtime( $p ) : GC_VER;
+}
+
 require GC_DIR . '/inc/data.php';
 require GC_DIR . '/inc/setup.php';
 require GC_DIR . '/inc/shop.php';
@@ -16,17 +22,17 @@ require GC_DIR . '/inc/shop.php';
 /* ---------- Style, fonty, skrypty ---------- */
 add_action( 'wp_enqueue_scripts', function () {
 	$parent = wp_style_is( 'astra-theme-css', 'registered' ) ? array( 'astra-theme-css' ) : array();
-	wp_enqueue_style( 'gc-base', GC_URI . '/assets/css/gc-base.css', $parent, GC_VER );
-	wp_enqueue_style( 'gc-woo', GC_URI . '/assets/css/gc-woo.css', array( 'gc-base' ), GC_VER );
+	wp_enqueue_style( 'gc-base', GC_URI . '/assets/css/gc-base.css', $parent, gc_v( 'assets/css/gc-base.css' ) );
+	wp_enqueue_style( 'gc-woo', GC_URI . '/assets/css/gc-woo.css', array( 'gc-base' ), gc_v( 'assets/css/gc-woo.css' ) );
 	wp_add_inline_style( 'gc-base', gc_font_faces() );
 	if ( is_front_page() ) {
-		wp_enqueue_style( 'gc-home', GC_URI . '/assets/css/gc-home.css', array( 'gc-base' ), GC_VER );
-		wp_enqueue_script( 'gc-home', GC_URI . '/assets/js/gc-home.js', array(), GC_VER, true );
+		wp_enqueue_style( 'gc-home', GC_URI . '/assets/css/gc-home.css', array( 'gc-base' ), gc_v( 'assets/css/gc-home.css' ) );
+		wp_enqueue_script( 'gc-home', GC_URI . '/assets/js/gc-home.js', array(), gc_v( 'assets/js/gc-home.js' ), true );
 	}
 	if ( is_page( 'tabela-rozmiarow' ) ) {
-		wp_enqueue_style( 'gc-sizes', GC_URI . '/assets/css/gc-sizes.css', array( 'gc-base' ), GC_VER );
+		wp_enqueue_style( 'gc-sizes', GC_URI . '/assets/css/gc-sizes.css', array( 'gc-base' ), gc_v( 'assets/css/gc-sizes.css' ) );
 	}
-	wp_enqueue_script( 'gc', GC_URI . '/assets/js/gc.js', array(), GC_VER, true );
+	wp_enqueue_script( 'gc', GC_URI . '/assets/js/gc.js', array(), gc_v( 'assets/js/gc.js' ), true );
 	wp_localize_script( 'gc', 'gcData', array(
 		'store'  => esc_url_raw( rest_url( 'wc/store/v1/products' ) ),
 		'search' => esc_url_raw( home_url( '/' ) ),
@@ -71,15 +77,22 @@ add_action( 'wp_head', function () {
 }, 1 );
 
 /* ---------- Układ Astry: bez paska bocznego, pełna szerokość, własny nagłówek i stopka ---------- */
-add_filter( 'astra_page_layout', fn() => 'no-sidebar' );
+// Listy produktów: filtry WooCommerce w lewej kolumnie (na telefonie przycisk „Filtry”); reszta bez paska bocznego.
+function gc_is_archive() {
+	return function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() || ( is_search() && 'product' === get_query_var( 'post_type' ) ) );
+}
+add_filter( 'astra_page_layout', fn() => gc_is_archive() ? 'left-sidebar' : 'no-sidebar', 99 );
 add_filter( 'astra_get_content_layout', fn() => 'plain-container' );
 add_filter( 'astra_the_title_enabled', function ( $on ) {
-	return ( is_front_page() || is_page( 'tabela-rozmiarow' ) ) ? false : $on;
+	return ( is_front_page() || is_page( 'tabela-rozmiarow' ) || ( function_exists( 'is_product' ) && is_product() ) ) ? false : $on;
 } );
 add_filter( 'body_class', function ( $c ) {
 	$c[] = 'gc';
 	if ( is_front_page() ) {
 		$c[] = 'gc-front';
+	}
+	if ( gc_is_archive() ) {
+		$c[] = 'gc-archive';
 	}
 	return $c;
 } );

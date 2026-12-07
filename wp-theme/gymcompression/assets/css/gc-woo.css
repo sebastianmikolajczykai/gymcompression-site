@@ -48,7 +48,7 @@
 .gc.single-product div.product { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s-7); align-items: start; }
 .gc.single-product div.product > * { grid-column: 1 / -1; }
 .gc.single-product div.product > .woocommerce-product-gallery, .gc.single-product div.product > .wpgs, .gc.single-product div.product > .images { grid-column: 1; width: 100% !important; float: none !important; margin: 0 !important; }
-.gc.single-product div.product > .summary { grid-column: 2; width: 100% !important; float: none !important; margin: 0 !important; position: sticky; top: calc(var(--hdr-h) + 1rem); }
+.gc.single-product div.product > .summary { grid-column: 2; width: 100% !important; float: none !important; margin: 0 !important; }
 @media (max-width: 921px) {
   .gc.single-product div.product { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
   .gc.single-product div.product > .woocommerce-product-gallery, .gc.single-product div.product > .wpgs, .gc.single-product div.product > .images, .gc.single-product div.product > .summary { grid-column: 1; position: static; }
