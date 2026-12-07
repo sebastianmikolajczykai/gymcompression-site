@@ -103,7 +103,7 @@ $gc_new_url = add_query_arg( 'orderby', 'date', gc_shop_url() );
 </nav>
 <?php endif; ?>
 
-<section class="wrap tiles" aria-label="Kategorie">
+<section class="wrap tiles" aria-label="Kategorie" style="--n:<?php echo (int) count( $gc_tiles ); ?>">
 	<?php foreach ( $gc_tiles as $t ) : ?>
 		<a class="tile" href="<?php echo esc_url( $t['url'] ); ?>"><img src="<?php echo esc_url( $t['img'] ); ?>" width="960" height="1200" alt="" loading="lazy" decoding="async"<?php echo ! empty( $t['pos'] ) ? ' style="object-position:' . esc_attr( $t['pos'] ) . '"' : ''; ?>><span class="tile__label"><?php echo esc_html( $t['label'] ); ?></span></a>
 	<?php endforeach; ?>

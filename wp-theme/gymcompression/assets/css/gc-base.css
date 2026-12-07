@@ -390,10 +390,13 @@ body.gc { display: block; }
 .gc.gc-front #primary { margin: 0; }
 .gc.gc-front .ast-container { max-width: none; padding: 0; }
 .gc .entry-title, .gc .page-title, .gc .woocommerce-products-header__title { font: 600 var(--t-2xl)/1.12 var(--f-display); color: var(--ink); letter-spacing: .01em; }
-.gc h1, .gc h2, .gc h3, .gc h4 { color: var(--ink); font-family: var(--f-display); }
+:where(.gc) :where(h1, h2, h3, h4) { color: inherit; font-family: var(--f-display); }
+.gc .site-content { color: var(--ink); }
+.gc .slide__title, .gc .ftr__band h2, .gc .ftr h2 { color: #fff; }
 .gc, .gc button, .gc input, .gc select, .gc textarea { font-family: var(--f-body); }
-.gc a { color: inherit; }
-.gc a:hover { color: var(--tape); }
+:where(.gc) a { color: inherit; }
+:where(.gc) a:hover { color: var(--tape); }
+.gc .card__name a:hover { color: var(--ink); }
 .gc .entry-content a { color: var(--ink); text-decoration: underline; }
 .gc .entry-content a:hover { color: var(--tape); }
 .gc input[type=text], .gc input[type=email], .gc input[type=tel], .gc input[type=password], .gc input[type=search], .gc input[type=number], .gc select, .gc textarea { border-radius: 0; border-color: var(--line); }
