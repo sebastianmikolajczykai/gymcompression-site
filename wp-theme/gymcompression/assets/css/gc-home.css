@@ -1,0 +1,126 @@
+  /* Baner: ciemne tło, tekst z lewej, zdjęcie z prawej; na telefonie zdjęcie pod tekstem na całą szerokość.
+     Karuzela wzorem dużych sklepów: przesuwa się sama co 5 s w kółko, płynne przejście, wskaźniki z paskiem postępu,
+     przesuwanie palcem, pauza. Przy prefers-reduced-motion nie przewija się sama i bez animacji. */
+  .hero { position: relative; background: #181516; color: #fff; --dur: 5000ms; }
+  .hero__viewport { overflow: hidden; touch-action: pan-y; }
+  .hero__track { display: flex; transition: transform .8s cubic-bezier(.65, 0, .35, 1); will-change: transform; }
+  .hero__track.is-dragging, .hero__track.no-anim { transition: none; }
+  .slide { position: relative; flex: 0 0 100%; height: clamp(24rem, 41.6vw, 36rem); overflow: hidden; user-select: none; -webkit-user-select: none; }
+  /* Komputer: rozmyte tło (scripts/hero/make-hero.py) + cały pionowy kadr zdjęcia na pełną wysokość banera,
+     dzięki czemu przy żadnej szerokości ekranu nie ucina głów. */
+  .slide__img { position: absolute; z-index: 1; top: 0; left: 68%; height: 100%; width: auto; max-width: none; translate: -50% 0; object-fit: contain;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+  @media (min-width: 761px) {
+    .slide::before { content: ""; position: absolute; inset: 0; background: #181516 var(--bg) center / cover no-repeat; }
+    .slide::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, rgb(24 21 22 / .92) 0, rgb(24 21 22 / .7) 30%, rgb(24 21 22 / 0) 55%); }
+  }
+  .slide__in { position: relative; z-index: 2; height: 100%; display: flex; align-items: center; }
+  .slide__copy { display: grid; gap: var(--s-5); justify-items: start; max-width: 34rem; }
+  .slide__eyebrow { display: flex; align-items: center; gap: 1rem; font: 700 var(--t-sm)/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; }
+  .slide__eyebrow::before { content: ""; width: 2.25rem; height: 3px; background: var(--tape); }
+  .slide__title { font: 700 var(--t-3xl)/.98 var(--f-display); text-transform: uppercase; letter-spacing: .005em; color: #fff; }
+  /* Efekty: tekst wjeżdża od dołu, zdjęcie lekko się przybliża na aktywnym slajdzie */
+  .hero.js .slide__copy > * { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .hero.js .slide.is-active .slide__copy > * { opacity: 1; transform: none; }
+  .hero.js .slide.is-active .slide__eyebrow { transition-delay: .3s; }
+  .hero.js .slide.is-active .slide__title { transition-delay: .42s; }
+  .hero.js .slide.is-active .btn-pill { transition-delay: .54s; }
+  .hero.js .slide__img { scale: 1.06; transition: scale 1.2s ease; }
+  .hero.js .slide.is-active .slide__img { scale: 1; transition: scale 7s cubic-bezier(.2, .6, .3, 1); }
+  .hero__ctrl { position: absolute; z-index: 5; left: 0; right: 0; bottom: 1.1rem; display: flex; justify-content: center; pointer-events: none; }
+  .hero__dots { display: flex; gap: .5rem; pointer-events: auto; }
+  .hero__dots button { position: relative; width: 2rem; height: 3px; padding: 0; border: 0; border-radius: 2px; background: rgb(255 255 255 / .4); overflow: visible; }
+  .hero__dots button::before { content: ""; position: absolute; left: -4px; right: -4px; top: -14px; bottom: -14px; }
+  .hero__dots span { position: absolute; inset: 0; border-radius: inherit; background: #fff; transform: scaleX(0); transform-origin: left; }
+  .hero__dots [aria-current] span { transform: scaleX(1); }
+  .hero.is-playing .hero__dots [aria-current] span { animation: hero-fill var(--dur) linear both; }
+  @keyframes hero-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .hero__pause { position: absolute; right: max(1rem, calc((100vw - var(--wrap)) / 2 + 1rem)); bottom: -.9rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / .18); color: #fff; pointer-events: auto; }
+  .hero__pause svg { width: 16px; height: 16px; }
+  /* Strzałki: ręczne przejście do poprzedniego i następnego slajdu (restartuje odliczanie) */
+  .hero__arrow { position: absolute; z-index: 6; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .16); color: #fff; cursor: pointer; transition: background .2s, color .2s; }
+  .hero__arrow svg { width: 22px; height: 22px; }
+  @media (hover: hover) { .hero__arrow:hover { background: #fff; color: var(--ink); } }
+  .hero__arrow:focus-visible { background: #fff; color: var(--ink); }
+  .hero__arrow--prev { left: 1rem; }
+  .hero__arrow--next { right: 1rem; }
+  @media (min-width: 761px) { .slide__in { padding-left: max(var(--gutter-l), calc(5.25rem - max(0px, (100vw - var(--wrap)) / 2))); } }
+  .hero__pause .i-play, .hero__pause[aria-pressed="true"] .i-pause { display: none; }
+  .hero__pause[aria-pressed="true"] .i-play { display: block; }
+  @media (max-width: 760px) {
+    .slide { height: auto; aspect-ratio: 1 / 1; max-height: 68vh; }
+    /* Telefon: kadr przyklejony do góry zdjęcia, więc ucinany jest tylko dół (nogi), nigdy głowa */
+    .slide__img { inset: 0; left: 0; width: 100%; height: 100%; translate: none; object-fit: cover; object-position: center top; -webkit-mask-image: none; mask-image: none; }
+    .slide::after { content: ""; position: absolute; z-index: 1; inset: 35% 0 0 0; background: linear-gradient(180deg, rgb(29 26 27 / 0), rgb(29 26 27 / .92) 70%); }
+    .slide__in { align-items: end; padding-bottom: 4rem; }
+    .slide__copy { gap: var(--s-4); }
+    .slide__title { font-size: clamp(2rem, 9vw, 2.6rem); }
+    .hero__ctrl { bottom: 1.6rem; }
+    .hero__pause { bottom: -1.35rem; right: .5rem; width: 2.75rem; height: 2.75rem; background: transparent; }
+    /* Telefon: strzałki w dolnym pasku po obu stronach wskaźników */
+    .hero__arrow { top: auto; bottom: .25rem; translate: none; width: 2.75rem; height: 2.75rem; background: transparent; }
+    .hero__arrow svg { width: 20px; height: 20px; }
+    .hero__arrow--prev { left: calc(50% - 4.75rem - 3.4rem); }
+    .hero__arrow--next { right: calc(50% - 4.75rem - 3.4rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__track, .hero.js .slide__copy > *, .hero.js .slide__img { transition: none !important; }
+    .hero.js .slide__img { scale: 1; }
+  }
+
+  /* Pasek zestawów (w miejscu pasa z logotypami marek) */
+  .sets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-4); padding-block: var(--s-7) var(--s-5); }
+  .sets a { display: grid; justify-items: center; gap: .3rem; padding: var(--s-3) var(--s-2); text-decoration: none; color: var(--ink); text-align: center; }
+  .sets strong { font: 700 clamp(1.9rem, 1.3rem + 1.6vw, 2.75rem)/1 var(--f-display); letter-spacing: .01em; }
+  .sets .sets__sp { text-transform: uppercase; letter-spacing: .06em; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); line-height: 1.375; }
+  .sets span { font-size: var(--t-sm); color: var(--muted); }
+  .sets a:hover strong { color: var(--tape); }
+  @media (max-width: 760px) { .sets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); padding-block: var(--s-5) var(--s-3); } }
+
+  /* Kafelki kategorii: zdjęcie, podpis wersalikami z czerwoną kreską */
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); padding-top: var(--s-6); }
+  .tile { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #1d1a1b; text-decoration: none; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .tile::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / .62)); }
+  .tile:hover img { transform: scale(1.05); }
+  .tile__label { position: absolute; left: 1.25rem; bottom: 1.35rem; z-index: 1; display: grid; gap: .55rem; font: 700 clamp(1.3rem, 1rem + 1vw, 1.875rem)/1 var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+  .tile__label::after { content: ""; width: 1.6rem; height: 3px; background: var(--tape); }
+  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); padding-top: var(--s-4); } .tile__label { left: .9rem; bottom: 1rem; } }
+
+  .fit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: start; }
+  .fit > * { min-width: 0; }
+  .fit__copy { display: grid; gap: var(--s-4); }
+  .fit__copy > p:not(.eyebrow) { color: var(--graphite); max-width: 52ch; }
+  .fit__table { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); padding: var(--s-5); background: var(--paper); border: 1px solid var(--line); min-width: 0; }
+  @media (max-width: 900px) { .fit { grid-template-columns: 1fr; gap: var(--s-6); } }
+
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+  .post { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); text-decoration: none; background: var(--paper); }
+  .post img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  .post__body { display: grid; gap: .5rem; align-content: start; padding: var(--s-4) var(--s-4) var(--s-5); }
+  .post__date { font-size: var(--t-xs); color: var(--muted); }
+  .post h3 { font-size: 1.25rem; }
+  .post__more { font-size: var(--t-sm); text-decoration: underline; text-underline-offset: 4px; }
+  .post:hover h3 { color: var(--tape); }
+  @media (max-width: 860px) { .posts { grid-template-columns: 1fr; } }
+
+  .about__in { display: grid; gap: var(--s-4); max-width: 72rem; }
+  .about h1 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.125rem); }
+  .about p { color: var(--graphite); max-width: 90ch; }
+  .about__h { font-size: 1.375rem; margin-top: var(--s-3); }
+  .about__list { margin: 0; padding-left: 1.2em; display: grid; gap: .4rem; color: var(--graphite); }
+  .about__list strong { color: var(--ink); }
+  /* Telefon: krótsza strona główna. Karuzela Spartan (Spartan jest w banerze i w pasku zestawów), blog,
+     tabela pod kalkulatorem i dłuższy opis znikają; wszystko dalej jest pod linkami i w menu. */
+  @media (max-width: 760px) {
+    .m-hide { display: none !important; }
+    .fit__table { padding: 0; border: 0; background: none; }
+    .fit__table > [data-sf-panel] { display: none !important; }
+    .section--chalk { margin-top: var(--s-6); }
+    .sets a { min-height: 4.25rem; align-content: center; }
+  }
+/* WordPress: karuzele produktów na stronie głównej (lista li z content-product.php) */
+.gc-front .rail__track { margin: 0; padding: 0; list-style: none; }
+.gc-front .rail__track > li { margin: 0; }
+.gc-front .home-main { display: block; }
+.fit__cta { display: flex; flex-wrap: wrap; gap: var(--s-3); }

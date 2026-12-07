@@ -1,0 +1,156 @@
+<?php
+/**
+ * Strona główna nowej strony: baner (karuzela), pasek zestawów, kafelki kategorii, karuzele produktów, dobór rozmiaru, opis.
+ * Zdjęcia banera z biblioteki mediów sklepu (wp-content/uploads) albo z motywu (assets/img).
+ */
+defined( 'ABSPATH' ) || exit;
+get_header();
+
+$gc_up  = content_url( 'uploads/' );
+$gc_img = GC_URI . '/assets/img/';
+
+$gc_slides = array(
+	array( 'img' => $gc_up . '2026/03/spartan-black-and-white-rashguard-dlugi-rekaw3.webp', 'bg' => 'zestawy', 'eyebrow' => 'Zestawy od 2w1 do 7w1', 'title' => 'Cały strój treningowy w jednym zestawie', 'cta' => 'Zobacz zestawy', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
+	array( 'img' => $gc_up . '2025/11/gymcompression-zestaw-meski-5w1-obsidian-black-koszulka-2.webp', 'bg' => 'spartan', 'eyebrow' => 'Edycja Spartan', 'title' => 'Kompresja na ciężki trening', 'cta' => 'Zobacz Spartan', 'url' => gc_search_url( 'Spartan' ) ),
+	array( 'img' => $gc_up . '2026/04/spartan-blue-and-black-koszulka2.webp', 'bg' => 'sporty-walki', 'eyebrow' => 'Sporty walki i MMA', 'title' => 'Rashguardy na sparing i trening', 'cta' => 'Zobacz rashguardy', 'url' => gc_cat_url( 'rashguardy-dlugi-rekaw' ) ),
+	array( 'img' => $gc_img . 'damskie-slajd.webp', 'bg' => 'damskie', 'eyebrow' => 'Damskie', 'title' => 'Kompresja dla kobiet', 'cta' => 'Zobacz damskie', 'url' => gc_cat_url( 'odziez-damska' ) ),
+);
+$gc_slides = array_values( array_filter( $gc_slides, fn( $s ) => $s['url'] ) );
+
+$gc_tiles = array(
+	array( 'img' => $gc_up . '2026/04/spartan-black-and-blue-rashguard-2.webp', 'label' => 'Męskie', 'url' => gc_cat_url( 'odziez-meska' ) ),
+	array( 'img' => $gc_img . 'damskie-kafelek.webp', 'pos' => 'center top', 'label' => 'Damskie', 'url' => gc_cat_url( 'odziez-damska' ) ),
+	array( 'img' => $gc_img . 'dzieciece-kafelek.webp', 'label' => 'Dziecięce', 'url' => gc_kids_url() ),
+	array( 'img' => $gc_up . '2026/04/spartan-zestaw-meski-5w1-black-and-grey.webp', 'label' => 'Zestawy', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
+);
+$gc_tiles = array_values( array_filter( $gc_tiles, fn( $t ) => $t['url'] ) );
+
+/** Najniższa cena w kategorii (do paska zestawów). */
+$gc_from = function ( $slug ) {
+	$ids = wc_get_products( array( 'category' => array( $slug ), 'status' => 'publish', 'limit' => -1, 'return' => 'ids' ) );
+	$min = null;
+	foreach ( $ids as $id ) {
+		$p = wc_get_product( $id );
+		if ( ! $p ) {
+			continue;
+		}
+		$v   = (float) wc_get_price_to_display( $p );
+		$min = null === $min ? $v : min( $min, $v );
+	}
+	return $min;
+};
+$gc_sets = array();
+foreach ( array( '2w1', '3w1', '4w1', '5w1', '7w1' ) as $n ) {
+	$u = gc_cat_url( 'zestawy-kompresyjne-meskie-' . $n );
+	if ( ! $u ) {
+		continue;
+	}
+	$gc_sets[] = array( 'n' => $n, 'url' => $u, 'from' => $gc_from( 'zestawy-kompresyjne-meskie-' . $n ) );
+}
+
+/** Karuzela produktów. */
+$gc_rail = function ( $args, $label ) {
+	$q = wc_get_products( array_merge( array( 'status' => 'publish', 'limit' => 12, 'stock_status' => 'instock', 'orderby' => 'date', 'order' => 'DESC', 'visibility' => 'catalog' ), $args ) );
+	if ( ! $q ) {
+		return;
+	}
+	echo '<div class="rail" data-rail>';
+	echo '<button class="rail__btn rail__btn--prev" type="button" aria-label="Poprzednie produkty" disabled>' . gc_icon( 'prev' ) . '</button>'; // phpcs:ignore
+	echo '<ul class="rail__track" aria-label="' . esc_attr( $label ) . '">';
+	foreach ( $q as $p ) {
+		$GLOBALS['product'] = $p; // phpcs:ignore
+		wc_get_template_part( 'content', 'product' );
+	}
+	echo '</ul>';
+	echo '<button class="rail__btn rail__btn--next" type="button" aria-label="Następne produkty">' . gc_icon( 'next' ) . '</button>'; // phpcs:ignore
+	echo '</div>';
+	wp_reset_postdata();
+};
+$gc_new_url = add_query_arg( 'orderby', 'date', gc_shop_url() );
+?>
+<div id="primary" class="content-area home-main">
+<section class="hero" aria-roledescription="carousel" aria-label="Polecane kategorie" data-hero>
+	<div class="hero__viewport">
+		<div class="hero__track" id="hero-track" data-hero-track aria-live="off">
+			<?php foreach ( $gc_slides as $i => $s ) : ?>
+				<div class="slide<?php echo 0 === $i ? ' is-active' : ''; ?>" role="group" aria-roledescription="slide" aria-label="<?php echo (int) ( $i + 1 ) . ' / ' . count( $gc_slides ); ?>" id="slide-<?php echo (int) $i; ?>" style="--bg:url(<?php echo esc_url( $gc_img . $s['bg'] . '-bg.webp' ); ?>)" data-slide>
+					<img class="slide__img" src="<?php echo esc_url( $s['img'] ); ?>" width="1440" height="1800" alt="" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>"<?php echo 0 === $i ? ' fetchpriority="high"' : ''; ?> decoding="async" draggable="false">
+					<div class="wrap slide__in">
+						<div class="slide__copy">
+							<p class="slide__eyebrow"><?php echo esc_html( $s['eyebrow'] ); ?></p>
+							<h2 class="slide__title"><?php echo esc_html( $s['title'] ); ?></h2>
+							<a class="btn-pill" href="<?php echo esc_url( $s['url'] ); ?>"<?php echo 0 === $i ? '' : ' tabindex="-1"'; ?> draggable="false"><?php echo esc_html( $s['cta'] ); ?></a>
+						</div>
+					</div>
+				</div>
+			<?php endforeach; ?>
+		</div>
+	</div>
+	<button class="hero__arrow hero__arrow--prev" type="button" aria-label="Poprzedni slajd" aria-controls="hero-track" data-prev><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+	<button class="hero__arrow hero__arrow--next" type="button" aria-label="Następny slajd" aria-controls="hero-track" data-next><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+	<div class="hero__ctrl">
+		<div class="hero__dots"><?php foreach ( $gc_slides as $i => $s ) : ?><button type="button" aria-label="Slajd <?php echo (int) ( $i + 1 ); ?>" aria-controls="slide-<?php echo (int) $i; ?>"<?php echo 0 === $i ? ' aria-current="true"' : ''; ?> data-dot="<?php echo (int) $i; ?>"><span></span></button><?php endforeach; ?></div>
+		<button class="hero__pause" type="button" aria-label="Zatrzymaj przewijanie" aria-pressed="false" data-pause data-l-pause="Zatrzymaj przewijanie" data-l-play="Wznów przewijanie"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="6" width="3" height="12"/><rect x="14" y="6" width="3" height="12"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+	</div>
+</section>
+
+<?php if ( $gc_sets ) : ?>
+<nav class="wrap sets" aria-label="Zestawy kompresyjne">
+	<?php foreach ( $gc_sets as $s ) : ?>
+		<a href="<?php echo esc_url( $s['url'] ); ?>"><strong><?php echo esc_html( $s['n'] ); ?></strong><span><?php echo null !== $s['from'] ? 'od ' . esc_html( wp_strip_all_tags( wc_price( $s['from'] ) ) ) : 'Zobacz'; ?></span></a>
+	<?php endforeach; ?>
+	<a href="<?php echo esc_url( gc_search_url( 'Spartan' ) ); ?>"><strong class="sets__sp">Spartan</strong><span>Edycja Spartan</span></a>
+</nav>
+<?php endif; ?>
+
+<section class="wrap tiles" aria-label="Kategorie">
+	<?php foreach ( $gc_tiles as $t ) : ?>
+		<a class="tile" href="<?php echo esc_url( $t['url'] ); ?>"><img src="<?php echo esc_url( $t['img'] ); ?>" width="960" height="1200" alt="" loading="lazy" decoding="async"<?php echo ! empty( $t['pos'] ) ? ' style="object-position:' . esc_attr( $t['pos'] ) . '"' : ''; ?>><span class="tile__label"><?php echo esc_html( $t['label'] ); ?></span></a>
+	<?php endforeach; ?>
+</section>
+
+<section class="section" aria-labelledby="new-h">
+	<div class="wrap">
+		<div class="section__head"><h2 id="new-h">Nowości</h2><a class="link-u" href="<?php echo esc_url( $gc_new_url ); ?>">Zobacz wszystko</a></div>
+		<?php $gc_rail( array(), 'Nowości' ); ?>
+	</div>
+</section>
+
+<section class="section" aria-labelledby="sets-h">
+	<div class="wrap">
+		<div class="section__head"><h2 id="sets-h">Zestawy kompresyjne</h2><a class="link-u" href="<?php echo esc_url( gc_cat_url( 'zestawy-kompresyjne-meskie' ) ); ?>">Zobacz wszystko</a></div>
+		<?php $gc_rail( array( 'category' => array( 'zestawy-kompresyjne-meskie' ) ), 'Zestawy kompresyjne' ); ?>
+	</div>
+</section>
+
+<section class="section section--chalk" id="rozmiar" aria-labelledby="size-h">
+	<div class="wrap">
+		<div class="fit__copy" style="max-width:52rem">
+			<p class="eyebrow">Dobór rozmiaru</p>
+			<h2 id="size-h">Kompresja działa, gdy rozmiar się zgadza</h2>
+			<p>Za luźna odzież nie wspiera mięśni, za ciasna ogranicza ruch. Sprawdź tabelę rozmiarów i dobierz rozmiar po wzroście i wadze.</p>
+			<div class="fit__cta">
+				<?php if ( gc_page_url( 'tabela-rozmiarow' ) ) : ?><a class="btn" href="<?php echo esc_url( gc_page_url( 'tabela-rozmiarow' ) ); ?>">Tabela rozmiarów</a><?php endif; ?>
+				<a class="btn btn--ghost" href="https://wa.me/<?php echo esc_attr( preg_replace( '/\D/', '', gc_company()['phone'] ) ); ?>" rel="noopener">Zapytaj na WhatsApp</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="section about" aria-labelledby="about-h">
+	<div class="wrap about__in">
+		<h1 id="about-h">Odzież kompresyjna na&nbsp;każdy trening</h1>
+		<p>Zestawy od 2 do 7 elementów, rashguardy, legginsy i bluzy. Termoaktywny, szybkoschnący materiał i krój, który trzyma mięśnie tam, gdzie trzeba.</p>
+		<p class="m-hide">Każdy zestaw to komplet elementów, które nosisz razem lub osobno. Więcej elementów to więcej konfiguracji na chłodne i ciepłe dni.</p>
+		<h2 class="about__h m-hide">Jak to działa</h2>
+		<ul class="about__list m-hide">
+			<li><strong>Termoaktywność</strong>: odprowadzanie potu, sucha skóra i komfort podczas wysiłku</li>
+			<li><strong>Kompresja</strong>: wsparcie i stabilizacja mięśni w trakcie treningu</li>
+			<li><strong>Elastyczność</strong>: dopasowanie do sylwetki i pełna swoboda ruchu</li>
+			<li><strong>Zestaw</strong>: jeden komplet na różne warunki i dyscypliny</li>
+		</ul>
+	</div>
+</section>
+</div>
+<?php
+get_footer();
