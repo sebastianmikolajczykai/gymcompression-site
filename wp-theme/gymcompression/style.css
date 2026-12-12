@@ -1,0 +1,12 @@
+/*
+Theme Name: Gym Compression
+Theme URI: https://gymcompression.pl/
+Description: Motyw potomny Astry z wyglądem nowej strony Gym Compression (prototyp 2026). Nagłówek, stopka, karty produktów, strona główna i style WooCommerce. Działa na obecnym WooCommerce bez zmiany adresów produktów i kategorii.
+Author: Sebastian Mikołajczyk
+Template: astra
+Version: 1.0.0
+Requires at least: 6.5
+Requires PHP: 8.1
+Text Domain: gymcompression
+*/
+/* Style są w assets/css (gc-base.css i gc-woo.css). */
