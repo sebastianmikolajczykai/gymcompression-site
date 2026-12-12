@@ -75,17 +75,33 @@
   .sets .sets__sp { text-transform: uppercase; letter-spacing: .06em; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); line-height: 1.375; }
   .sets span { font-size: var(--t-sm); color: var(--muted); }
   .sets a:hover strong { color: var(--tape); }
-  @media (max-width: 760px) { .sets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); padding-block: var(--s-5) var(--s-3); } }
+  @media (max-width: 760px) { .sets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); padding-block: var(--s-5) var(--s-3); } .sets .sets__sp { letter-spacing: .02em; font-size: 1.3rem; } }
 
   /* Kafelki kategorii: zdjęcie, podpis wersalikami z czerwoną kreską */
-  .tiles { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: var(--s-4); padding-top: var(--s-6); }
-  .tile { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: #1d1a1b; text-decoration: none; }
-  .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .tile::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / .62)); }
-  .tile:hover img { transform: scale(1.05); }
-  .tile__label { position: absolute; left: 1.25rem; bottom: 1.35rem; z-index: 1; display: grid; gap: .55rem; font: 700 clamp(1.3rem, 1rem + 1vw, 1.875rem)/1 var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
-  .tile__label::after { content: ""; width: 1.6rem; height: 3px; background: var(--tape); }
-  @media (max-width: 760px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); padding-top: var(--s-4); } .tile__label { left: .9rem; bottom: 1rem; } }
+  /* Kategorie według zastosowania wzorem sport2000: duże zdjęcia 4:5 z podpisem na dole, 5 w rzędzie na komputerze,
+     jeden rząd przewijany strzałkami (5 widocznych) albo palcem na telefonie (2 i kawałek trzeciego) */
+  .uses-wrap { padding-top: var(--s-5); }
+  .uses.rail__track { grid-auto-columns: calc((100% - 4 * var(--s-3)) / 5); gap: var(--s-3); }
+  .uses-rail .rail__btn { top: calc(50% - 1.5rem); }
+  @media (max-width: 1100px) { .uses.rail__track { grid-auto-columns: calc((100% - 3 * var(--s-3)) / 4); } }
+  .use { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #1d1a1b; text-decoration: none; border-radius: 4px; }
+  .use img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .use::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / .7)); }
+  .use:hover img { transform: scale(1.05); }
+  .use__label { position: absolute; left: 1rem; right: .6rem; bottom: 1rem; z-index: 1; display: grid; gap: .45rem; font: 700 clamp(1rem, .7rem + .8vw, 1.5rem)/1.05 var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+  .use__label::after { content: ""; width: 1.4rem; height: 3px; background: var(--tape); }
+  .groups { display: flex; flex-wrap: wrap; gap: var(--s-2); padding-block: var(--s-4) var(--s-5); }
+  .groups a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; font-size: var(--t-sm); line-height: 1; color: var(--ink); text-decoration: none; background: #fff; }
+  .groups a:hover { border-color: var(--ink); }
+  @media (max-width: 760px) {
+    .uses-wrap { padding-top: var(--s-3); }
+    .uses.rail__track { grid-auto-columns: 42%; gap: var(--s-2); }
+    .use__label { left: .6rem; right: .4rem; bottom: .65rem; gap: .3rem; font-size: clamp(.85rem, 3.6vw, 1.05rem); }
+    .use__label::after { width: 1rem; height: 2px; }
+    .groups { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: var(--s-3); }
+    .groups::-webkit-scrollbar { display: none; }
+    .groups a { flex: 0 0 auto; padding: 0 .95rem; }
+  }
 
   .fit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: start; }
   .fit > * { min-width: 0; }

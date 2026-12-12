@@ -10,7 +10,7 @@ from PIL import Image
 
 SRC = sys.argv[1].rstrip('/') + '/'
 # (plik źródłowy, nazwa, położenie kadru 4:5 w pionie: 0 = od góry, 1 = od dołu)
-TILES = [
+TILES_DAWNE = [  # nieużywane od 11.12.2026
   ('19035600683-15-055113be42.jpg', 'bieganie', .55),
   ('17897867169-12-8caf262348.jpg', 'rower', .5),
   ('19134039793-06-2e2ebedb45.jpg', 'outdoor', .4),
@@ -32,17 +32,7 @@ def crop45(im, pos):
   top = round((h - ch) * pos)
   return im.crop((0, top, w, top + ch))
 
-for f, name, pos in TILES:
-  im = crop45(Image.open(SRC + f).convert('RGB'), pos)
-  for w in (320, 640):
-    im.resize((w, round(w * 5 / 4)), Image.LANCZOS).save(f'public/img/uz/{name}-{w}.webp', quality=72, method=6)
-  print('kafelek', name)
-
-# Dzieci: zdjęcie już jest w katalogu (zestaw 5w1 Spartan dziecięcy, zdjęcie 8 z aukcji 19165334655)
-kid = crop45(Image.open('public/img/p/allegro-5w1-spartan-dzieciecy-8-1440.webp').convert('RGB'), .2)
-for w in (320, 640):
-  kid.resize((w, round(w * 5 / 4)), Image.LANCZOS).save(f'public/img/uz/dzieci-{w}.webp', quality=72, method=6)
-print('kafelek dzieci')
+# Kafelki od 11.12.2026 robi make-category-images.py (nowe zdjęcia wybrane przez Sebastiana). Tu zostają banery.
 
 for f, name, pos in HERO:
   im = crop45(Image.open(SRC + f).convert('RGB'), pos)

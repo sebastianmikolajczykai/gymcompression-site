@@ -52,16 +52,21 @@ const slides = [
   { img: IMG('hero-sporty-walki-hq'), hq: true, wide: 'sporty-walki', mpos: 'center 45%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
   { img: IMG('hero-damski-zestaw-caly'), wide: 'damskie', mpos: 'center 30%', eyebrow: 'Damskie', title: 'Kompresja dla kobiet', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
 ];
-// Na górze strony: kategorie według zastosowania (Daniel 7.12.2026, wzór sport2000). Każda prowadzi do wszystkich zestawów,
-// Dzieci do odzieży dziecięcej. Fitness i siłownia to jedna kategoria (Sebastian). Sporty walki bez osobnego kafelka.
-// Zdjęcia: public/img/uz/<img>-320/640.webp (scripts/zastosowania/make-images.py). Opisy zastosowań dojdą po liście od Daniela.
+// Na górze strony: kategorie według zastosowania (Daniel 7.12.2026, układ wzorem sport2000: duże zdjęcia z podpisem na dole).
+// 11.12.2026: 10 kategorii i zdjęcia wybrane przez Sebastiana (makieta zdjecia-kategorii-2026-12-11, wersja 6).
+// Dziecko na końcu (Sebastian). Fitness i siłownia to jedna kategoria. Zestawy dla zastosowań sportowych, joga do damskich.
+// Zdjęcia: public/img/uz/<img>-320/640.webp (scripts/zastosowania/make-category-images.py), źródła w scripts/zastosowania/ZRODLA.md.
 const uses: { img: string; label: string; path: string }[] = [
-  { img: 'dzieci', label: 'Dla dzieci', path: 'odziez-kompresyjna-dziecieca' },
   { img: 'bieganie', label: 'Bieganie', path: 'zestawy-kompresyjne' },
   { img: 'rower', label: 'Rower', path: 'zestawy-kompresyjne' },
-  { img: 'outdoor', label: 'Outdoor', path: 'zestawy-kompresyjne' },
+  { img: 'outdoor', label: 'Outdoor i góry', path: 'zestawy-kompresyjne' },
   { img: 'fitness', label: 'Fitness i siłownia', path: 'zestawy-kompresyjne' },
-  { img: 'trening', label: 'Trening', path: 'zestawy-kompresyjne' },
+  { img: 'trening', label: 'Trening funkcjonalny', path: 'zestawy-kompresyjne' },
+  { img: 'walki', label: 'Sporty walki', path: 'rashguardy' },
+  { img: 'pilka', label: 'Piłka nożna', path: 'zestawy-kompresyjne' },
+  { img: 'zima', label: 'Sporty zimowe', path: 'zestawy-kompresyjne' },
+  { img: 'joga', label: 'Joga i stretching', path: 'odziez-kompresyjna-damska' },
+  { img: 'dzieci', label: 'Dla dzieci', path: 'odziez-kompresyjna-dziecieca' },
 ];
 // Pod nimi podział uzupełniający: płeć i zestawy (dawne duże kafelki zamienione na lekki pasek).
 const groups = [
@@ -85,14 +90,20 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     itemListLd(newest.map((p) => ({ url: abs(lp(L, productPath(p))), name: pname(L, p.name) }))),
   ]}
 >
-  <nav class="wrap uses" aria-label={t(L, 'Wybierz według sportu')}>
-    {uses.map((u, i) => (
-      <a class="use" href={href(u.path)}>
-        <img src={`/img/uz/${u.img}-320.webp`} srcset={`/img/uz/${u.img}-320.webp 320w, /img/uz/${u.img}-640.webp 640w`} sizes="(max-width: 760px) 31vw, 15vw" width="320" height="400" alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
-        <span class="use__label">{t(L, u.label)}</span>
-      </a>
-    ))}
-  </nav>
+  <div class="wrap uses-wrap">
+    <div class="rail uses-rail" data-rail>
+      <button class="rail__btn rail__btn--prev" type="button" aria-label={t(L, 'Poprzednie kategorie')} disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <nav class="rail__track uses" aria-label={t(L, 'Wybierz według sportu')}>
+        {uses.map((u, i) => (
+          <a class="use" href={href(u.path)}>
+            <img src={`/img/uz/${u.img}-320.webp`} srcset={`/img/uz/${u.img}-320.webp 320w, /img/uz/${u.img}-640.webp 640w`} sizes="(max-width: 760px) 42vw, (max-width: 1100px) 24vw, 19vw" width="320" height="400" alt="" loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
+            <span class="use__label">{t(L, u.label)}</span>
+          </a>
+        ))}
+      </nav>
+      <button class="rail__btn rail__btn--next" type="button" aria-label={t(L, 'Następne kategorie')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
   <nav class="wrap groups" aria-label={t(L, 'Kategorie')}>
     {groups.map((g) => <a href={href(g.path)}>{t(L, g.label)}</a>)}
   </nav>
@@ -280,22 +291,25 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   .sets a:hover strong { color: var(--tape); }
   @media (max-width: 760px) { .sets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); padding-block: var(--s-5) var(--s-3); } }
 
-  /* Kategorie według zastosowania: 6 zdjęć w rzędzie na komputerze, 3 x 2 kwadraty na telefonie */
-  .uses { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-3); padding-top: var(--s-5); }
-  .use { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #1d1a1b; text-decoration: none; }
+  /* Kategorie według zastosowania wzorem sport2000: duże zdjęcia 4:5 z podpisem na dole, jeden rząd przewijany
+     strzałkami (komputer: 5 widocznych, mniejszy ekran: 4) albo palcem (telefon: 2 i kawałek trzeciego), baner zostaje wysoko */
+  .uses-wrap { padding-top: var(--s-5); }
+  .uses.rail__track { grid-auto-columns: calc((100% - 4 * var(--s-3)) / 5); gap: var(--s-3); }
+  .uses-rail .rail__btn { top: calc(50% - 1.5rem); }
+  @media (max-width: 1100px) { .uses.rail__track { grid-auto-columns: calc((100% - 3 * var(--s-3)) / 4); } }
+  .use { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #1d1a1b; text-decoration: none; border-radius: 4px; }
   .use img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .use::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / .66)); }
+  .use::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / .7)); }
   .use:hover img { transform: scale(1.05); }
-  .use__label { position: absolute; left: .9rem; right: .6rem; bottom: .9rem; z-index: 1; display: grid; gap: .45rem; font: 700 clamp(1rem, .8rem + .6vw, 1.375rem)/1.05 var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+  .use__label { position: absolute; left: 1rem; right: .6rem; bottom: 1rem; z-index: 1; display: grid; gap: .45rem; font: 700 clamp(1rem, .7rem + .8vw, 1.5rem)/1.05 var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
   .use__label::after { content: ""; width: 1.4rem; height: 3px; background: var(--tape); }
   /* Podział uzupełniający: płeć i zestawy jako lekki pasek linków */
   .groups { display: flex; flex-wrap: wrap; gap: var(--s-2); padding-block: var(--s-4) var(--s-5); }
   .groups a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid var(--line); border-radius: 999px; font: 600 var(--t-sm)/1 var(--f-body, inherit); color: var(--ink); text-decoration: none; background: var(--paper, #fff); }
   .groups a:hover { border-color: var(--ink); }
   @media (max-width: 760px) {
-    .uses { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); padding-top: var(--s-3); }
-    .use { aspect-ratio: 1 / 1; }
-    .use img { object-position: center 30%; }
+    .uses-wrap { padding-top: var(--s-3); }
+    .uses.rail__track { grid-auto-columns: 42%; gap: var(--s-2); }
     .use__label { left: .5rem; right: .4rem; bottom: .55rem; gap: .3rem; font-size: clamp(.8rem, 3.4vw, 1rem); }
     .use__label::after { width: 1rem; height: 2px; }
     .groups { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: var(--s-3); }
