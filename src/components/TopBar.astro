@@ -1,5 +1,6 @@
 ---
 // Pasek informacyjny nad nagłówkiem: z lewej korzyści (tylko potwierdzone warunki sklepu), z prawej szybkie linki pomocy.
+// 12.12.2026: „Darmowa dostawa od 300 zł” na prośbę Sebastiana (próg ustawiony w motywie Woo; żywy sklep dziś bez progu, do potwierdzenia z Danielem).
 // Dostawa: shipping w catalog.ts i strona „Wysyłka i dostawa”; 14 dni: ustawowe odstąpienie od umowy ze strony „Zwroty”.
 import { href as hrefPl } from '../lib/shop';
 import { company } from '../data/catalog';
@@ -12,7 +13,7 @@ const tel = company.phone.replace(/[^\d+]/g, '');
     <p class="topbar__msg">
       <a href={hrefPl('wysylka-i-dostawa', L)}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>
-        <strong>{t(L, 'Darmowa dostawa do Paczkomatu InPost i punktu DPD')}</strong>
+        <strong>{t(L, 'Darmowa dostawa')} {t(L, 'od 300 zł')}</strong>
       </a>
     </p>
     <nav class="topbar__links" aria-label={t(L, 'Pomoc')}>
