@@ -15,6 +15,7 @@ const unit = n > 1 ? t(L, 'zestaw') : t(L, 'szt.');
 ---
 <article class="card">
   {!p.inStock ? <span class="badge badge--out">{t(L, 'Brak w magazynie')}</span> : sale ? <span class="badge badge--sale">−{sale.pct}%</span> : label && <span class="badge">{label}</span>}
+  <button type="button" class="fav" data-fav={p.id} aria-pressed="false" aria-label={t(L, 'Dodaj do ulubionych')} title={t(L, 'Dodaj do ulubionych')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/></svg></button>
   <div class="card__img">
     <img src={imgSrc(img.base, 960)} srcset={srcset(img.base)} sizes={sizes} width={img.w} height={img.h} alt={L === 'pl' ? (img.alt || p.name) : pname(L, p.name)} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
   </div>

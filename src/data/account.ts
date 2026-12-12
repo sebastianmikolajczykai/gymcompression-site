@@ -15,6 +15,7 @@ export const ACCOUNT_BASE = 'moje-konto';
 export const endpoints = {
   dashboard: 'panel',              // w WooCommerce to sam /moje-konto/ po zalogowaniu; w prototypie osobny adres, bo nie ma sesji
   orders: 'zamowienia',
+  wishlist: 'ulubione',            // własny punkt końcowy motywu (wp-theme/gymcompression/inc/favorites.php)
   'view-order': 'zamowienie',      // /moje-konto/zamowienie/<numer>/
   'edit-address': 'adresy',        // /moje-konto/adresy/<rozliczeniowy|wysylkowy>/
   'edit-account': 'dane',
@@ -28,6 +29,7 @@ export const accPath = (ep?: keyof typeof endpoints, extra = '') => [ACCOUNT_BAS
 export const accountNav: { ep: keyof typeof endpoints; label: string }[] = [
   { ep: 'dashboard', label: 'Panel' },
   { ep: 'orders', label: 'Zamówienia' },
+  { ep: 'wishlist', label: 'Ulubione' },
   { ep: 'edit-address', label: 'Adresy' },
   { ep: 'edit-account', label: 'Dane konta' },
 ];

@@ -31,6 +31,7 @@ $gc_from  = $product->is_type( 'variable' ) && (float) $product->get_variation_p
 		<?php elseif ( $gc_label ) : ?>
 			<span class="badge"><?php echo esc_html( $gc_label ); ?></span>
 		<?php endif; ?>
+		<?php echo function_exists( 'gc_fav_button' ) ? gc_fav_button( $product ) : ''; // phpcs:ignore ?>
 		<div class="card__img">
 			<?php
 			if ( $gc_img ) {

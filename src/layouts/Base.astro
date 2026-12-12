@@ -5,6 +5,7 @@ import TopBar from '../components/TopBar.astro';
 import Footer from '../components/Footer.astro';
 import { abs, isDraft, showBanner, meta } from '../lib/shop';
 import { langOf, t, LANGS, INDEXED_LANGS, HTML_LANG, OG_LOCALE } from '../i18n';
+import { href as hrefPl } from '../lib/shop';
 import { company } from '../data/catalog';
 
 interface Props {
@@ -25,6 +26,8 @@ const canonical = abs(langPath(L));
 const robots = isDraft || noindex ? 'noindex, nofollow' : !INDEXED_LANGS.includes(L) ? 'noindex, follow' : 'index, follow, max-image-preview:large';
 const showHreflang = path !== '404' && INDEXED_LANGS.length > 1;
 const ogImage = image || 'https://gymcompression.pl/wp-content/uploads/2025/11/gym-compression-logo-background.webp';
+// Ulubione (serduszko): teksty dla skryptu w bieżącym języku.
+const favL = { add: t(L, 'Dodaj do ulubionych'), remove: t(L, 'Usuń z ulubionych'), added: t(L, 'Dodano do ulubionych'), removed: t(L, 'Usunięto z ulubionych'), view: t(L, 'Zobacz ulubione'), full: t(L, 'Masz już 100 ulubionych. Usuń któryś, żeby dodać nowy.'), url: hrefPl('moje-konto/ulubione', L) };
 const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -160,6 +163,44 @@ const org = {
         });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dr.hidden) close(); });
       }
+    })();
+  </script>
+  <script is:inline define:vars={{ favL }}>
+    // Ulubione (serduszko), wzór: sport2000.pl. Prototyp nie ma kont: lista w localStorage tej przeglądarki.
+    // W sklepie WooCommerce to samo robi motyw (assets/js/gc-fav.js): zalogowany klient ma listę na koncie.
+    (function () {
+      var KEY = 'gc-fav-v1', MAX = 100;
+      function read() { try { var a = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(a) ? a.map(Number).filter(function (n) { return n > 0; }) : []; } catch (e) { return []; } }
+      function write(a) { try { if (a.length) localStorage.setItem(KEY, JSON.stringify(a)); else localStorage.removeItem(KEY); } catch (e) {} paint(); }
+      function paint() {
+        var ids = read(), n = ids.length;
+        document.querySelectorAll('[data-fav-count]').forEach(function (el) { el.textContent = n ? String(n) : ''; });
+        document.querySelectorAll('[data-fav]').forEach(function (b) {
+          var on = ids.indexOf(Number(b.dataset.fav)) > -1;
+          b.setAttribute('aria-pressed', String(on));
+          if (b.classList.contains('fav')) { var tx = on ? favL.remove : favL.add; b.setAttribute('aria-label', tx); b.title = tx; }
+        });
+        document.dispatchEvent(new CustomEvent('gc:fav', { detail: ids }));
+      }
+      var toast, tt;
+      function say(text, link) {
+        if (!toast) { toast = document.createElement('div'); toast.className = 'fav-toast'; toast.setAttribute('role', 'status'); document.body.appendChild(toast); }
+        toast.textContent = text;
+        if (link && location.pathname.replace(/\/$/, '') !== favL.url.replace(/\/$/, '')) { var a = document.createElement('a'); a.href = favL.url; a.textContent = favL.view; toast.appendChild(a); }
+        toast.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('is-on'); }, 3200);
+      }
+      window.gcFav = { read: read };
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-fav]'); if (!b) return;
+        e.preventDefault(); e.stopPropagation();
+        var id = Number(b.dataset.fav), ids = read(), on = ids.indexOf(id) < 0;
+        if (on && ids.length >= MAX) { say(favL.full); return; }
+        write(on ? [id].concat(ids) : ids.filter(function (x) { return x !== id; }));
+        b.classList.remove('is-pop'); void b.offsetWidth; b.classList.add('is-pop');
+        say(on ? favL.added : favL.removed, on);
+      });
+      window.addEventListener('storage', function (e) { if (e.key === KEY) paint(); });
+      paint();
     })();
   </script>
 </body>
