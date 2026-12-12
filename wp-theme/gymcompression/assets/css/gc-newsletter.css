@@ -1,0 +1,38 @@
+/* Newsletter w stopce (wzór z prototypu) i zgody w zamówieniu, rejestracji i Moim koncie. */
+.nl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--s-5) var(--s-7); align-items: start; padding-block: var(--s-7); border-bottom: 1px solid #4a4445; scroll-margin-top: calc(var(--hdr-h, 4.5rem) + 1rem); }
+.nl__kick { margin: 0 0 .4rem; font: 600 var(--t-xs)/1 var(--f-display); letter-spacing: .16em; text-transform: uppercase; color: var(--tape); }
+.ftr .nl h2 { margin: 0; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); color: #fff; }
+.nl__txt > p:last-child { margin: .6rem 0 0; font-size: var(--t-sm); max-width: 52ch; }
+.nl__form { min-width: 0; display: grid; gap: var(--s-4); }
+.nl__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-3); }
+.nl__f { min-width: 0; margin: 0; }
+.nl__f input { width: 100%; min-height: 3.125rem; margin: 0; padding: 0 1rem; border: 1px solid #fff; border-radius: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.2 var(--f-body); }
+.nl__f input::placeholder { color: var(--muted); }
+.nl__f input[aria-invalid="true"] { border-color: var(--tape); box-shadow: inset 0 0 0 2px var(--tape); }
+.nl__f input:focus-visible, .nl__ok input:focus-visible { outline: 2px solid var(--tape); outline-offset: 2px; }
+.ftr .nl__btn { min-height: 3.125rem; background: var(--tape); border-color: var(--tape); color: #fff; }
+.ftr .nl__btn:hover { background: #a92c24; border-color: #a92c24; color: #fff; text-decoration: none; }
+.ftr .nl__btn[disabled] { opacity: .6; cursor: wait; }
+.nl__ok { display: flex; gap: .75rem; align-items: flex-start; margin: 0; font-size: var(--t-xs); line-height: 1.5; color: #d9d6d6; cursor: pointer; }
+.nl__ok input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--tape); }
+.nl__ok input[aria-invalid="true"] { outline: 2px solid var(--tape); outline-offset: 2px; }
+.nl__ok a { text-decoration: underline; }
+.nl__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.nl__msg { margin: 0; padding: .7rem 1rem; font-size: var(--t-sm); border-left: 3px solid #fff; background: #332d2e; color: #fff; }
+.nl__msg[hidden] { display: none; }
+.nl__msg.is-err { border-color: var(--tape); }
+.nl__msg.is-ok { border-color: #4caf6a; }
+.nl__form.is-done .nl__row, .nl__form.is-done .nl__ok { display: none; }
+@media (max-width: 960px) { .nl { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  .nl { padding-block: var(--s-6); gap: var(--s-4); }
+  .nl__row { grid-template-columns: 1fr; gap: var(--s-2); }
+  .ftr .nl__btn { width: 100%; }
+  .nl__ok input { width: 1.5rem; height: 1.5rem; }
+  .nl__ok { font-size: var(--t-sm); }
+}
+.gc-nl-check label, .gc-nl-acc label { display: flex; gap: .6rem; align-items: flex-start; line-height: 1.45; font-size: var(--t-sm); }
+.gc-nl-check input, .gc-nl-acc input[type="checkbox"] { flex: none; width: 1.15rem; height: 1.15rem; margin: .15rem 0 0; accent-color: var(--tape); }
+.gc-nl-acc { margin: var(--s-5) 0; padding: var(--s-4); border: 1px solid #ddd; }
+.gc-nl-acc legend { padding: 0 .4rem; font-weight: 600; }
+.gc-nl-acc__st { margin: .4rem 0 0; font-size: var(--t-xs); color: var(--muted); }

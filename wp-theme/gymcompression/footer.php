@@ -50,6 +50,7 @@ $gc_ret = gc_page_url( 'refund_returns' );
 </ul>
 <footer class="ftr">
 	<div class="wrap">
+		<?php gc_newsletter_form(); ?>
 		<div class="ftr__band">
 			<div>
 				<h2>Masz pytanie?</h2>

@@ -128,6 +128,7 @@
 .gc .woocommerce-account .woocommerce, .gc.woocommerce-account .woocommerce { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--s-6); align-items: start; }
 .gc.woocommerce-account:not(.logged-in) .woocommerce { display: block; }
 .gc.woocommerce-account .woocommerce > .woocommerce-notices-wrapper { grid-column: 1 / -1; }
+.gc.woocommerce-account .woocommerce::before, .gc.woocommerce-account .woocommerce::after { content: none; display: none; } /* clearfix Astry zajmował pierwszą komórkę siatki */
 .gc.woocommerce-account .woocommerce-MyAccount-navigation, .gc.woocommerce-account .woocommerce-MyAccount-content { float: none; width: auto; }
 .gc .woocommerce-MyAccount-navigation ul { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); }
 .gc .woocommerce-MyAccount-navigation li { margin: 0; border-bottom: 1px solid var(--line-2); }
@@ -135,6 +136,7 @@
 .gc .woocommerce-MyAccount-navigation li a { display: block; padding: .85rem 1rem; text-decoration: none; font-weight: 600; color: var(--graphite); }
 .gc .woocommerce-MyAccount-navigation li.is-active a { color: var(--ink); box-shadow: inset 3px 0 0 var(--tape); background: var(--chalk); }
 .gc .u-columns.col2-set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); }
+.gc .u-columns.col2-set::before, .gc .u-columns.col2-set::after { content: none; display: none; }
 .gc .u-columns.col2-set .u-column1, .gc .u-columns.col2-set .u-column2 { float: none; width: auto; max-width: none; }
 .gc .woocommerce form.login, .gc .woocommerce form.register, .gc .woocommerce form.lost_reset_password { margin: 0; padding: var(--s-5); border: 1px solid var(--line); border-radius: 0; }
 .gc .woocommerce form .form-row input.input-text, .gc .woocommerce form .form-row select, .gc .woocommerce form .form-row textarea { min-height: 3rem; border: 1px solid var(--line); border-radius: 0; padding: .5rem .9rem; }
