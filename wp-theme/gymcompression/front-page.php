@@ -1,6 +1,6 @@
 <?php
 /**
- * Strona główna wzorem sport2000.pl: kafelki płci, baner (karuzela, cały slajd klikalny), pasek zestawów, kafelki według sportu,
+ * Strona główna wzorem sport2000.pl: kategorie tekstem (telefon), baner (karuzela, cały slajd klikalny), dwie marki, kafelki według sportu,
  * Nowości (Spartan), Bestsellery (2w1), dobór rozmiaru, opis.
  * Zdjęcia banera z biblioteki mediów sklepu (wp-content/uploads) albo z motywu (assets/img).
  */
@@ -38,38 +38,14 @@ $gc_uses     = array(
 );
 $gc_uses = array_values( array_filter( $gc_uses, fn( $t ) => $t['url'] ) );
 
-// Na samej górze kafelki płci wzorem sport2000.pl (Sebastian 12.12.2026), każdy prowadzi do swojej kategorii.
-// Zdjęcia: assets/img/plec/<img>-320/640.webp (scripts/strona-glowna/make-gender-tiles.py w repozytorium).
-// Dzieci tylko przy kategorii dziecięcej w sklepie i włączonym filtrze gc_show_kids_tile (jak kafelek zastosowań).
-$gc_groups = array(
-	array( 'img' => 'mezczyzni', 'label' => 'Mężczyźni', 'url' => gc_cat_url( 'odziez-meska' ) ),
-	array( 'img' => 'kobiety', 'label' => 'Kobiety', 'url' => gc_cat_url( 'odziez-damska' ) ),
-	array( 'img' => 'dzieci', 'label' => 'Dzieci', 'url' => apply_filters( 'gc_show_kids_tile', false ) ? gc_kids_url() : '' ),
-);
-$gc_groups = array_values( array_filter( $gc_groups, fn( $g ) => $g['url'] ) );
+// 12.12.2026 (Sebastian): na górze bez zdjęć płci; kategorie tekstem z rozwijaną listą (na telefonie pasek niżej, na komputerze menu w nagłówku).
+$gc_mnav = gc_nav();
 
-/** Najniższa cena w kategorii (do paska zestawów). */
-$gc_from = function ( $slug ) {
-	$ids = wc_get_products( array( 'category' => array( $slug ), 'status' => 'publish', 'limit' => -1, 'return' => 'ids' ) );
-	$min = null;
-	foreach ( $ids as $id ) {
-		$p = wc_get_product( $id );
-		if ( ! $p ) {
-			continue;
-		}
-		$v   = (float) wc_get_price_to_display( $p );
-		$min = null === $min ? $v : min( $min, $v );
-	}
-	return $min;
-};
-$gc_sets = array();
-foreach ( array( '2w1', '3w1', '4w1', '5w1', '7w1' ) as $n ) {
-	$u = gc_cat_url( 'zestawy-kompresyjne-meskie-' . $n );
-	if ( ! $u ) {
-		continue;
-	}
-	$gc_sets[] = array( 'n' => $n, 'url' => $u, 'from' => $gc_from( 'zestawy-kompresyjne-meskie-' . $n ) );
-}
+// Pod banerem dwie marki zamiast 2w1 do 7w1 (Sebastian 12.12.2026). W sklepie nie ma kategorii marek, więc wyszukiwanie po nazwie.
+$gc_brands = array(
+	array( 'name' => 'Gym Compression', 'sub' => 'Zestawy od 2w1 do 7w1', 'url' => gc_search_url( 'Gym Compression' ) ),
+	array( 'name' => 'Spartan', 'sub' => 'Zestawy od 2w1 do 5w1', 'url' => gc_search_url( 'Spartan' ) ),
+);
 
 /** Karuzela produktów: lista produktów albo argumenty wc_get_products. */
 $gc_rail = function ( $args, $label ) {
@@ -103,13 +79,36 @@ $gc_spartan = array_slice( $gc_spartan, 0, 12 );
 $gc_best_url = gc_cat_url( 'zestawy-kompresyjne-meskie-2w1' );
 ?>
 <div id="primary" class="content-area home-main">
-<?php if ( $gc_groups ) : ?>
-<nav class="wrap groups" aria-label="Dla kogo">
-	<?php foreach ( $gc_groups as $g ) : ?>
-		<a class="group" href="<?php echo esc_url( $g['url'] ); ?>"><img src="<?php echo esc_url( $gc_img . 'plec/' . $g['img'] . '-320.webp' ); ?>" srcset="<?php echo esc_url( $gc_img . 'plec/' . $g['img'] . '-320.webp' ); ?> 320w, <?php echo esc_url( $gc_img . 'plec/' . $g['img'] . '-640.webp' ); ?> 640w" sizes="(max-width: 760px) 32vw, 31vw" width="320" height="400" alt="" decoding="async"><span class="group__label"><?php echo esc_html( $g['label'] ); ?></span></a>
-	<?php endforeach; ?>
+<nav class="mcats" aria-label="Główne kategorie" data-mcats>
+	<ul class="mcats__bar">
+		<?php foreach ( $gc_mnav as $n ) : ?>
+			<li>
+				<?php if ( ! empty( $n['cols'] ) ) : ?>
+					<details class="mcats__dd">
+						<summary class="mcats__top<?php echo ! empty( $n['hot'] ) ? ' is-hot' : ''; ?>"><?php echo esc_html( $n['label'] ); ?><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+						<div class="mcats__panel"><ul>
+							<li><a class="mcats__all" href="<?php echo esc_url( $n['url'] ); ?>"><?php echo esc_html( $n['all'] ?? 'Zobacz wszystko' ); ?></a></li>
+							<?php foreach ( $n['cols'] as $c ) : foreach ( $c['links'] as $l ) : ?>
+								<li><a href="<?php echo esc_url( $l['url'] ); ?>"><?php echo esc_html( $l['label'] ); ?></a></li>
+							<?php endforeach; endforeach; ?>
+						</ul></div>
+					</details>
+				<?php else : ?>
+					<a class="mcats__top<?php echo ! empty( $n['hot'] ) ? ' is-hot' : ''; ?>" href="<?php echo esc_url( $n['url'] ); ?>"><?php echo esc_html( $n['label'] ); ?></a>
+				<?php endif; ?>
+			</li>
+		<?php endforeach; ?>
+	</ul>
 </nav>
-<?php endif; ?>
+<script>
+(function () {
+	var m = document.querySelector('[data-mcats]'); if (!m) return;
+	var dd = m.querySelectorAll('details');
+	dd.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) dd.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+	document.addEventListener('click', function (e) { if (!m.contains(e.target)) dd.forEach(function (d) { d.open = false; }); });
+	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dd.forEach(function (d) { d.open = false; }); });
+})();
+</script>
 <section class="hero" aria-roledescription="carousel" aria-label="Polecane kategorie" data-hero>
 	<div class="hero__viewport">
 		<div class="hero__track" id="hero-track" data-hero-track aria-live="off">
@@ -136,14 +135,11 @@ $gc_best_url = gc_cat_url( 'zestawy-kompresyjne-meskie-2w1' );
 	</div>
 </section>
 
-<?php if ( $gc_sets ) : ?>
-<nav class="wrap sets" aria-label="Zestawy kompresyjne">
-	<?php foreach ( $gc_sets as $s ) : ?>
-		<a href="<?php echo esc_url( $s['url'] ); ?>"><strong><?php echo esc_html( $s['n'] ); ?></strong><span><?php echo null !== $s['from'] ? 'od ' . esc_html( wp_strip_all_tags( wc_price( $s['from'] ) ) ) : 'Zobacz'; ?></span></a>
+<nav class="wrap sets sets--brands" aria-label="Marki">
+	<?php foreach ( $gc_brands as $b ) : ?>
+		<a href="<?php echo esc_url( $b['url'] ); ?>"><strong><?php echo esc_html( $b['name'] ); ?></strong><span><?php echo esc_html( $b['sub'] ); ?></span></a>
 	<?php endforeach; ?>
-	<a href="<?php echo esc_url( gc_search_url( 'Spartan' ) ); ?>"><strong class="sets__sp">Spartan</strong><span>Edycja Spartan</span></a>
 </nav>
-<?php endif; ?>
 
 
 <?php if ( $gc_uses ) : ?>

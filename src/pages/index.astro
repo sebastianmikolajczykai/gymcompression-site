@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Rail from '../components/Rail.astro';
+import MobileCats from '../components/MobileCats.astro';
 import SizeFinder from '../components/SizeFinder.astro';
 import KidsSizeTable from '../components/KidsSizeTable.astro';
 import WomenSizeTable from '../components/WomenSizeTable.astro';
@@ -68,13 +69,12 @@ const uses: { img: string; label: string; path: string }[] = [
   { img: 'joga', label: 'Joga i stretching', path: 'odziez-kompresyjna-damska' },
   { img: 'dzieci', label: 'Dla dzieci', path: 'odziez-kompresyjna-dziecieca' },
 ];
-// 12.12.2026 (Sebastian, układ wzorem sport2000.pl): na samej górze kafelki płci, każdy prowadzi do swojej kategorii.
-// Zdjęcia: public/img/plec/<img>-320/640.webp (scripts/strona-glowna/make-gender-tiles.py, sesje Daniela, tylko kadr).
-const groups = [
-  { img: 'mezczyzni', label: 'Mężczyźni', path: 'odziez-kompresyjna-meska' },
-  { img: 'kobiety', label: 'Kobiety', path: 'odziez-kompresyjna-damska' },
-  { img: 'dzieci', label: 'Dzieci', path: 'odziez-kompresyjna-dziecieca' },
-];
+// 12.12.2026 (Sebastian): na górze bez zdjęć płci; kategorie tekstem z rozwijaną listą (menu w nagłówku, na telefonie MobileCats).
+// 12.12.2026 (Sebastian): pod banerem dwie marki zamiast pasku 2w1 do 7w1.
+const brands = [
+  { name: 'Gym Compression', path: 'zestawy-kompresyjne/gym-compression', sub: 'Zestawy od 2w1 do 7w1' },
+  { name: 'Spartan', path: 'zestawy-kompresyjne/spartan', sub: 'Zestawy od 2w1 do 5w1' },
+].map((b) => { const col = byPath(b.path)!; const items = inCollection(col); return { ...b, col, from: Math.min(...items.map((p) => p.price)) }; });
 const setItems = inCollection(byPath('zestawy-kompresyjne')!).filter((p) => p.inStock).slice(0, 12);
 // Nowości: zestawy Spartan, od największych (5w1, 4w1, 3w1, 2w1). Wybór Sebastiana 12.12.2026.
 const setSize = (p: { name: string }) => Number(p.name.match(/^(\d)w1/)?.[1] || 0);
@@ -92,14 +92,7 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     itemListLd(newestRail.map((p) => ({ url: abs(lp(L, productPath(p))), name: pname(L, p.name) }))),
   ]}
 >
-  <nav class="wrap groups" aria-label={t(L, 'Dla kogo')}>
-    {groups.map((g) => (
-      <a class="group" href={href(g.path)}>
-        <img src={`/img/plec/${g.img}-320.webp`} srcset={`/img/plec/${g.img}-320.webp 320w, /img/plec/${g.img}-640.webp 640w`} sizes="(max-width: 760px) 32vw, 31vw" width="320" height="400" alt="" loading="eager" decoding="async" />
-        <span class="group__label">{t(L, g.label)}</span>
-      </a>
-    ))}
-  </nav>
+  <MobileCats />
 
   <section class="hero" aria-roledescription="carousel" aria-label={t(L, 'Polecane kategorie')} style={`--n:${slides.length}`} data-hero>
     <div class="hero__viewport">
@@ -127,9 +120,8 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     </div>
   </section>
 
-  <nav class="wrap sets" aria-label={t(L, 'Zestawy kompresyjne')}>
-    {sets.map((s) => <a href={href(s.col.path)}><strong>{setName(s.n)}</strong><span>{t(L, 'od')} {pln(s.from)}</span></a>)}
-    <a href={href('zestawy-kompresyjne/spartan')}><strong class="sets__sp">Spartan</strong><span>{t(L, 'Edycja Spartan')}</span></a>
+  <nav class="wrap sets sets--brands" aria-label={t(L, 'Marki')}>
+    {brands.map((b) => <a href={href(b.col.path)}><strong>{b.name}</strong><span>{t(L, b.sub)} · {t(L, 'od')} {pln(b.from)}</span></a>)}
   </nav>
 
   <div class="wrap uses-wrap">
@@ -239,14 +231,13 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   .slide__eyebrow { display: flex; align-items: center; gap: 1rem; font: 700 var(--t-sm)/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; }
   .slide__eyebrow::before { content: ""; width: 2.25rem; height: 3px; background: var(--tape); }
   .slide__title { font: 700 var(--t-3xl)/.98 var(--f-display); text-transform: uppercase; letter-spacing: .005em; color: #fff; }
-  /* Efekty: tekst wjeżdża od dołu, zdjęcie lekko się przybliża na aktywnym slajdzie */
+  /* Efekty: tekst wjeżdża od dołu */
   .hero.js .slide__copy > * { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
   .hero.js .slide.is-active .slide__copy > * { opacity: 1; transform: none; }
   .hero.js .slide.is-active .slide__eyebrow { transition-delay: .3s; }
   .hero.js .slide.is-active .slide__title { transition-delay: .42s; }
   .hero.js .slide.is-active .btn-pill { transition-delay: .54s; }
-  .hero.js .slide__img { scale: 1.06; transition: scale 1.2s ease; }
-  .hero.js .slide.is-active .slide__img { scale: 1; transition: scale 7s cubic-bezier(.2, .6, .3, 1); }
+  /* 12.12.2026: bez przybliżania zdjęcia (efekt ucinał stopy i głowy); zdjęcie zawsze w całości */
   .hero__ctrl { position: absolute; z-index: 5; left: 0; right: 0; bottom: 1.1rem; display: flex; justify-content: center; pointer-events: none; }
   .hero__dots { display: flex; gap: .5rem; pointer-events: auto; }
   .hero__dots button { position: relative; width: 2rem; height: 3px; padding: 0; border: 0; border-radius: 2px; background: rgb(255 255 255 / .4); overflow: visible; }
@@ -268,13 +259,19 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   .hero__pause .i-play, .hero__pause[aria-pressed="true"] .i-pause { display: none; }
   .hero__pause[aria-pressed="true"] .i-play { display: block; }
   @media (max-width: 760px) {
-    .slide { height: auto; aspect-ratio: 4 / 5; max-height: 76vh; }
-    /* Telefon: kadr przyklejony do góry zdjęcia, więc ucinany jest tylko dół (nogi), nigdy głowa */
-    .slide__img { inset: 0; left: 0; width: 100%; height: 100%; translate: none; object-fit: cover; object-position: var(--mpos, center top); -webkit-mask-image: none; mask-image: none; }
-    .slide::after { content: ""; position: absolute; z-index: 1; inset: 35% 0 0 0; background: linear-gradient(180deg, rgb(29 26 27 / 0), rgb(29 26 27 / .92) 70%); }
-    .slide__in { align-items: end; padding-bottom: 4rem; }
-    .slide__copy { gap: var(--s-4); }
-    .slide__title { font-size: clamp(2rem, 9vw, 2.6rem); }
+    /* Telefon (12.12.2026, format jak sport2000.pl): slajd 4:5 na całą szerokość, tekst na dole zdjęcia.
+       Zdjęcie zawsze w całości (contain, bez przybliżania), inne proporcje (dziecięce 2:3) na rozmytym tle. */
+    .slide { height: auto; aspect-ratio: 4 / 5; }
+    .slide::before { content: ""; position: absolute; inset: 0; background: #181516 var(--bg) center / cover no-repeat; }
+    .slide__img { inset: 0; left: 0; width: 100%; height: 100%; translate: none; object-fit: contain; object-position: center; -webkit-mask-image: none; mask-image: none; }
+    .slide::after { content: ""; position: absolute; z-index: 1; inset: 55% 0 0 0; background: linear-gradient(180deg, rgb(24 21 22 / 0), rgb(24 21 22 / .82) 75%); }
+    .slide__in { align-items: end; padding-bottom: 3.4rem; }
+    .slide__copy { gap: .6rem; }
+    .slide__eyebrow { font-size: .6875rem; gap: .6rem; }
+    .slide__eyebrow::before { width: 1.5rem; height: 2px; }
+    .slide__title { font-size: clamp(1.35rem, 6.4vw, 1.75rem); }
+    .slide__copy .btn-pill { min-height: 2.75rem; gap: .8rem; padding-left: 1.1rem; font-size: .8125rem; }
+    .slide__copy .btn-pill::after { width: 2.15rem; height: 2.15rem; }
     .hero__ctrl { bottom: 1.6rem; }
     .hero__pause { bottom: -1.35rem; right: .5rem; width: 2.75rem; height: 2.75rem; background: transparent; }
     /* Telefon: strzałki w dolnym pasku po obu stronach wskaźników */
@@ -299,6 +296,12 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   .sets span { font-size: var(--t-sm); color: var(--muted); }
   .sets a:hover strong { color: var(--tape); }
   @media (max-width: 760px) { .sets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); padding-block: var(--s-5) var(--s-3); } }
+  /* Dwie marki: duże napisy jak logotypy marek na sport2000 */
+  .sets--brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sets--brands a { border: 1px solid var(--line); padding: var(--s-5) var(--s-3); }
+  .sets--brands a:hover { border-color: var(--ink); }
+  .sets--brands strong { text-transform: uppercase; letter-spacing: .06em; font-size: clamp(1.3rem, .9rem + 1.6vw, 2.4rem); }
+  @media (max-width: 760px) { .sets--brands { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sets--brands a { padding: var(--s-4) var(--s-2); } .sets--brands strong { font-size: clamp(1.05rem, 5vw, 1.4rem); letter-spacing: .03em; } .sets--brands span { font-size: var(--t-xs); } }
 
   /* Kategorie według zastosowania wzorem sport2000: duże zdjęcia 4:5 z podpisem na dole, jeden rząd przewijany
      strzałkami (komputer: 5 widocznych, mniejszy ekran: 4) albo palcem (telefon: 2 i kawałek trzeciego), baner zostaje wysoko */
@@ -312,29 +315,18 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   .use:hover img { transform: scale(1.05); }
   .use__label { position: absolute; left: 1rem; right: .6rem; bottom: 1rem; z-index: 1; display: grid; gap: .45rem; font: 700 clamp(1rem, .7rem + .8vw, 1.5rem)/1.05 var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
   .use__label::after { content: ""; width: 1.4rem; height: 3px; background: var(--tape); }
-  /* Na samej górze kafelki płci (wzór sport2000.pl): trzy zdjęcia z podpisem, cały kafelek klikalny.
-     Telefon: trzy w rzędzie w pionie 3:4; komputer: niskie 5:2, żeby baner został wysoko. */
-  .groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); padding-block: var(--s-4) var(--s-4); }
-  .group { position: relative; display: block; aspect-ratio: 5 / 2; overflow: hidden; background: #1d1a1b; border-radius: 4px; text-decoration: none; }
-  .group img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .group::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / .72)); }
-  .group:hover img { transform: scale(1.05); }
-  .group__label { position: absolute; left: 1rem; right: .6rem; bottom: .9rem; z-index: 1; display: grid; gap: .4rem; font: 700 clamp(1.1rem, .8rem + .9vw, 1.75rem)/1 var(--f-display); letter-spacing: .03em; text-transform: uppercase; color: #fff; }
-  .group__label::after { content: ""; width: 1.4rem; height: 3px; background: var(--tape); }
   /* Cały slajd banera prowadzi do kategorii (przycisk zostaje dla klawiatury i czytników) */
   .slide__hit { position: absolute; inset: 0; z-index: 2; }
   .slide__in { pointer-events: none; z-index: 3; }
   .slide__copy .btn-pill { pointer-events: auto; }
   @media (max-width: 760px) {
     .uses-wrap { padding-top: var(--s-3); }
-    .uses.rail__track { grid-auto-columns: 42%; gap: var(--s-2); }
-    .use__label { left: .5rem; right: .4rem; bottom: .55rem; gap: .3rem; font-size: clamp(.8rem, 3.4vw, 1rem); }
+    /* Jak sport2000.pl na telefonie: duży kafelek (ok. 1,6 widoczne), strzałka dalej, przewijanie palcem */
+    .uses.rail__track { grid-auto-columns: 60%; gap: var(--s-2); }
+    .uses-rail .rail__btn { display: grid; width: 2.5rem; height: 2.5rem; top: calc(50% - 1.25rem); }
+    .uses-rail .rail__btn[disabled] { display: none; }
+    .use__label { left: .5rem; right: .4rem; bottom: .55rem; gap: .3rem; font-size: clamp(.95rem, 4.4vw, 1.15rem); }
     .use__label::after { width: 1rem; height: 2px; }
-    .groups { gap: var(--s-2); padding-block: var(--s-3); }
-    .group { aspect-ratio: 3 / 4; }
-    .group img { object-position: center 30%; }
-    .group__label { left: .5rem; right: .3rem; bottom: .55rem; gap: .3rem; font-size: clamp(.85rem, 3.8vw, 1.05rem); }
-    .group__label::after { width: 1rem; height: 2px; }
   }
 
   .fit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: start; }
