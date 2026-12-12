@@ -121,6 +121,12 @@ function gc_asset_list() {
 			$f[ 'assets/img/uz/' . $n . '-' . $w . '.webp' ] = 'img/uz/' . $n . '-' . $w . '.webp';
 		}
 	}
+	// Kafelki płci na górze strony głównej (te same pliki co public/img/plec w prototypie).
+	foreach ( array( 'mezczyzni', 'kobiety', 'dzieci' ) as $n ) {
+		foreach ( array( 320, 640 ) as $w ) {
+			$f[ 'assets/img/plec/' . $n . '-' . $w . '.webp' ] = 'img/plec/' . $n . '-' . $w . '.webp';
+		}
+	}
 	return $f;
 }
 function gc_missing_assets() {

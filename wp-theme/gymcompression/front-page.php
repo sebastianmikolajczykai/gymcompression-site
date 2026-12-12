@@ -1,6 +1,7 @@
 <?php
 /**
- * Strona główna nowej strony: baner (karuzela), pasek zestawów, kafelki kategorii, karuzele produktów, dobór rozmiaru, opis.
+ * Strona główna wzorem sport2000.pl: kafelki płci, baner (karuzela, cały slajd klikalny), pasek zestawów, kafelki według sportu,
+ * Nowości (Spartan), Bestsellery (2w1), dobór rozmiaru, opis.
  * Zdjęcia banera z biblioteki mediów sklepu (wp-content/uploads) albo z motywu (assets/img).
  */
 defined( 'ABSPATH' ) || exit;
@@ -37,13 +38,13 @@ $gc_uses     = array(
 );
 $gc_uses = array_values( array_filter( $gc_uses, fn( $t ) => $t['url'] ) );
 
-// Pod nimi podział uzupełniający: płeć i zestawy jako lekki pasek linków (jak w prototypie).
+// Na samej górze kafelki płci wzorem sport2000.pl (Sebastian 12.12.2026), każdy prowadzi do swojej kategorii.
+// Zdjęcia: assets/img/plec/<img>-320/640.webp (scripts/strona-glowna/make-gender-tiles.py w repozytorium).
+// Dzieci tylko przy kategorii dziecięcej w sklepie i włączonym filtrze gc_show_kids_tile (jak kafelek zastosowań).
 $gc_groups = array(
-	array( 'label' => 'Mężczyźni', 'url' => gc_cat_url( 'odziez-meska' ) ),
-	array( 'label' => 'Kobiety', 'url' => gc_cat_url( 'odziez-damska' ) ),
-	array( 'label' => 'Dzieci', 'url' => gc_kids_url() ),
-	array( 'label' => 'Zestawy', 'url' => $gc_sets_url ),
-	array( 'label' => 'Wszystkie produkty', 'url' => gc_shop_url() ),
+	array( 'img' => 'mezczyzni', 'label' => 'Mężczyźni', 'url' => gc_cat_url( 'odziez-meska' ) ),
+	array( 'img' => 'kobiety', 'label' => 'Kobiety', 'url' => gc_cat_url( 'odziez-damska' ) ),
+	array( 'img' => 'dzieci', 'label' => 'Dzieci', 'url' => apply_filters( 'gc_show_kids_tile', false ) ? gc_kids_url() : '' ),
 );
 $gc_groups = array_values( array_filter( $gc_groups, fn( $g ) => $g['url'] ) );
 
@@ -70,9 +71,9 @@ foreach ( array( '2w1', '3w1', '4w1', '5w1', '7w1' ) as $n ) {
 	$gc_sets[] = array( 'n' => $n, 'url' => $u, 'from' => $gc_from( 'zestawy-kompresyjne-meskie-' . $n ) );
 }
 
-/** Karuzela produktów. */
+/** Karuzela produktów: lista produktów albo argumenty wc_get_products. */
 $gc_rail = function ( $args, $label ) {
-	$q = wc_get_products( array_merge( array( 'status' => 'publish', 'limit' => 12, 'stock_status' => 'instock', 'orderby' => 'date', 'order' => 'DESC', 'visibility' => 'catalog' ), $args ) );
+	$q = isset( $args[0] ) && $args[0] instanceof WC_Product ? $args : wc_get_products( array_merge( array( 'status' => 'publish', 'limit' => 12, 'stock_status' => 'instock', 'orderby' => 'date', 'order' => 'DESC', 'visibility' => 'catalog' ), $args ) );
 	if ( ! $q ) {
 		return;
 	}
@@ -88,25 +89,25 @@ $gc_rail = function ( $args, $label ) {
 	echo '</div>';
 	wp_reset_postdata();
 };
-$gc_new_url = add_query_arg( 'orderby', 'date', gc_shop_url() );
+
+// Nowości: zestawy Spartan od największych (5w1, 4w1, 3w1, 2w1), wybór Sebastiana 12.12.2026.
+// W sklepie nie ma kategorii Spartan, więc wybór po nazwie w kategorii zestawów męskich.
+$gc_size    = fn( $p ) => preg_match( '/^(\d)w1/i', $p->get_name(), $m ) ? (int) $m[1] : 0;
+$gc_spartan = array_values( array_filter(
+	wc_get_products( array( 'status' => 'publish', 'limit' => -1, 'stock_status' => 'instock', 'visibility' => 'catalog', 'category' => array( 'zestawy-kompresyjne-meskie' ) ) ),
+	fn( $p ) => false !== stripos( $p->get_name(), 'spartan' ) && $gc_size( $p ) > 0
+) );
+usort( $gc_spartan, fn( $a, $b ) => $gc_size( $b ) <=> $gc_size( $a ) );
+$gc_spartan = array_slice( $gc_spartan, 0, 12 );
+// Bestsellery: zestawy 2w1 (wskazanie Sebastiana 12.12.2026, nie dane sprzedaży; do potwierdzenia z Danielem).
+$gc_best_url = gc_cat_url( 'zestawy-kompresyjne-meskie-2w1' );
 ?>
 <div id="primary" class="content-area home-main">
-<?php if ( $gc_uses ) : ?>
-<div class="wrap uses-wrap">
-	<div class="rail uses-rail" data-rail>
-		<button class="rail__btn rail__btn--prev" type="button" aria-label="Poprzednie kategorie" disabled><?php echo gc_icon( 'prev' ); // phpcs:ignore ?></button>
-		<nav class="rail__track uses" aria-label="Wybierz według sportu">
-			<?php foreach ( $gc_uses as $i => $u ) : ?>
-				<a class="use" href="<?php echo esc_url( $u['url'] ); ?>"><img src="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp' ); ?>" srcset="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp' ); ?> 320w, <?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-640.webp' ); ?> 640w" sizes="(max-width: 760px) 42vw, (max-width: 1100px) 24vw, 19vw" width="320" height="400" alt="" loading="<?php echo $i < 5 ? 'eager' : 'lazy'; ?>" decoding="async"><span class="use__label"><?php echo esc_html( $u['label'] ); ?></span></a>
-			<?php endforeach; ?>
-		</nav>
-		<button class="rail__btn rail__btn--next" type="button" aria-label="Następne kategorie"><?php echo gc_icon( 'next' ); // phpcs:ignore ?></button>
-	</div>
-</div>
-<?php endif; ?>
 <?php if ( $gc_groups ) : ?>
-<nav class="wrap groups" aria-label="Kategorie">
-	<?php foreach ( $gc_groups as $g ) : ?><a href="<?php echo esc_url( $g['url'] ); ?>"><?php echo esc_html( $g['label'] ); ?></a><?php endforeach; ?>
+<nav class="wrap groups" aria-label="Dla kogo">
+	<?php foreach ( $gc_groups as $g ) : ?>
+		<a class="group" href="<?php echo esc_url( $g['url'] ); ?>"><img src="<?php echo esc_url( $gc_img . 'plec/' . $g['img'] . '-320.webp' ); ?>" srcset="<?php echo esc_url( $gc_img . 'plec/' . $g['img'] . '-320.webp' ); ?> 320w, <?php echo esc_url( $gc_img . 'plec/' . $g['img'] . '-640.webp' ); ?> 640w" sizes="(max-width: 760px) 32vw, 31vw" width="320" height="400" alt="" decoding="async"><span class="group__label"><?php echo esc_html( $g['label'] ); ?></span></a>
+	<?php endforeach; ?>
 </nav>
 <?php endif; ?>
 <section class="hero" aria-roledescription="carousel" aria-label="Polecane kategorie" data-hero>
@@ -114,6 +115,7 @@ $gc_new_url = add_query_arg( 'orderby', 'date', gc_shop_url() );
 		<div class="hero__track" id="hero-track" data-hero-track aria-live="off">
 			<?php foreach ( $gc_slides as $i => $s ) : ?>
 				<div class="slide<?php echo 0 === $i ? ' is-active' : ''; ?>" role="group" aria-roledescription="slide" aria-label="<?php echo (int) ( $i + 1 ) . ' / ' . count( $gc_slides ); ?>" id="slide-<?php echo (int) $i; ?>" style="--bg:url(<?php echo esc_url( $gc_img . $s['bg'] . '-bg.webp' ); ?>)" data-slide>
+					<a class="slide__hit" href="<?php echo esc_url( $s['url'] ); ?>" tabindex="-1" aria-hidden="true" draggable="false"></a>
 					<img class="slide__img" src="<?php echo esc_url( $s['img'] ); ?>" width="1440" height="1800" alt="" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>"<?php echo 0 === $i ? ' fetchpriority="high"' : ''; ?> decoding="async" draggable="false">
 					<div class="wrap slide__in">
 						<div class="slide__copy">
@@ -144,14 +146,39 @@ $gc_new_url = add_query_arg( 'orderby', 'date', gc_shop_url() );
 <?php endif; ?>
 
 
+<?php if ( $gc_uses ) : ?>
+<div class="wrap uses-wrap">
+	<div class="rail uses-rail" data-rail>
+		<button class="rail__btn rail__btn--prev" type="button" aria-label="Poprzednie kategorie" disabled><?php echo gc_icon( 'prev' ); // phpcs:ignore ?></button>
+		<nav class="rail__track uses" aria-label="Wybierz według sportu">
+			<?php foreach ( $gc_uses as $i => $u ) : ?>
+				<a class="use" href="<?php echo esc_url( $u['url'] ); ?>"><img src="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp' ); ?>" srcset="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp' ); ?> 320w, <?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-640.webp' ); ?> 640w" sizes="(max-width: 760px) 42vw, (max-width: 1100px) 24vw, 19vw" width="320" height="400" alt="" loading="<?php echo $i < 5 ? 'eager' : 'lazy'; ?>" decoding="async"><span class="use__label"><?php echo esc_html( $u['label'] ); ?></span></a>
+			<?php endforeach; ?>
+		</nav>
+		<button class="rail__btn rail__btn--next" type="button" aria-label="Następne kategorie"><?php echo gc_icon( 'next' ); // phpcs:ignore ?></button>
+	</div>
+</div>
+<?php endif; ?>
+
+<?php if ( $gc_spartan ) : ?>
 <section class="section" aria-labelledby="new-h">
 	<div class="wrap">
-		<div class="section__head"><h2 id="new-h">Nowości</h2><a class="link-u" href="<?php echo esc_url( $gc_new_url ); ?>">Zobacz wszystko</a></div>
-		<?php $gc_rail( array(), 'Nowości' ); ?>
+		<div class="section__head"><h2 id="new-h">Nowości</h2><a class="link-u" href="<?php echo esc_url( gc_search_url( 'Spartan' ) ); ?>">Zobacz wszystko</a></div>
+		<?php $gc_rail( $gc_spartan, 'Nowości' ); ?>
 	</div>
 </section>
+<?php endif; ?>
 
-<section class="section" aria-labelledby="sets-h">
+<?php if ( $gc_best_url ) : ?>
+<section class="section" aria-labelledby="best-h">
+	<div class="wrap">
+		<div class="section__head"><h2 id="best-h">Bestsellery</h2><a class="link-u" href="<?php echo esc_url( $gc_best_url ); ?>">Zobacz wszystko</a></div>
+		<?php $gc_rail( array( 'category' => array( 'zestawy-kompresyjne-meskie-2w1' ) ), 'Bestsellery' ); ?>
+	</div>
+</section>
+<?php endif; ?>
+
+<section class="section m-hide" aria-labelledby="sets-h">
 	<div class="wrap">
 		<div class="section__head"><h2 id="sets-h">Zestawy kompresyjne</h2><a class="link-u" href="<?php echo esc_url( gc_cat_url( 'zestawy-kompresyjne-meskie' ) ); ?>">Zobacz wszystko</a></div>
 		<?php $gc_rail( array( 'category' => array( 'zestawy-kompresyjne-meskie' ) ), 'Zestawy kompresyjne' ); ?>
