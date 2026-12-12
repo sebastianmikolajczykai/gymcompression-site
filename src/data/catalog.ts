@@ -82,6 +82,20 @@ export const collections: Collection[] = [
     parent: 'zestawy-kompresyjne',
     intro: 'Zestawy z linii Spartan: od 2 do 5 elementów w jednym komplecie.',
   },
+  // Linia Gym Compression jako druga marka obok Spartan (Sebastian 12.12.2026: na stronie głównej dwie marki zamiast 2w1 do 7w1).
+  {
+    path: 'zestawy-kompresyjne/gym-compression',
+    name: 'Gym Compression',
+    h1: 'Zestawy kompresyjne Gym Compression',
+    title: 'Zestawy kompresyjne Gym Compression męskie | Gym Compression',
+    desc: 'Zestawy kompresyjne z linii Gym Compression: komplety 2w1, 3w1, 4w1, 5w1 i 7w1 dla mężczyzn na siłownię, bieganie i sporty walki.',
+    woo: ['zestawy-kompresyjne-meskie', 'zestawy-kompresyjne-meskie-2w1', 'zestawy-kompresyjne-meskie-3w1', 'zestawy-kompresyjne-meskie-4w1', 'zestawy-kompresyjne-meskie-5w1', 'zestawy-kompresyjne-meskie-7w1'],
+    old: [],
+    ownSeo: true,
+    line: 'Gym Compression',
+    parent: 'zestawy-kompresyjne',
+    intro: 'Zestawy z linii Gym Compression: od 2 do 7 elementów w jednym komplecie.',
+  },
   {
     path: 'rashguardy',
     name: 'Rashguardy',
@@ -209,6 +223,7 @@ export interface NavItem { label: string; path: string; cols?: { title: string; 
 const SETS: NavLink[] = [
   { path: 'zestawy-kompresyjne', label: 'Wszystkie zestawy' },
   ...['2w1', '3w1', '4w1', '5w1', '7w1'].map((n) => ({ path: `zestawy-kompresyjne/${n}` })),
+  { path: 'zestawy-kompresyjne/gym-compression' },
   { path: 'zestawy-kompresyjne/spartan' },
 ];
 export const mainNav: NavItem[] = [

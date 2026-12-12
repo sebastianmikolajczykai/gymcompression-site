@@ -1,0 +1,60 @@
+---
+// Telefon: główne kategorie tekstem z rozwijaną listą (jak menu sport2000.pl), na samej górze strony głównej.
+// Na komputerze to samo robi menu w nagłówku, więc tu jest ukryte powyżej 960 px. Sebastian 12.12.2026: bez zdjęć.
+import { mainNav, byPath, type NavLink } from '../data/catalog';
+import { href as hrefPl } from '../lib/shop';
+import { langOf, t } from '../i18n';
+const L = langOf(Astro.url.pathname);
+const href = (p: string) => hrefPl(p, L);
+const linkName = (l: NavLink) => t(L, l.label ?? byPath(l.path)!.name);
+---
+<nav class="mcats" aria-label={t(L, 'Główne kategorie')} data-mcats>
+  <ul class="mcats__bar">
+    {mainNav.map((n) => (
+      <li>
+        {n.cols ? (
+          <details class="mcats__dd">
+            <summary class:list={['mcats__top', { 'is-hot': n.hot }]}>{t(L, n.label)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="mcats__panel">
+              <ul>
+                <li><a class="mcats__all" href={href(n.path)}>{t(L, n.all ?? 'Zobacz wszystko')}</a></li>
+                {n.cols.flatMap((c) => c.links).filter((l) => l.path !== n.path).map((l) => <li><a class={l.sub ? 'is-sub' : undefined} href={href(l.path)}>{linkName(l)}</a></li>)}
+              </ul>
+            </div>
+          </details>
+        ) : (
+          <a class:list={['mcats__top', { 'is-hot': n.hot }]} href={href(n.path)}>{t(L, n.label)}</a>
+        )}
+      </li>
+    ))}
+  </ul>
+</nav>
+<style>
+  .mcats { display: none; position: relative; z-index: 20; background: var(--paper, #fff); border-bottom: 1px solid var(--line-2); }
+  @media (max-width: 960px) { .mcats { display: block; } }
+  .mcats__bar { display: flex; justify-content: space-between; gap: .25rem; margin: 0; padding: 0 var(--s-2); list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .mcats__bar::-webkit-scrollbar { display: none; }
+  /* Lista rozwijana pozycjonowana względem całego paska (.mcats), więc przewijanie paska jej nie ucina */
+  .mcats__top { display: flex; align-items: center; gap: .15rem; min-height: 2.9rem; padding: 0 .2rem; font: 600 .76rem/1 var(--f-display); letter-spacing: .03em; text-transform: uppercase; color: var(--ink); text-decoration: none; cursor: pointer; list-style: none; white-space: nowrap; }
+  .mcats__top::-webkit-details-marker { display: none; }
+  .mcats__top svg { width: 12px; height: 12px; transition: transform .2s; }
+  .mcats__top.is-hot { color: var(--tape); }
+  .mcats__dd[open] > .mcats__top { color: var(--tape); }
+  .mcats__dd[open] > .mcats__top svg { transform: rotate(180deg); }
+  .mcats__panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper, #fff); border-top: 1px solid var(--line-2); box-shadow: 0 12px 20px -12px rgb(0 0 0 / .3); }
+  .mcats__panel ul { margin: 0; padding: .25rem var(--s-4) var(--s-3); list-style: none; }
+  .mcats__panel a { display: flex; align-items: center; min-height: 2.75rem; border-bottom: 1px solid var(--line-2); color: var(--ink); text-decoration: none; font-size: .9375rem; }
+  .mcats__panel a.is-sub { padding-left: 1rem; color: var(--graphite); }
+  .mcats__panel .mcats__all { font-weight: 700; }
+  @media (max-width: 359px) { .mcats__top { letter-spacing: .04em; padding: 0 .25rem; } }
+</style>
+<script is:inline>
+  (function () {
+    var m = document.querySelector('[data-mcats]'); if (!m) return;
+    var dd = m.querySelectorAll('details');
+    // Otwarta może być tylko jedna lista; klik poza menu albo Esc zamyka.
+    dd.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) dd.forEach(function (o) { if (o !== d) o.open = false; }); }); });
+    document.addEventListener('click', function (e) { if (!m.contains(e.target)) dd.forEach(function (d) { d.open = false; }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dd.forEach(function (d) { d.open = false; }); });
+  })();
+</script>
