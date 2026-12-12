@@ -128,6 +128,7 @@
 .gc .woocommerce-account .woocommerce, .gc.woocommerce-account .woocommerce { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: var(--s-6); align-items: start; }
 .gc.woocommerce-account:not(.logged-in) .woocommerce { display: block; }
 .gc.woocommerce-account .woocommerce > .woocommerce-notices-wrapper { grid-column: 1 / -1; }
+.gc.woocommerce-account .woocommerce::before, .gc.woocommerce-account .woocommerce::after { content: none; display: none; } /* clearfix Astry zajmował pierwszą komórkę siatki */
 .gc.woocommerce-account .woocommerce-MyAccount-navigation, .gc.woocommerce-account .woocommerce-MyAccount-content { float: none; width: auto; }
 .gc .woocommerce-MyAccount-navigation ul { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); }
 .gc .woocommerce-MyAccount-navigation li { margin: 0; border-bottom: 1px solid var(--line-2); }
