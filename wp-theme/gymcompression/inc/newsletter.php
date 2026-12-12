@@ -332,10 +332,11 @@ add_action( 'woocommerce_init', function () {
 	}
 	woocommerce_register_additional_checkout_field( array(
 		'id'       => 'gymcompression/newsletter',
-		'label'    => gc_nl_t( 'consent_short' ),
-		'location' => 'order',
-		'type'     => 'checkbox',
-		'required' => false,
+		'label'         => gc_nl_t( 'consent_short' ),
+		'optionalLabel' => gc_nl_t( 'consent_short' ),
+		'location'      => 'order',
+		'type'          => 'checkbox',
+		'required'      => false,
 	) );
 } );
 
