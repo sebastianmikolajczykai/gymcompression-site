@@ -198,7 +198,7 @@ add_filter( 'woocommerce_account_menu_items', function ( $items ) {
 		unset( $items['p24-one-click'] );
 	}
 	return $items;
-} );
+}, 99 );
 
 /* ---------- Drobne ---------- */
 // Breadcrumbs w stylu prototypu.
