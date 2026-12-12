@@ -17,8 +17,8 @@ function gc_apply_shop_settings() {
 		'woocommerce_enable_myaccount_registration'       => 'yes',
 		'woocommerce_registration_generate_username'      => 'yes',
 		'woocommerce_registration_generate_password'      => 'no',
-		'woocommerce_registration_privacy_policy_text'    => 'Twoje dane osobowe posłużą do obsługi konta i zamówień oraz w innych celach opisanych w [privacy_policy].',
-		'woocommerce_checkout_privacy_policy_text'        => 'Twoje dane osobowe posłużą do realizacji zamówienia, obsługi konta i w innych celach opisanych w [privacy_policy].',
+		'woocommerce_registration_privacy_policy_text'    => 'Twoje dane osobowe posłużą do obsługi konta i zamówień. Szczegóły znajdziesz w dokumencie [privacy_policy].',
+		'woocommerce_checkout_privacy_policy_text'        => 'Twoje dane osobowe posłużą do realizacji zamówienia i obsługi konta. Szczegóły znajdziesz w dokumencie [privacy_policy].',
 	);
 	foreach ( $opts as $k => $v ) {
 		if ( get_option( $k ) !== $v ) {

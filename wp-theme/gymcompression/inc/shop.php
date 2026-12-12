@@ -181,6 +181,13 @@ function gc_nip_ok( $nip ) {
 	return ( $sum % 11 ) % 10 === (int) $nip[9] && ( $sum % 11 ) !== 10;
 }
 
+/* ---------- Moje konto ---------- */
+// Sklep nie sprzedaje plików do pobrania, więc zakładka „Pobrania” tylko myli klienta.
+add_filter( 'woocommerce_account_menu_items', function ( $items ) {
+	unset( $items['downloads'] );
+	return $items;
+} );
+
 /* ---------- Drobne ---------- */
 // Breadcrumbs w stylu prototypu.
 add_filter( 'woocommerce_breadcrumb_defaults', function ( $d ) {
