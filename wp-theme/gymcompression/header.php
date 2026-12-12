@@ -9,6 +9,8 @@ $gc_help = gc_help_links();
 $gc_acc  = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : wp_login_url();
 $gc_cart = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/' );
 $gc_ship = gc_page_url( 'wysylka-i-dostawa' );
+// Próg darmowej dostawy z WooCommerce > Ustawienia > Wysyłka (domyślnie 300 zł), widoczny w górnym pasku jak na sport2000.pl.
+$gc_free = function_exists( 'gc_free_shipping_min' ) && function_exists( 'wc_format_localized_price' ) ? gc_free_shipping_min() : 0;
 ?><!DOCTYPE html>
 <?php astra_html_before(); ?>
 <html <?php language_attributes(); ?>>
@@ -26,7 +28,7 @@ $gc_ship = gc_page_url( 'wysylka-i-dostawa' );
 <div id="page" class="hfeed site">
 <div class="topbar" role="note">
 	<div class="wrap topbar__in">
-		<p class="topbar__msg"><a href="<?php echo esc_url( $gc_ship ?: $gc_cart ); ?>"><strong>Darmowa dostawa do Paczkomatu InPost i punktu DPD</strong></a></p>
+		<p class="topbar__msg"><a href="<?php echo esc_url( $gc_ship ?: $gc_cart ); ?>"><strong><?php echo $gc_free > 0 ? 'Darmowa dostawa od ' . esc_html( wc_format_localized_price( $gc_free ) ) . ' zł' : 'Darmowa dostawa do Paczkomatu InPost i punktu DPD'; ?></strong></a></p>
 		<nav class="topbar__links" aria-label="Pomoc">
 			<?php foreach ( $gc_help as $h ) : ?><a href="<?php echo esc_url( $h[1] ); ?>"><?php echo esc_html( $h[0] ); ?></a><?php endforeach; ?>
 			<a class="mono" href="tel:<?php echo esc_attr( gc_tel() ); ?>"><?php echo esc_html( str_replace( '+48 ', '', gc_company()['phone'] ) ); ?></a>

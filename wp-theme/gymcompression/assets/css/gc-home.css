@@ -90,17 +90,34 @@
   .use:hover img { transform: scale(1.05); }
   .use__label { position: absolute; left: 1rem; right: .6rem; bottom: 1rem; z-index: 1; display: grid; gap: .45rem; font: 700 clamp(1rem, .7rem + .8vw, 1.5rem)/1.05 var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
   .use__label::after { content: ""; width: 1.4rem; height: 3px; background: var(--tape); }
-  .groups { display: flex; flex-wrap: wrap; gap: var(--s-2); padding-block: var(--s-4) var(--s-5); }
-  .groups a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border: 1px solid var(--line); border-radius: 999px; font-weight: 600; font-size: var(--t-sm); line-height: 1; color: var(--ink); text-decoration: none; background: #fff; }
-  .groups a:hover { border-color: var(--ink); }
+  /* Na samej górze kafelki płci (wzór sport2000.pl): zdjęcie z podpisem, cały kafelek klikalny.
+     Telefon: trzy w rzędzie 3:4; komputer: niskie 5:2, żeby baner został wysoko. */
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--s-3); padding-block: var(--s-4); }
+  .group { position: relative; display: block; aspect-ratio: 5 / 2; overflow: hidden; background: #1d1a1b; border-radius: 4px; text-decoration: none; }
+  .group img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+  .group::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / .72)); }
+  .group:hover img { transform: scale(1.05); }
+  .group__label { position: absolute; left: 1rem; right: .6rem; bottom: .9rem; z-index: 1; display: grid; gap: .4rem; font: 700 clamp(1.1rem, .8rem + .9vw, 1.75rem)/1 var(--f-display); letter-spacing: .03em; text-transform: uppercase; color: #fff; }
+  .group__label::after { content: ""; width: 1.4rem; height: 3px; background: var(--tape); }
+  /* Bez kategorii dziecięcej w sklepie są dwa kafelki: niższe, żeby baner nie uciekał w dół */
+  .group:first-child:nth-last-child(2), .group:first-child:nth-last-child(2) ~ .group { aspect-ratio: 3 / 1; }
+  .group:first-child:nth-last-child(2) img, .group:first-child:nth-last-child(2) ~ .group img { object-position: center 4%; }
+  /* Cały slajd banera prowadzi do kategorii (przycisk zostaje dla klawiatury i czytników) */
+  .slide__hit { position: absolute; inset: 0; z-index: 2; }
+  .slide__in { pointer-events: none; z-index: 3; }
+  .slide__copy .btn-pill { pointer-events: auto; }
   @media (max-width: 760px) {
     .uses-wrap { padding-top: var(--s-3); }
     .uses.rail__track { grid-auto-columns: 42%; gap: var(--s-2); }
     .use__label { left: .6rem; right: .4rem; bottom: .65rem; gap: .3rem; font-size: clamp(.85rem, 3.6vw, 1.05rem); }
     .use__label::after { width: 1rem; height: 2px; }
-    .groups { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-block: var(--s-3); }
-    .groups::-webkit-scrollbar { display: none; }
-    .groups a { flex: 0 0 auto; padding: 0 .95rem; }
+    .groups { gap: var(--s-2); padding-block: var(--s-3); }
+    .group { aspect-ratio: 3 / 4; }
+    .group:first-child:nth-last-child(2), .group:first-child:nth-last-child(2) ~ .group { aspect-ratio: 1 / 1; }
+    .group:first-child:nth-last-child(2) img, .group:first-child:nth-last-child(2) ~ .group img { object-position: center 25%; }
+    .group img { object-position: center 30%; }
+    .group__label { left: .5rem; right: .3rem; bottom: .55rem; gap: .3rem; font-size: clamp(.85rem, 3.8vw, 1.05rem); }
+    .group__label::after { width: 1rem; height: 2px; }
   }
 
   .fit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: start; }
