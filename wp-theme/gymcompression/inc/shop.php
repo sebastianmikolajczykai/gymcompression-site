@@ -185,6 +185,18 @@ function gc_nip_ok( $nip ) {
 // Sklep nie sprzedaje plików do pobrania, więc zakładka „Pobrania” tylko myli klienta.
 add_filter( 'woocommerce_account_menu_items', function ( $items ) {
 	unset( $items['downloads'] );
+	// „Płatności One click” (Przelewy24) pokazuje zapisane karty. Gdy szybka płatność jest wyłączona
+	// dla karty i BLIK, zakładka jest zawsze pusta, więc ją chowamy. Po włączeniu One click wraca sama.
+	$one = false;
+	foreach ( array( 'p24-card', 'p24-blik' ) as $gw ) {
+		$o = get_option( 'woocommerce_' . $gw . '_settings' );
+		if ( is_array( $o ) && 'yes' === ( $o['enabled'] ?? '' ) && 'yes' === ( $o['one_click_enabled'] ?? '' ) ) {
+			$one = true;
+		}
+	}
+	if ( ! $one ) {
+		unset( $items['p24-one-click'] );
+	}
 	return $items;
 } );
 
