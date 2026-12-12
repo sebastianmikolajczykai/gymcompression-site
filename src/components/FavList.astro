@@ -1,0 +1,40 @@
+---
+// Lista ulubionych (serduszko). Wzór: lista zakupowa sport2000.pl. W sklepie WooCommerce to samo robi
+// wp-theme/gymcompression/inc/favorites.php: gość w przeglądarce, zalogowany klient na koncie.
+// Prototyp nie ma kont, więc lista żyje w localStorage (window.gcFav w Base.astro). Karty produktów są
+// wyrenderowane z góry i ukryte; skrypt pokazuje tylko ulubione, w kolejności dodania (najnowsze pierwsze).
+import ProductCard from './ProductCard.astro';
+import { products, href as hrefPl } from '../lib/shop';
+import { langOf, t } from '../i18n';
+const L = langOf(Astro.url.pathname);
+const forms = ['produkt', 'produkty', 'produktów'].map((f) => t(L, f));
+---
+<div class="fav-list" data-fav-list data-forms={forms.join('|')} data-lang={L}>
+  <div class="fav-empty" data-fav-empty>
+    <span class="fav-empty__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/></svg></span>
+    <h2 class="fav-empty__h">{t(L, 'Lista ulubionych jest pusta')}</h2>
+    <p>{t(L, 'Kliknij serduszko przy produkcie, a zapiszemy go tutaj na później.')}</p>
+    <a class="btn" href={hrefPl('sklep', L)}>{t(L, 'Rozpocznij zakupy')}</a>
+  </div>
+  <p class="fav-count-line" data-fav-total hidden></p>
+  <ul class="grid fav-grid" data-fav-grid>
+    {products.map((p) => <li data-fav-item={p.id} hidden><ProductCard p={p} /></li>)}
+  </ul>
+  <p class="fav-note">{t(L, 'W tym pokazie ulubione zapisują się w tej przeglądarce. W sklepie po zalogowaniu lista zapisze się na koncie i będzie widoczna na każdym urządzeniu.')}</p>
+</div>
+<script is:inline>
+  (function () {
+    var box = document.querySelector('[data-fav-list]'); if (!box) return;
+    var grid = box.querySelector('[data-fav-grid]'), empty = box.querySelector('[data-fav-empty]'), total = box.querySelector('[data-fav-total]');
+    var f = box.dataset.forms.split('|'), en = box.dataset.lang === 'en';
+    function word(n) { if (n === 1) return f[0]; if (en) return f[1]; var a = n % 10, b = n % 100; return a >= 2 && a <= 4 && (b < 12 || b > 14) ? f[1] : f[2]; }
+    function render() {
+      var ids = window.gcFav ? window.gcFav.read() : [];
+      var items = grid.querySelectorAll('[data-fav-item]'), n = 0;
+      items.forEach(function (li) { var i = ids.indexOf(Number(li.dataset.favItem)); li.hidden = i < 0; li.style.order = i < 0 ? '' : String(i); if (i > -1) n++; });
+      empty.hidden = n > 0; total.hidden = n === 0; total.textContent = n + ' ' + word(n);
+    }
+    render();
+    document.addEventListener('gc:fav', render);
+  })();
+</script>

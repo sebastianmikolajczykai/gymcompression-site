@@ -115,6 +115,7 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
           <div class="buy__price"><span class:list={['price', { 'price--sale': sale }]}>{pln(p.price)}</span><span class="unit">/ {p0.setItems.length ? t(L, 'zestaw') : t(L, 'szt.')}</span>{sale && <><s class="price--old">{pln(sale.ref)}</s><span class="buy__pct">−{sale.pct}%</span></>}</div>
           {sale && <p class="buy__omnibus">{t(L, 'Najniższa cena z 30 dni przed obniżką:')} {pln(sale.ref)}</p>}
           <button class="btn btn--block" type="submit" disabled={!p.inStock}>{p.inStock ? t(L, 'Dodaj do koszyka') : t(L, 'Chwilowo niedostępny')}</button>
+          <button type="button" class="fav-pdp" data-fav={p.id} aria-pressed="false"><span>{t(L, 'Ulubione')}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/></svg></button>
           <div class="buy__ok" data-ok hidden role="status"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{t(L, 'Dodano do koszyka.')}</p><a class="btn btn--ghost btn--block" href={href('koszyk')}>{t(L, 'Przejdź do koszyka')}</a></div>
           <ul class="buy__facts">
             <li><span class="dot" style={p.inStock ? '' : 'background:var(--warn)'}></span>{p.inStock ? (p.stockText || t(L, 'Dostępny')) : t(L, 'Brak w magazynie')}</li>
