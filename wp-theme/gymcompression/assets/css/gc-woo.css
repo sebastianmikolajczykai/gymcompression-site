@@ -136,6 +136,7 @@
 .gc .woocommerce-MyAccount-navigation li a { display: block; padding: .85rem 1rem; text-decoration: none; font-weight: 600; color: var(--graphite); }
 .gc .woocommerce-MyAccount-navigation li.is-active a { color: var(--ink); box-shadow: inset 3px 0 0 var(--tape); background: var(--chalk); }
 .gc .u-columns.col2-set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-6); }
+.gc .u-columns.col2-set::before, .gc .u-columns.col2-set::after { content: none; display: none; }
 .gc .u-columns.col2-set .u-column1, .gc .u-columns.col2-set .u-column2 { float: none; width: auto; max-width: none; }
 .gc .woocommerce form.login, .gc .woocommerce form.register, .gc .woocommerce form.lost_reset_password { margin: 0; padding: var(--s-5); border: 1px solid var(--line); border-radius: 0; }
 .gc .woocommerce form .form-row input.input-text, .gc .woocommerce form .form-row select, .gc .woocommerce form .form-row textarea { min-height: 3rem; border: 1px solid var(--line); border-radius: 0; padding: .5rem .9rem; }
