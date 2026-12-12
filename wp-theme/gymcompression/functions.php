@@ -18,6 +18,7 @@ function gc_v( $rel ) {
 require GC_DIR . '/inc/data.php';
 require GC_DIR . '/inc/setup.php';
 require GC_DIR . '/inc/shop.php';
+require GC_DIR . '/inc/newsletter.php';
 
 /* ---------- Style, fonty, skrypty ---------- */
 add_action( 'wp_enqueue_scripts', function () {
@@ -32,6 +33,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( is_page( 'tabela-rozmiarow' ) ) {
 		wp_enqueue_style( 'gc-sizes', GC_URI . '/assets/css/gc-sizes.css', array( 'gc-base' ), gc_v( 'assets/css/gc-sizes.css' ) );
 	}
+	wp_enqueue_style( 'gc-newsletter', GC_URI . '/assets/css/gc-newsletter.css', array( 'gc-base' ), gc_v( 'assets/css/gc-newsletter.css' ) );
+	wp_enqueue_script( 'gc-newsletter', GC_URI . '/assets/js/gc-newsletter.js', array(), gc_v( 'assets/js/gc-newsletter.js' ), true );
 	wp_enqueue_script( 'gc', GC_URI . '/assets/js/gc.js', array(), gc_v( 'assets/js/gc.js' ), true );
 	wp_localize_script( 'gc', 'gcData', array(
 		'store'  => esc_url_raw( rest_url( 'wc/store/v1/products' ) ),
