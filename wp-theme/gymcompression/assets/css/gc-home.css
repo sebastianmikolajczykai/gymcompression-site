@@ -25,8 +25,7 @@
   .hero.js .slide.is-active .slide__eyebrow { transition-delay: .3s; }
   .hero.js .slide.is-active .slide__title { transition-delay: .42s; }
   .hero.js .slide.is-active .btn-pill { transition-delay: .54s; }
-  .hero.js .slide__img { scale: 1.06; transition: scale 1.2s ease; }
-  .hero.js .slide.is-active .slide__img { scale: 1; transition: scale 7s cubic-bezier(.2, .6, .3, 1); }
+  /* 12.12.2026: bez przybliżania zdjęcia (efekt ucinał stopy i głowy) */
   .hero__ctrl { position: absolute; z-index: 5; left: 0; right: 0; bottom: 1.1rem; display: flex; justify-content: center; pointer-events: none; }
   .hero__dots { display: flex; gap: .5rem; pointer-events: auto; }
   .hero__dots button { position: relative; width: 2rem; height: 3px; padding: 0; border: 0; border-radius: 2px; background: rgb(255 255 255 / .4); overflow: visible; }
@@ -48,13 +47,18 @@
   .hero__pause .i-play, .hero__pause[aria-pressed="true"] .i-pause { display: none; }
   .hero__pause[aria-pressed="true"] .i-play { display: block; }
   @media (max-width: 760px) {
-    .slide { height: auto; aspect-ratio: 1 / 1; max-height: 68vh; }
-    /* Telefon: kadr przyklejony do góry zdjęcia, więc ucinany jest tylko dół (nogi), nigdy głowa */
-    .slide__img { inset: 0; left: 0; width: 100%; height: 100%; translate: none; object-fit: cover; object-position: center top; -webkit-mask-image: none; mask-image: none; }
-    .slide::after { content: ""; position: absolute; z-index: 1; inset: 35% 0 0 0; background: linear-gradient(180deg, rgb(29 26 27 / 0), rgb(29 26 27 / .92) 70%); }
-    .slide__in { align-items: end; padding-bottom: 4rem; }
-    .slide__copy { gap: var(--s-4); }
-    .slide__title { font-size: clamp(2rem, 9vw, 2.6rem); }
+    /* Telefon (12.12.2026, format jak sport2000.pl): slajd 4:5, zdjęcie w całości, tekst na dole zdjęcia */
+    .slide { height: auto; aspect-ratio: 4 / 5; }
+    .slide::before { content: ""; position: absolute; inset: 0; background: #181516 var(--bg) center / cover no-repeat; }
+    .slide__img { inset: 0; left: 0; width: 100%; height: 100%; translate: none; object-fit: contain; object-position: center; -webkit-mask-image: none; mask-image: none; }
+    .slide::after { content: ""; position: absolute; z-index: 1; inset: 55% 0 0 0; background: linear-gradient(180deg, rgb(24 21 22 / 0), rgb(24 21 22 / .82) 75%); }
+    .slide__in { align-items: end; padding-bottom: 3.4rem; }
+    .slide__copy { gap: .6rem; }
+    .slide__eyebrow { font-size: .6875rem; gap: .6rem; }
+    .slide__eyebrow::before { width: 1.5rem; height: 2px; }
+    .slide__title { font-size: clamp(1.35rem, 6.4vw, 1.75rem); }
+    .slide__copy .btn-pill { min-height: 2.75rem; gap: .8rem; padding-left: 1.1rem; font-size: .8125rem; }
+    .slide__copy .btn-pill::after { width: 2.15rem; height: 2.15rem; }
     .hero__ctrl { bottom: 1.6rem; }
     .hero__pause { bottom: -1.35rem; right: .5rem; width: 2.75rem; height: 2.75rem; background: transparent; }
     /* Telefon: strzałki w dolnym pasku po obu stronach wskaźników */
@@ -90,34 +94,41 @@
   .use:hover img { transform: scale(1.05); }
   .use__label { position: absolute; left: 1rem; right: .6rem; bottom: 1rem; z-index: 1; display: grid; gap: .45rem; font: 700 clamp(1rem, .7rem + .8vw, 1.5rem)/1.05 var(--f-display); letter-spacing: .02em; text-transform: uppercase; color: #fff; }
   .use__label::after { content: ""; width: 1.4rem; height: 3px; background: var(--tape); }
-  /* Na samej górze kafelki płci (wzór sport2000.pl): zdjęcie z podpisem, cały kafelek klikalny.
-     Telefon: trzy w rzędzie 3:4; komputer: niskie 5:2, żeby baner został wysoko. */
-  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--s-3); padding-block: var(--s-4); }
-  .group { position: relative; display: block; aspect-ratio: 5 / 2; overflow: hidden; background: #1d1a1b; border-radius: 4px; text-decoration: none; }
-  .group img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-  .group::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / .72)); }
-  .group:hover img { transform: scale(1.05); }
-  .group__label { position: absolute; left: 1rem; right: .6rem; bottom: .9rem; z-index: 1; display: grid; gap: .4rem; font: 700 clamp(1.1rem, .8rem + .9vw, 1.75rem)/1 var(--f-display); letter-spacing: .03em; text-transform: uppercase; color: #fff; }
-  .group__label::after { content: ""; width: 1.4rem; height: 3px; background: var(--tape); }
-  /* Bez kategorii dziecięcej w sklepie są dwa kafelki: niższe, żeby baner nie uciekał w dół */
-  .group:first-child:nth-last-child(2), .group:first-child:nth-last-child(2) ~ .group { aspect-ratio: 3 / 1; }
-  .group:first-child:nth-last-child(2) img, .group:first-child:nth-last-child(2) ~ .group img { object-position: center 4%; }
+  /* Telefon: główne kategorie tekstem z rozwijaną listą (jak menu sport2000.pl); na komputerze jest menu w nagłówku */
+  .mcats { display: none; position: relative; z-index: 20; background: #fff; border-bottom: 1px solid var(--line-2); }
+  @media (max-width: 960px) { .mcats { display: block; } }
+  .mcats__bar { display: flex; justify-content: space-between; gap: .25rem; margin: 0; padding: 0 var(--s-2); list-style: none; overflow-x: auto; scrollbar-width: none; }
+  .mcats__bar::-webkit-scrollbar { display: none; }
+  .mcats__top { display: flex; align-items: center; gap: .15rem; min-height: 2.9rem; padding: 0 .2rem; font: 600 .76rem/1 var(--f-display); letter-spacing: .03em; text-transform: uppercase; color: var(--ink); text-decoration: none; cursor: pointer; list-style: none; white-space: nowrap; }
+  .mcats__top::-webkit-details-marker { display: none; }
+  .mcats__top svg { width: 12px; height: 12px; transition: transform .2s; }
+  .mcats__top.is-hot, .mcats__dd[open] > .mcats__top { color: var(--tape); }
+  .mcats__dd[open] > .mcats__top svg { transform: rotate(180deg); }
+  .mcats__panel { position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-top: 1px solid var(--line-2); box-shadow: 0 12px 20px -12px rgb(0 0 0 / .3); }
+  .mcats__panel ul { margin: 0; padding: .25rem var(--s-4) var(--s-3); list-style: none; }
+  .mcats__panel a { display: flex; align-items: center; min-height: 2.75rem; border-bottom: 1px solid var(--line-2); color: var(--ink); text-decoration: none; font-size: .9375rem; }
+  .mcats__panel .mcats__all { font-weight: 700; }
+  /* Dwie marki pod banerem zamiast 2w1 do 7w1 */
+  .sets--brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sets--brands a { border: 1px solid var(--line); padding: var(--s-5) var(--s-3); }
+  .sets--brands a:hover { border-color: var(--ink); }
+  .sets--brands strong { text-transform: uppercase; letter-spacing: .06em; font-size: clamp(1.3rem, .9rem + 1.6vw, 2.4rem); }
   /* Cały slajd banera prowadzi do kategorii (przycisk zostaje dla klawiatury i czytników) */
   .slide__hit { position: absolute; inset: 0; z-index: 2; }
   .slide__in { pointer-events: none; z-index: 3; }
   .slide__copy .btn-pill { pointer-events: auto; }
   @media (max-width: 760px) {
     .uses-wrap { padding-top: var(--s-3); }
-    .uses.rail__track { grid-auto-columns: 42%; gap: var(--s-2); }
+    /* Jak sport2000.pl na telefonie: duży kafelek (ok. 1,6 widoczne), strzałka dalej */
+    .uses.rail__track { grid-auto-columns: 60%; gap: var(--s-2); }
+    .uses-rail .rail__btn { display: grid; width: 2.5rem; height: 2.5rem; top: calc(50% - 1.25rem); }
+    .uses-rail .rail__btn[disabled] { display: none; }
     .use__label { left: .6rem; right: .4rem; bottom: .65rem; gap: .3rem; font-size: clamp(.85rem, 3.6vw, 1.05rem); }
     .use__label::after { width: 1rem; height: 2px; }
-    .groups { gap: var(--s-2); padding-block: var(--s-3); }
-    .group { aspect-ratio: 3 / 4; }
-    .group:first-child:nth-last-child(2), .group:first-child:nth-last-child(2) ~ .group { aspect-ratio: 1 / 1; }
-    .group:first-child:nth-last-child(2) img, .group:first-child:nth-last-child(2) ~ .group img { object-position: center 25%; }
-    .group img { object-position: center 30%; }
-    .group__label { left: .5rem; right: .3rem; bottom: .55rem; gap: .3rem; font-size: clamp(.85rem, 3.8vw, 1.05rem); }
-    .group__label::after { width: 1rem; height: 2px; }
+    .sets--brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sets--brands a { padding: var(--s-4) var(--s-2); }
+    .sets--brands strong { font-size: clamp(1.05rem, 5vw, 1.4rem); letter-spacing: .03em; }
+    .sets--brands span { font-size: var(--t-xs); }
   }
 
   .fit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: start; }

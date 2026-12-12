@@ -61,6 +61,7 @@ function gc_nav() {
 	foreach ( array( '2w1', '3w1', '4w1', '5w1', '7w1' ) as $n ) {
 		$sets[] = array( 'label' => 'Zestawy ' . $n, 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie-' . $n ) );
 	}
+	$sets[] = array( 'label' => 'Gym Compression', 'url' => gc_search_url( 'Gym Compression' ) );
 	$sets[] = array( 'label' => 'Edycja Spartan', 'url' => gc_search_url( 'Spartan' ) );
 
 	$items = array(
