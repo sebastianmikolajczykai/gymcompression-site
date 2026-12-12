@@ -115,8 +115,12 @@ function gc_asset_list() {
 		$f[ 'assets/img/' . $n . '-bg.webp' ] = 'img/hero/' . $n . '-bg.webp';
 	}
 	$f['assets/img/damskie-slajd.webp']     = 'img/p/allegro-3w1-gym-compression-noir-fit-bluza-top-legginsy-2-960.webp';
-	$f['assets/img/damskie-kafelek.webp']   = 'img/p/allegro-top-sportowy-gym-compression-noir-fit-2-960.webp';
-	$f['assets/img/dzieciece-kafelek.webp'] = 'img/p/allegro-5w1-spartan-dzieciecy-9-960.webp';
+	// Kafelki kategorii według zastosowania (te same pliki co public/img/uz w prototypie).
+	foreach ( array( 'bieganie', 'rower', 'outdoor', 'fitness', 'trening', 'walki', 'pilka', 'zima', 'joga', 'dzieci' ) as $n ) {
+		foreach ( array( 320, 640 ) as $w ) {
+			$f[ 'assets/img/uz/' . $n . '-' . $w . '.webp' ] = 'img/uz/' . $n . '-' . $w . '.webp';
+		}
+	}
 	return $f;
 }
 function gc_missing_assets() {
@@ -124,7 +128,8 @@ function gc_missing_assets() {
 }
 /** Pobiera brakujące pliki z prototypu strony (ten sam zestaw plików co w paczce motywu). */
 function gc_fetch_assets() {
-	$base = 'https://gymcompression-prototyp.onrender.com/';
+	// Źródło plików: prototyp na Render (gałąź main). Do testu na kopii można podać inne źródło filtrem gc_asset_base.
+	$base = apply_filters( 'gc_asset_base', 'https://gymcompression-prototyp.onrender.com/' );
 	$done = array();
 	foreach ( gc_missing_assets() as $dst => $src ) {
 		$r = wp_remote_get( $base . $src, array( 'timeout' => 20 ) );

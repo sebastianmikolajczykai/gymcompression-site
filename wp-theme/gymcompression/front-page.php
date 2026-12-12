@@ -17,13 +17,35 @@ $gc_slides = array(
 );
 $gc_slides = array_values( array_filter( $gc_slides, fn( $s ) => $s['url'] ) );
 
-$gc_tiles = array(
-	array( 'img' => $gc_up . '2026/04/spartan-black-and-blue-rashguard-2.webp', 'label' => 'Męskie', 'url' => gc_cat_url( 'odziez-meska' ) ),
-	array( 'img' => $gc_img . 'damskie-kafelek.webp', 'pos' => 'center top', 'label' => 'Damskie', 'url' => gc_cat_url( 'odziez-damska' ) ),
-	array( 'img' => $gc_img . 'dzieciece-kafelek.webp', 'label' => 'Dziecięce', 'url' => gc_kids_url() ),
-	array( 'img' => $gc_up . '2026/04/spartan-zestaw-meski-5w1-black-and-grey.webp', 'label' => 'Zestawy', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
+// Kategorie według zastosowania na górze strony (wzór sport2000.pl, ustalenia z Danielem 7.12.2026).
+// Zdjęcia wybrane przez Sebastiana 11.12.2026: assets/img/uz/<img>-320/640.webp, źródła w scripts/zastosowania/ZRODLA.md repozytorium.
+// Sportowe zastosowania prowadzą do zestawów, dopóki w sklepie nie ma tagów zastosowań. Dziecko na końcu.
+// Kafelek dla dzieci pokazuje się tylko, gdy w sklepie jest kategoria dziecięca I włączony jest filtr gc_show_kids_tile
+// (zgoda Daniela na zdjęcie dziecka do potwierdzenia): add_filter( 'gc_show_kids_tile', '__return_true' );
+$gc_sets_url = gc_cat_url( 'zestawy-kompresyjne-meskie' );
+$gc_uses     = array(
+	array( 'img' => 'bieganie', 'label' => 'Bieganie', 'url' => $gc_sets_url ),
+	array( 'img' => 'rower', 'label' => 'Rower', 'url' => $gc_sets_url ),
+	array( 'img' => 'outdoor', 'label' => 'Outdoor i góry', 'url' => $gc_sets_url ),
+	array( 'img' => 'fitness', 'label' => 'Fitness i siłownia', 'url' => $gc_sets_url ),
+	array( 'img' => 'trening', 'label' => 'Trening funkcjonalny', 'url' => $gc_sets_url ),
+	array( 'img' => 'walki', 'label' => 'Sporty walki', 'url' => gc_cat_url( 'rashguardy-dlugi-rekaw' ) ),
+	array( 'img' => 'pilka', 'label' => 'Piłka nożna', 'url' => $gc_sets_url ),
+	array( 'img' => 'zima', 'label' => 'Sporty zimowe', 'url' => $gc_sets_url ),
+	array( 'img' => 'joga', 'label' => 'Joga i stretching', 'url' => gc_cat_url( 'odziez-damska' ) ),
+	array( 'img' => 'dzieci', 'label' => 'Dla dzieci', 'url' => apply_filters( 'gc_show_kids_tile', false ) ? gc_kids_url() : '' ),
 );
-$gc_tiles = array_values( array_filter( $gc_tiles, fn( $t ) => $t['url'] ) );
+$gc_uses = array_values( array_filter( $gc_uses, fn( $t ) => $t['url'] ) );
+
+// Pod nimi podział uzupełniający: płeć i zestawy jako lekki pasek linków (jak w prototypie).
+$gc_groups = array(
+	array( 'label' => 'Mężczyźni', 'url' => gc_cat_url( 'odziez-meska' ) ),
+	array( 'label' => 'Kobiety', 'url' => gc_cat_url( 'odziez-damska' ) ),
+	array( 'label' => 'Dzieci', 'url' => gc_kids_url() ),
+	array( 'label' => 'Zestawy', 'url' => $gc_sets_url ),
+	array( 'label' => 'Wszystkie produkty', 'url' => gc_shop_url() ),
+);
+$gc_groups = array_values( array_filter( $gc_groups, fn( $g ) => $g['url'] ) );
 
 /** Najniższa cena w kategorii (do paska zestawów). */
 $gc_from = function ( $slug ) {
@@ -69,6 +91,24 @@ $gc_rail = function ( $args, $label ) {
 $gc_new_url = add_query_arg( 'orderby', 'date', gc_shop_url() );
 ?>
 <div id="primary" class="content-area home-main">
+<?php if ( $gc_uses ) : ?>
+<div class="wrap uses-wrap">
+	<div class="rail uses-rail" data-rail>
+		<button class="rail__btn rail__btn--prev" type="button" aria-label="Poprzednie kategorie" disabled><?php echo gc_icon( 'prev' ); // phpcs:ignore ?></button>
+		<nav class="rail__track uses" aria-label="Wybierz według sportu">
+			<?php foreach ( $gc_uses as $i => $u ) : ?>
+				<a class="use" href="<?php echo esc_url( $u['url'] ); ?>"><img src="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp' ); ?>" srcset="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp' ); ?> 320w, <?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-640.webp' ); ?> 640w" sizes="(max-width: 760px) 42vw, (max-width: 1100px) 24vw, 19vw" width="320" height="400" alt="" loading="<?php echo $i < 5 ? 'eager' : 'lazy'; ?>" decoding="async"><span class="use__label"><?php echo esc_html( $u['label'] ); ?></span></a>
+			<?php endforeach; ?>
+		</nav>
+		<button class="rail__btn rail__btn--next" type="button" aria-label="Następne kategorie"><?php echo gc_icon( 'next' ); // phpcs:ignore ?></button>
+	</div>
+</div>
+<?php endif; ?>
+<?php if ( $gc_groups ) : ?>
+<nav class="wrap groups" aria-label="Kategorie">
+	<?php foreach ( $gc_groups as $g ) : ?><a href="<?php echo esc_url( $g['url'] ); ?>"><?php echo esc_html( $g['label'] ); ?></a><?php endforeach; ?>
+</nav>
+<?php endif; ?>
 <section class="hero" aria-roledescription="carousel" aria-label="Polecane kategorie" data-hero>
 	<div class="hero__viewport">
 		<div class="hero__track" id="hero-track" data-hero-track aria-live="off">
@@ -103,11 +143,6 @@ $gc_new_url = add_query_arg( 'orderby', 'date', gc_shop_url() );
 </nav>
 <?php endif; ?>
 
-<section class="wrap tiles" aria-label="Kategorie" style="--n:<?php echo (int) count( $gc_tiles ); ?>">
-	<?php foreach ( $gc_tiles as $t ) : ?>
-		<a class="tile" href="<?php echo esc_url( $t['url'] ); ?>"><img src="<?php echo esc_url( $t['img'] ); ?>" width="960" height="1200" alt="" loading="lazy" decoding="async"<?php echo ! empty( $t['pos'] ) ? ' style="object-position:' . esc_attr( $t['pos'] ) . '"' : ''; ?>><span class="tile__label"><?php echo esc_html( $t['label'] ); ?></span></a>
-	<?php endforeach; ?>
-</section>
 
 <section class="section" aria-labelledby="new-h">
 	<div class="wrap">
