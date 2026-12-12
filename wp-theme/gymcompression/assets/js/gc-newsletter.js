@@ -14,7 +14,7 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) { email.setAttribute('aria-invalid', 'true'); say(text('email'), 'is-err'); email.focus(); return; }
     if (!consent.checked) { consent.setAttribute('aria-invalid', 'true'); say(text('consent'), 'is-err'); consent.focus(); return; }
     btn.disabled = true;
-    fetch(form.action, { method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: { Accept: 'application/json' } })
+    fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: { Accept: 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         say(d.msg || text('fail'), d.ok ? 'is-ok' : 'is-err');
