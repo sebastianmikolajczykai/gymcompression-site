@@ -53,6 +53,27 @@ const slides = [
   { img: IMG('hero-sporty-walki-hq'), hq: true, wide: 'sporty-walki', mpos: 'center 45%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
   { img: IMG('hero-damski-zestaw-caly'), wide: 'damskie', mpos: 'center 30%', eyebrow: 'Damskie', title: 'Kompresja dla kobiet', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
 ];
+// Pomysły na kreatywne slajdy (ukryte bloki div[hidden][data-fx], zdjęcia w nich się nie ładują, dopóki slajd nie zostanie użyty)
+// Pomysły na kreatywne slajdy (13.12.2026, do wyboru przez Sebastiana). Domyślnie WYŁĄCZONE: pokazują się tylko pod adresem
+// z ?pomysl=1, 2 albo 3 i wtedy zastępują pierwszy slajd. Zdjęcia: sesja zestawu 7w1 Obsidian Black ze sklepu Daniela.
+// Teksty tylko z danych produktu (setItems, spec), bez wymyślonych cech.
+const LX = (o: { pl: string; en: string; uk: string }) => o[L as 'pl' | 'en' | 'uk'] || o.pl;
+const FX7 = '2025-10-gymcompression-zestaw-meski-7w1-obsidian-black';
+const fxLooks = [
+  { img: `${FX7}-rasguard`, label: { pl: 'Rashguard z długim rękawem', en: 'Long sleeve rashguard', uk: 'Рашгард з довгим рукавом' } },
+  { img: `${FX7}-koszulka`, label: { pl: 'Koszulka z krótkim rękawem', en: 'Short sleeve T-shirt', uk: 'Футболка з коротким рукавом' } },
+  { img: `${FX7}-bokserka`, label: { pl: 'Bokserka sportowa', en: 'Sports tank top', uk: 'Спортивна майка' } },
+  { img: `${FX7}-spodenki-kompresyjne`, label: { pl: 'Spodenki kompresyjne', en: 'Compression shorts', uk: 'Компресійні шорти' } },
+  { img: `${FX7}-legginsy`, label: { pl: 'Spodnie kompresyjne', en: 'Compression tights', uk: 'Компресійні штани' } },
+  { img: `${FX7}-bluza`, label: { pl: 'Bluza z kapturem', en: 'Hooded sweatshirt', uk: 'Худі з капюшоном' } },
+];
+const fxLens = [
+  { pl: '92% poliester, 8% spandex', en: '92% polyester, 8% spandex', uk: '92% поліестер, 8% спандекс' },
+  { pl: 'Rozciągliwość od 10 do 20%', en: 'Stretch from 10 to 20%', uk: 'Розтяжність від 10 до 20%' },
+  { pl: 'Termoaktywna i szybkoschnąca', en: 'Thermoactive and quick drying', uk: 'Термоактивна та швидковисихаюча' },
+];
+const fxMosaic = [[`${FX7}-rasguard`, `${FX7}-bokserka`, 'hero-zestaw-meski-caly'], [`${FX7}-legginsy`, `${FX7}-koszulka`, `${FX7}-bluza`], [`${FX7}-spodenki-kompresyjne`, 'hero-bieganie-park', `${FX7}-rasguard`]];
+const fxHref = href(productPath(hero));
 // Na górze strony: kategorie według zastosowania (Daniel 7.12.2026, układ wzorem sport2000: duże zdjęcia z podpisem na dole).
 // 11.12.2026: 10 kategorii i zdjęcia wybrane przez Sebastiana (makieta zdjecia-kategorii-2026-12-11, wersja 6).
 // Dziecko na końcu (Sebastian). Fitness i siłownia to jedna kategoria. Zestawy dla zastosowań sportowych, joga do damskich.
@@ -110,6 +131,36 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
             </div>
           </div>
         ))}
+      </div>
+    </div>
+    <div hidden data-fx="1">
+      <div class="slide slide--fx is-active" role="group" aria-roledescription="slide" id="slide-0" style="--bg:url(/img/hero/zestawy-bg.webp)" data-dur="9000" data-slide>
+        <a class="slide__hit" href={fxHref} tabindex="-1" aria-hidden="true" draggable="false"></a>
+        <div class="fx-box fx-flip" data-fx-flip>
+          {fxLooks.map((x, k) => <img src={imgSrc(x.img, 960)} width="960" height="1440" alt="" loading="lazy" decoding="async" draggable="false" data-label={LX(x.label)} class={k === 0 ? 'is-on' : undefined} />)}
+          <span class="fx-chip"><b data-fx-n>1/6</b> <span data-fx-label>{LX(fxLooks[0].label)}</span></span>
+        </div>
+        <div class="wrap slide__in"><div class="slide__copy"><p class="slide__eyebrow">{LX({ pl: 'Zestaw 7w1 Obsidian Black', en: '7in1 Obsidian Black set', uk: 'Комплект 7в1 Obsidian Black' })}</p><h2 class="slide__title">{LX({ pl: 'Jeden zestaw, siedem elementów', en: 'One set, seven pieces', uk: 'Один комплект, сім елементів' })}</h2><a class="btn-pill" href={fxHref} draggable="false">{LX({ pl: 'Zobacz zestaw 7w1', en: 'See the 7in1 set', uk: 'Переглянути комплект 7в1' })}</a></div></div>
+      </div>
+    </div>
+    <div hidden data-fx="2">
+      <div class="slide slide--fx is-active" role="group" aria-roledescription="slide" id="slide-0" style="--bg:url(/img/hero/zestawy-bg.webp)" data-dur="9000" data-slide>
+        <a class="slide__hit" href={fxHref} tabindex="-1" aria-hidden="true" draggable="false"></a>
+        <div class="fx-box fx-lensbox">
+          <img src={imgSrc(`${FX7}-rasguard`, 960)} width="960" height="1440" alt="" loading="lazy" decoding="async" draggable="false" />
+          <span class="fx-lens" aria-hidden="true"><img src={imgSrc(`${FX7}-rasguard`, 1440)} width="1440" height="2160" alt="" loading="lazy" decoding="async" draggable="false" /></span>
+          {fxLens.map((x, k) => <span class={`fx-chip fx-chip--${k + 1}`}>{LX(x)}</span>)}
+        </div>
+        <div class="wrap slide__in"><div class="slide__copy"><p class="slide__eyebrow">{LX({ pl: 'Zestaw 7w1 Obsidian Black', en: '7in1 Obsidian Black set', uk: 'Комплект 7в1 Obsidian Black' })}</p><h2 class="slide__title">{LX({ pl: 'Zobacz materiał z bliska', en: 'See the fabric up close', uk: 'Роздивіться матеріал зблизька' })}</h2><a class="btn-pill" href={fxHref} draggable="false">{LX({ pl: 'Zobacz zestaw 7w1', en: 'See the 7in1 set', uk: 'Переглянути комплект 7в1' })}</a></div></div>
+      </div>
+    </div>
+    <div hidden data-fx="3">
+      <div class="slide slide--fx is-active" role="group" aria-roledescription="slide" id="slide-0" style="--bg:url(/img/hero/zestawy-bg.webp)" data-dur="9000" data-slide>
+        <a class="slide__hit" href={fxHref} tabindex="-1" aria-hidden="true" draggable="false"></a>
+        <div class="fx-mosaic" aria-hidden="true">
+          {fxMosaic.map((col) => <div class="fx-col">{[...col, ...col].map((im) => <img src={imgSrc(im, 480)} width="480" height={im.startsWith('hero') ? 600 : 720} alt="" loading="lazy" decoding="async" draggable="false" />)}</div>)}
+        </div>
+        <div class="wrap slide__in"><div class="slide__copy"><p class="slide__eyebrow">{LX({ pl: 'Zestaw 7w1 Obsidian Black', en: '7in1 Obsidian Black set', uk: 'Комплект 7в1 Obsidian Black' })}</p><h2 class="slide__title">{LX({ pl: 'Cały strój treningowy w jednym zestawie', en: 'A whole training outfit in one set', uk: 'Увесь тренувальний одяг в одному комплекті' })}</h2><a class="btn-pill" href={fxHref} draggable="false">{LX({ pl: 'Zobacz zestaw 7w1', en: 'See the 7in1 set', uk: 'Переглянути комплект 7в1' })}</a></div></div>
       </div>
     </div>
     <button class="hero__arrow hero__arrow--prev" type="button" aria-label={t(L, 'Poprzedni slajd')} aria-controls="hero-track" data-prev><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -314,6 +365,46 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   .hero.m-b .slide__img { transform: translate3d(calc((var(--o, 0) + var(--p, 0)) * -28vw), 0, 0); transition: transform .8s cubic-bezier(.65, 0, .35, 1); will-change: transform; }
   .hero.m-b .hero__track.no-anim .slide__img, .hero.m-b .hero__track.is-dragging .slide__img { transition: none; }
   @media (max-width: 760px) { .hero.m-b .slide__img { transform: translate3d(calc((var(--o, 0) + var(--p, 0)) * -45vw), 0, 0); } }
+  /* Kreatywne slajdy (podgląd ?pomysl=1/2/3). fx-box stoi tam, gdzie zdjęcie slajdu: na komputerze z prawej, na telefonie cały slajd. */
+  .fx-box { position: absolute; z-index: 1; top: 0; left: 68%; height: 100%; aspect-ratio: 2 / 3; translate: -50% 0; overflow: hidden; container-type: size; }
+  .fx-box > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .fx-chip { position: absolute; z-index: 20; left: 50%; bottom: 1.25rem; translate: -50% 0; padding: .5rem .85rem; border-radius: 999px; background: var(--tape); color: #fff; font: 700 .75rem/1.2 var(--f-display); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .fx-chip b { margin-right: .35rem; opacity: .75; }
+  /* 1: zdjęcia odsłaniają się od dołu jedno po drugim */
+  .fx-flip > img { clip-path: inset(100% 0 0 0); }
+  .fx-flip > img.is-on { clip-path: inset(0); transition: clip-path .55s cubic-bezier(.7, 0, .15, 1); }
+  .fx-flip > img:first-child { clip-path: inset(0); }
+  /* 2: lupa przesuwa się po stroju, w środku to samo zdjęcie 2,4 raza większe */
+  @property --cx { syntax: '<number>'; inherits: true; initial-value: .47; }
+  @property --cy { syntax: '<number>'; inherits: true; initial-value: .31; }
+  .fx-lensbox { --z: 2.4; --r: 22cqw; }
+  .slide.is-active .fx-lensbox { animation: fx-lens 9s cubic-bezier(.65, 0, .35, 1) infinite; }
+  .fx-lens { position: absolute; z-index: 5; left: calc(var(--cx) * 100cqw - var(--r)); top: calc(var(--cy) * 100cqh - var(--r)); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; overflow: hidden; border: 3px solid #fff; box-shadow: 0 10px 30px rgb(0 0 0 / .45); }
+  .fx-lens img { position: absolute; left: 0; top: 0; width: calc(100cqw * var(--z)); height: calc(100cqh * var(--z)); max-width: none; object-fit: contain; transform: translate(calc(var(--r) - var(--cx) * 100cqw * var(--z)), calc(var(--r) - var(--cy) * 100cqh * var(--z))); }
+  @keyframes fx-lens { 0%, 26% { --cx: .47; --cy: .31; } 33%, 59% { --cx: .64; --cy: .40; } 66%, 92% { --cx: .53; --cy: .66; } 100% { --cx: .47; --cy: .31; } }
+  @keyframes fx-lens-m { 0%, 26% { --cx: .54; --cy: .33; } 33%, 59% { --cx: .66; --cy: .36; } 66%, 92% { --cx: .42; --cy: .44; } 100% { --cx: .54; --cy: .33; } }
+  .fx-lensbox .fx-chip { opacity: 0; }
+  .slide.is-active .fx-lensbox .fx-chip { animation: fx-chip 9s linear infinite; }
+  .slide.is-active .fx-lensbox .fx-chip--2 { animation-delay: 3s; }
+  .slide.is-active .fx-lensbox .fx-chip--3 { animation-delay: 6s; }
+  @keyframes fx-chip { 0%, 4% { opacity: 0; } 8%, 28% { opacity: 1; } 32%, 100% { opacity: 0; } }
+  /* 3: ruchoma mozaika zdjęć z sesji, kolumny jadą w przeciwne strony */
+  .fx-mosaic { position: absolute; z-index: 1; top: 0; bottom: 0; left: 46%; right: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; padding-inline: .6rem; overflow: hidden; }
+  .fx-col { display: flex; flex-direction: column; gap: .6rem; }
+  .fx-col img { width: 100%; height: auto; border-radius: 6px; }
+  .slide.is-active .fx-col { animation: fx-up 36s linear infinite; }
+  .slide.is-active .fx-col:nth-child(2) { animation-direction: reverse; animation-duration: 42s; }
+  @keyframes fx-up { from { transform: translateY(0); } to { transform: translateY(calc(-50% - .3rem)); } }
+  .slide--fx .fx-mosaic ~ .slide__in { z-index: 3; }
+  .hero:not(.is-playing) .fx-lensbox, .hero:not(.is-playing) .fx-chip, .hero:not(.is-playing) .fx-col { animation-play-state: paused !important; }
+  @media (max-width: 760px) {
+    .fx-box { inset: 0; left: 0; width: 100%; height: 100%; aspect-ratio: auto; translate: none; }
+    .fx-lensbox { --r: 17cqw; }
+    .slide.is-active .fx-lensbox { animation-name: fx-lens-m; } /* na telefonie lupa omija tekst na dole slajdu */
+    .fx-box .fx-chip { top: .9rem; bottom: auto; }
+    .fx-mosaic { left: 0; grid-template-columns: repeat(2, 1fr); }
+    .fx-mosaic .fx-col:nth-child(3) { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .hero__track, .hero.js .slide__copy > *, .hero.js .slide__img, .hero.js .slide__eyebrow::before { transition: none !important; }
     .hero.js .slide__img { scale: 1; }
@@ -396,6 +487,10 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
 <script is:inline>
   (function () {
     var h = document.querySelector('[data-hero]'); if (!h) return;
+    // Podgląd kreatywnych slajdów (13.12.2026): ?pomysl=1, 2, 3 podmienia pierwszy slajd. Domyślnie nic się nie zmienia.
+    var pm = (location.search.match(/[?&]pomysl=([123])/) || [])[1];
+    var tp = pm && h.querySelector('[data-fx="' + pm + '"]'), trk0 = h.querySelector('[data-hero-track]');
+    if (tp && trk0) { trk0.replaceChild(tp.firstElementChild, trk0.firstElementChild); h.querySelectorAll('.slide--fx img').forEach(function (im) { im.loading = 'eager'; }); }
     var vp = h.querySelector('.hero__viewport'), tr = h.querySelector('[data-hero-track]'), dots = h.querySelectorAll('[data-dot]'), pause = h.querySelector('[data-pause]');
     var slides = Array.prototype.slice.call(tr.querySelectorAll('[data-slide]'));
     var n = slides.length, cur = 0, timer = null, busy = false;
@@ -445,7 +540,7 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
       i = (i + n) % n; setX(i, 0, !reduce); mark(i);
     }
     function playing() { return !stopped && !held; }
-    function tick() { clearTimeout(timer); timer = null; h.classList.toggle('is-playing', playing()); if (playing()) timer = setTimeout(function () { go(cur + 1); tick(); }, DUR); }
+    function tick() { clearTimeout(timer); timer = null; var d = Number(slides[cur] && slides[cur].dataset.dur) || DUR; h.style.setProperty('--dur', d + 'ms'); h.classList.toggle('is-playing', playing()); if (playing()) timer = setTimeout(function () { go(cur + 1); tick(); }, d); }
     dots.forEach(function (d) { d.addEventListener('click', function () { go(Number(d.dataset.dot)); tick(); }); });
     h.querySelector('[data-prev]').addEventListener('click', function () { if (!busy) { go(cur - 1); tick(); } });
     h.querySelector('[data-next]').addEventListener('click', function () { if (!busy) { go(cur + 1); tick(); } });
@@ -482,6 +577,17 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     h.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('.btn-pill'); if (b && !(e.pointerType === 'mouse' && e.button !== 0)) b.classList.add('is-go'); });
     h.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.slide__hit, .btn-pill')) return; var s = e.target.closest('.slide'); var b = s && s.querySelector('.btn-pill'); if (b) b.classList.add('is-go'); });
     window.addEventListener('pageshow', pillsOff);
+    // Pomysł 1: zdjęcia z jednej sesji zmieniają się co 1,4 s (tylko gdy slajd jest widoczny i karuzela nie stoi).
+    var flip = h.querySelector('[data-fx-flip]');
+    if (flip) {
+      var fi = 0, fz = 1, fims = flip.querySelectorAll('img'), fn = flip.querySelector('[data-fx-n]'), fl = flip.querySelector('[data-fx-label]');
+      setInterval(function () {
+        if (!h.classList.contains('is-playing') || !flip.closest('.slide').classList.contains('is-active')) return;
+        fi = (fi + 1) % fims.length; var im = fims[fi];
+        im.classList.remove('is-on'); void im.offsetWidth; im.style.zIndex = String(++fz); im.classList.add('is-on');
+        fn.textContent = (fi + 1) + '/' + fims.length; fl.textContent = im.dataset.label;
+      }, 1400);
+    }
     mark(0); setX(0, 0, false);
     if (reduce) { pause.setAttribute('aria-pressed', 'true'); pause.setAttribute('aria-label', pause.dataset.lPlay); tr.setAttribute('aria-live', 'polite'); }
     tick();
