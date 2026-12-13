@@ -28,6 +28,17 @@
   .hero.js .slide.is-active .btn-pill { transition-delay: .54s, .54s, .15s; }
   /* Wciśnięcie przycisku (lekkie zmniejszenie) po wejściu tekstu, bez opóźnienia */
   .hero.js .slide.is-active .btn-pill:active { transform: scale(.97); transition-delay: 0s, 0s, .15s; }
+  /* Wejście tekstu (wariant C wybrany przez Sebastiana 13.12.2026, domyślny): czerwona kreska się rysuje, tytuł wysuwa się spod maski, przycisk wjeżdża ostatni,
+     pasek postępu slajdu czerwony. */
+  .hero.js .slide__eyebrow::before { transform: scaleX(0); transform-origin: left center; transition: transform .7s cubic-bezier(.7, 0, .2, 1); }
+  .hero.js .slide.is-active .slide__eyebrow::before { transform: none; transition-delay: .55s; }
+  .hero.js .slide__title { clip-path: inset(0 0 100% 0); transform: translateY(40%); transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
+  .hero.js .slide.is-active .slide__title { clip-path: inset(-.35em -.3em -.3em -.3em); transform: none; transition-delay: .4s; }
+  .hero.js .slide__copy > .btn-pill { transform: translateY(26px) scale(.96); }
+  .hero.js .slide.is-active .slide__copy > .btn-pill { transform: none; transition-delay: .75s, .75s, .15s; }
+  .hero.js .slide.is-active .slide__copy > .btn-pill:active { transform: scale(.97); transition-delay: 0s, 0s, .15s; }
+  .hero.js .hero__dots span { background: var(--tape); }
+  .hero.js .hero__dots button { height: 4px; }
   /* 12.12.2026: bez przybliżania zdjęcia (efekt ucinał stopy i głowy) */
   .hero__ctrl { position: absolute; z-index: 5; left: 0; right: 0; bottom: 1.1rem; display: flex; justify-content: center; pointer-events: none; }
   .hero__dots { display: flex; gap: .5rem; pointer-events: auto; }
@@ -71,7 +82,7 @@
     .hero__arrow--next { right: calc(50% - 4.75rem - 3.4rem); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hero__track, .hero.js .slide__copy > *, .hero.js .slide__img { transition: none !important; }
+    .hero__track, .hero.js .slide__copy > *, .hero.js .slide__img, .hero.js .slide__eyebrow::before { transition: none !important; }
     .hero.js .slide__img { scale: 1; }
   }
 
