@@ -2338,5 +2338,12 @@
  "<strong>Szorty</strong>": "<strong>Шорти</strong>",
  "Lekkie spodenki sportowe do noszenia samodzielnie lub na legginsy.": "Легкі спортивні шорти, які можна носити окремо або поверх легінсів.",
  "<strong>Jak dobrać rozmiar dla dziecka?</strong>": "<strong>Як підібрати розмір для дитини?</strong>",
- "Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Podane zakresy uwzględniają zapas na wzrost. Zestaw nie musi od razu mocno opinać ciała, materiał jest elastyczny. Tabela rozmiarów i wymiary ubrań są niżej na stronie.": "Орієнтуйтеся насамперед на зріст і вагу дитини, вік є лише підказкою. Вказані діапазони враховують запас на ріст. Комплект не мусить одразу щільно облягати тіло, матеріал еластичний. Таблиця розмірів і заміри одягу є нижче на сторінці."
+ "Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Podane zakresy uwzględniają zapas na wzrost. Zestaw nie musi od razu mocno opinać ciała, materiał jest elastyczny. Tabela rozmiarów i wymiary ubrań są niżej na stronie.": "Орієнтуйтеся насамперед на зріст і вагу дитини, вік є лише підказкою. Вказані діапазони враховують запас на ріст. Комплект не мусить одразу щільно облягати тіло, матеріал еластичний. Таблиця розмірів і заміри одягу є нижче на сторінці.",
+ "Dodano do koszyka": "Додано в кошик",
+ "Zamknij": "Закрити",
+ "Ilość: {n} szt.": "Кількість: {n} шт.",
+ "W koszyku masz {n} szt. za {kwota}.": "У кошику {n} шт. на суму {kwota}.",
+ "Zmniejsz ilość": "Зменшити кількість",
+ "Zwiększ ilość": "Збільшити кількість",
+ "Liczba sztuk": "Кількість"
 }

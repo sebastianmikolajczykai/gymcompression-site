@@ -2338,5 +2338,12 @@
  "<strong>Szorty</strong>": "<strong>Shorts</strong>",
  "Lekkie spodenki sportowe do noszenia samodzielnie lub na legginsy.": "Light sports shorts to wear on their own or over the leggings.",
  "<strong>Jak dobrać rozmiar dla dziecka?</strong>": "<strong>How to choose your child’s size?</strong>",
- "Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Podane zakresy uwzględniają zapas na wzrost. Zestaw nie musi od razu mocno opinać ciała, materiał jest elastyczny. Tabela rozmiarów i wymiary ubrań są niżej na stronie.": "Look mainly at your child’s height and weight; age is only a guide. The ranges include room to grow. The set doesn’t need to be tight straight away, as the fabric is stretchy. The size chart and garment measurements are further down the page."
+ "Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Podane zakresy uwzględniają zapas na wzrost. Zestaw nie musi od razu mocno opinać ciała, materiał jest elastyczny. Tabela rozmiarów i wymiary ubrań są niżej na stronie.": "Look mainly at your child’s height and weight; age is only a guide. The ranges include room to grow. The set doesn’t need to be tight straight away, as the fabric is stretchy. The size chart and garment measurements are further down the page.",
+ "Dodano do koszyka": "Added to cart",
+ "Zamknij": "Close",
+ "Ilość: {n} szt.": "Quantity: {n}",
+ "W koszyku masz {n} szt. za {kwota}.": "Items in your cart: {n} ({kwota}).",
+ "Zmniejsz ilość": "Decrease quantity",
+ "Zwiększ ilość": "Increase quantity",
+ "Liczba sztuk": "Quantity"
 }

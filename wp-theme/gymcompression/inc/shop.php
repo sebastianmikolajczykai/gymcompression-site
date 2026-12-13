@@ -205,6 +205,60 @@ add_action( 'wp_enqueue_scripts', function () {
 	) );
 }, 30 );
 
+/* ---------- Karta produktu: panel „Dodano do koszyka” (assets/js/gc-added.js) ----------
+ * 13.12.2026 Sebastian: po kliknięciu „Dodaj do koszyka” klient ma od razu widzieć, co i ile dodał, i móc przejść do koszyka.
+ * Formularz idzie w tle tymi samymi polami co zwykle; panel pokazuje nazwę, rozmiar, ilość, stan koszyka i pasek darmowej dostawy.
+ * Gdy w WooCommerce włączone jest „Przekieruj do koszyka po dodaniu”, zostaje zwykłe przekierowanie.
+ */
+function gc_added_on() {
+	return is_product() && 'yes' !== get_option( 'woocommerce_cart_redirect_after_add' );
+}
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! gc_added_on() ) {
+		return;
+	}
+	wp_enqueue_script( 'gc-added', GC_URI . '/assets/js/gc-added.js', array(), gc_v( 'assets/js/gc-added.js' ), true );
+	wp_localize_script( 'gc-added', 'gcAdded', array(
+		'store' => esc_url_raw( rest_url( 'wc/store/v1/cart' ) ),
+		'frag'  => esc_url_raw( WC_AJAX::get_endpoint( 'get_refreshed_fragments' ) ),
+		'qty'   => 'Ilość: {n} szt.',
+		'cart'  => 'W koszyku masz {n} szt. za {kwota}.',
+		'fail'  => 'Nie udało się dodać produktu do koszyka. Spróbuj jeszcze raz.',
+		'less'  => 'Zmniejsz ilość',
+		'more'  => 'Zwiększ ilość',
+	) );
+}, 30 );
+add_action( 'wp_footer', function () {
+	if ( ! gc_added_on() || ! WC()->cart ) {
+		return;
+	}
+	$cart = wc_get_cart_url();
+	?>
+	<div class="added" data-added role="dialog" aria-modal="false" aria-labelledby="added-h" hidden>
+		<div class="added__top">
+			<p class="added__h" id="added-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span class="added__ok">Dodano do koszyka</span><span class="added__bad">Nie dodano do koszyka</span></p>
+			<button type="button" class="added__x" data-added-close aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+		</div>
+		<p class="added__err" data-added-err role="alert"></p>
+		<div class="added__item">
+			<img data-added-img alt="" width="72" height="90" />
+			<div class="added__info">
+				<p class="added__name" data-added-name></p>
+				<p class="added__meta" data-added-meta></p>
+				<p class="added__price" data-added-price></p>
+			</div>
+		</div>
+		<p class="added__cart" data-added-cart role="status"></p>
+		<?php echo gc_free_shipping_bar(); // phpcs:ignore ?>
+		<div class="added__btns">
+			<a class="btn btn--block added__go" href="<?php echo esc_url( $cart ); ?>">Przejdź do koszyka</a>
+			<button type="button" class="btn btn--ghost btn--block" data-added-close>Kontynuuj zakupy</button>
+		</div>
+		<span class="added__timer" aria-hidden="true"><span data-added-timer></span></span>
+	</div>
+	<?php
+} );
+
 /* ---------- Zamówienie: NIP do faktury (kasa blokowa WooCommerce) ---------- */
 add_action( 'woocommerce_init', function () {
 	if ( ! function_exists( 'woocommerce_register_additional_checkout_field' ) ) {

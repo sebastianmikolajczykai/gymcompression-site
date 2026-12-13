@@ -30,6 +30,9 @@
 		paint( n( 'total_items' ) + n( 'total_items_tax' ) - n( 'total_discount' ) - n( 'total_discount_tax' ), ! count );
 	}
 
+	// Panel „Dodano do koszyka” (gc-added.js) podaje sumy z koszyka po dodaniu produktu.
+	window.gcFreePaint = fromTotals;
+
 	function fetchCart() {
 		if ( ! window.fetch || ! D.cart ) return;
 		fetch( D.cart, { credentials: 'same-origin', headers: { Accept: 'application/json' } } )
