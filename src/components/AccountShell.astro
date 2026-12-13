@@ -1,14 +1,16 @@
 ---
 // Wspólny układ ekranów konta. guest = ekrany dla niezalogowanych (logowanie, rejestracja, reset hasła),
 // w przeciwnym razie panel z menu konta (woocommerce-MyAccount-navigation + woocommerce-MyAccount-content).
-// Prototyp nie ma sesji: panel pokazuje przykładowe dane i jasno to mówi.
+// Prototyp nie ma serwera: konto to sesja w localStorage tej przeglądarki (window.gcAcc w Base.astro).
+// Domyślnie nikt nie jest zalogowany: ekrany panelu przekierowują gościa do logowania, jak WooCommerce.
+// open = ekran dostępny też dla gościa (Ulubione): gość widzi listę bez menu konta.
 import '../styles/account.css';
 import Base from '../layouts/Base.astro';
 import { href as hrefPl } from '../lib/shop';
 import { langOf, t } from '../i18n';
-import { accountNav, accPath, demoCustomer, endpoints } from '../data/account';
-interface Props { title: string; description?: string; path: string; active?: keyof typeof endpoints; guest?: boolean; noDemo?: boolean; back?: { path: string; label: string } }
-const { title, description, path, active, guest = false, noDemo = false, back } = Astro.props;
+import { accountNav, accPath, endpoints } from '../data/account';
+interface Props { title: string; description?: string; path: string; active?: keyof typeof endpoints; guest?: boolean; open?: boolean; back?: { path: string; label: string } }
+const { title, description, path, active, guest = false, open = false, back } = Astro.props;
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
 const icons: Record<string, string> = {
@@ -21,21 +23,20 @@ const icons: Record<string, string> = {
 };
 ---
 <Base title={`${title} | Gym Compression`} description={description ?? t(L, 'Konto klienta w sklepie Gym Compression.')} path={path} noindex>
-  <div class:list={['wrap acc', { 'acc--guest': guest }]}>
-    {!guest && !noDemo && (
-      <p class="acc-demo" role="note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
-        <span><strong>{t(L, 'Pokaz panelu klienta.')}</strong> {t(L, 'Dane są przykładowe, nikt nie jest zalogowany. Po podłączeniu do sklepu klient zobaczy tu swoje zamówienia i adresy.')}</span>
-      </p>
+  <div class:list={['wrap acc', { 'acc--guest': guest, 'acc--open': open }]} data-acc-login={href(accPath())} data-acc-panel={href(accPath('dashboard'))}>
+    {guest ? (
+      <script is:inline>(function () { var w = document.currentScript.parentNode; if (window.gcAcc && window.gcAcc.get()) location.replace(w.dataset.accPanel); })();</script>
+    ) : !open && (
+      <script is:inline>(function () { var w = document.currentScript.parentNode; if (!(window.gcAcc && window.gcAcc.get())) location.replace(w.dataset.accLogin); })();</script>
     )}
-    {back && <a class="acc-back" href={href(back.path)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>{back.label}</a>}
+    {back && <a class:list={['acc-back', { 'only-logged': !guest && !open }]} href={href(back.path)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>{back.label}</a>}
     {guest ? <slot /> : (
-      <div class="acc-grid woocommerce">
-        <div class="acc-top">
+      <div class:list={['acc-grid woocommerce', { 'only-logged': !open }]}>
+        <div class="acc-top only-logged">
           <p class="eyebrow">{t(L, 'Moje konto')}</p>
-          <p class="acc-hello">{t(L, 'Cześć')}, {demoCustomer.display}</p>
+          <p class="acc-hello">{t(L, 'Cześć')}, <span data-acc-name></span></p>
         </div>
-        <nav class="acc-nav woocommerce-MyAccount-navigation" aria-label={t(L, 'Moje konto')}>
+        <nav class="acc-nav woocommerce-MyAccount-navigation only-logged" aria-label={t(L, 'Moje konto')}>
           <ul>
             {accountNav.map((n) => (
               <li class:list={['woocommerce-MyAccount-navigation-link', `woocommerce-MyAccount-navigation-link--${n.ep}`, { 'is-active': n.ep === active }]}>
@@ -59,6 +60,32 @@ const icons: Record<string, string> = {
       var i = document.getElementById(b.getAttribute('aria-controls'));
       b.addEventListener('click', function () { var on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.setAttribute('aria-pressed', String(on)); });
     });
+    // Formularze konta (logowanie, rejestracja, dane, adresy): zapis w sesji prototypu (window.gcAcc).
+    var wrap = document.querySelector('.acc');
+    function val(f, n) { var i = f.elements[n]; return i ? String(i.value).trim() : ''; }
+    function show(el) { if (!el) return; el.hidden = false; el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); el.focus({ preventScroll: true }); }
+    window.gcAccForm = function (f) {
+      var A = window.gcAcc, kind = f.dataset.accForm, s;
+      if (!A) return false;
+      if (kind === 'login') { A.login(val(f, 'username')); location.href = wrap.dataset.accPanel; return; }
+      if (kind === 'register') {
+        var em = val(f, 'email');
+        if (A.exists(em)) { show(f.querySelector('[data-acc-exists]')); return; }
+        A.register(em); location.href = wrap.dataset.accPanel; return;
+      }
+      s = A.get(); if (!s) { location.replace(wrap.dataset.accLogin); return; }
+      if (kind === 'account') {
+        s.first = val(f, 'account_first_name'); s.last = val(f, 'account_last_name'); s.display = val(f, 'account_display_name') || s.display;
+        var ne = val(f, 'account_email').toLowerCase(); if (ne) s.email = ne;
+        ['password_current', 'password_1', 'password_2'].forEach(function (n) { if (f.elements[n]) f.elements[n].value = ''; });
+      } else if (kind === 'billing' || kind === 'shipping') {
+        var a = {};
+        Array.prototype.forEach.call(f.elements, function (i) { if (i.name && i.name.indexOf(kind + '_') === 0) a[i.name.slice(kind.length + 1)] = String(i.value).trim(); });
+        s[kind] = a;
+      } else return false;
+      A.save(s); if (window.gcAccPaint) window.gcAccPaint();
+      show(f.querySelector('[data-acc-ok]'));
+    };
     // Formularze pokazowe: sprawdzają pola jak prawdziwe, ale niczego nie wysyłają, tylko pokazują komunikat.
     document.querySelectorAll('form[data-demo-form]').forEach(function (f) {
       var p1 = f.querySelector('[data-pass-new]'), p2 = f.querySelector('[data-pass-repeat]');
@@ -67,6 +94,7 @@ const icons: Record<string, string> = {
       f.addEventListener('submit', function (e) {
         e.preventDefault(); match();
         if (!f.checkValidity()) { f.reportValidity(); return; }
+        if (f.dataset.accForm && window.gcAccForm && window.gcAccForm(f) !== false) return;
         var m = f.querySelector('[data-demo-msg]') || document.querySelector(f.dataset.demoMsg);
         if (m) { m.hidden = false; m.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); m.focus({ preventScroll: true }); }
         if (f.dataset.demoNext) document.querySelectorAll(f.dataset.demoNext).forEach(function (el) { el.hidden = false; });

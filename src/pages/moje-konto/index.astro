@@ -21,7 +21,7 @@ const href = (p: string) => hrefPl(p, L);
     <section class="acc-card u-column1 col-1" id="logowanie" role="tabpanel" aria-labelledby="tab-login" data-acc-pane="logowanie">
       <h2>{t(L, 'Zaloguj się')}</h2>
       <p class="acc-lead">{t(L, 'Masz już konto? Zaloguj się, żeby zobaczyć zamówienia i wrócić do koszyka zapisanego na koncie.')}</p>
-      <form class="woocommerce-form woocommerce-form-login login acc-form" method="post" data-demo-form>
+      <form class="woocommerce-form woocommerce-form-login login acc-form" method="post" data-demo-form data-acc-form="login">
         <AccField name="username" label={t(L, 'Adres e-mail')} type="email" autocomplete="username" inputmode="email" required />
         <AccField name="password" label={t(L, 'Hasło')} type="password" autocomplete="current-password" required />
         <div class="acc-row">
@@ -31,10 +31,6 @@ const href = (p: string) => hrefPl(p, L);
           <a class="link-u woocommerce-LostPassword lost_password" href={href(accPath('lost-password'))}>{t(L, 'Nie pamiętasz hasła?')}</a>
         </div>
         <button type="submit" class="btn btn--block woocommerce-button button woocommerce-form-login__submit" name="login" value="login">{t(L, 'Zaloguj się')}</button>
-        <p class="acc-msg" data-demo-msg role="status" tabindex="-1" hidden>
-          <strong>{t(L, 'Wersja pokazowa.')}</strong> {t(L, 'Logowanie zadziała po podłączeniu strony do sklepu, a wtedy przywróci też koszyk zapisany na koncie. Nic nie zostało wysłane.')}
-          <a href={href(accPath('dashboard'))}>{t(L, 'Zobacz przykładowy panel konta')}</a>
-        </p>
       </form>
       <div class="acc-guest">
         <p><strong>{t(L, 'Nie musisz mieć konta, żeby zamówić.')}</strong> {t(L, 'Możesz kupić jako gość, a konto założyć później albo wcale.')}</p>
@@ -51,7 +47,7 @@ const href = (p: string) => hrefPl(p, L);
         <li>{t(L, 'Zapisane adresy, więc zamówienie składasz szybciej')}</li>
         <li>{t(L, 'Łatwiej zamówić ponownie ten sam rozmiar')}</li>
       </ul>
-      <form class="woocommerce-form woocommerce-form-register register acc-form" method="post" data-demo-form>
+      <form class="woocommerce-form woocommerce-form-register register acc-form" method="post" data-demo-form data-acc-form="register">
         <AccField name="email" id="reg_email" label={t(L, 'Adres e-mail')} type="email" autocomplete="email" inputmode="email" required />
         <AccField name="password" id="reg_password" label={t(L, 'Hasło')} type="password" autocomplete="new-password" minlength={8} hint={t(L, 'Co najmniej 8 znaków. Najlepiej litery, cyfry i znak specjalny.')} required />
         <div class="acc-consents">
@@ -66,9 +62,9 @@ const href = (p: string) => hrefPl(p, L);
           <p class="acc-privacy woocommerce-privacy-policy-text">{t(L, 'Twoje dane przetwarzamy, żeby prowadzić konto i realizować zamówienia. Szczegóły i Twoje prawa opisuje')} <a href={href('polityka-prywatnosci')} target="_blank" rel="noopener">{t(L, 'Polityka prywatności')}</a>.</p>
         </div>
         <button type="submit" class="btn btn--block woocommerce-Button woocommerce-button button woocommerce-form-register__submit" name="register" value="register">{t(L, 'Załóż konto')}</button>
-        <p class="acc-msg" data-demo-msg role="status" tabindex="-1" hidden>
-          <strong>{t(L, 'Wersja pokazowa.')}</strong> {t(L, 'Konto nie zostało założone. Po podłączeniu do sklepu klient od razu trafi do swojego panelu.')}
-          <a href={href(accPath('dashboard'))}>{t(L, 'Zobacz przykładowy panel konta')}</a>
+        <p class="acc-msg" data-acc-exists role="alert" tabindex="-1" hidden>
+          <strong>{t(L, 'Konto z tym adresem e-mail już istnieje.')}</strong> {t(L, 'Zaloguj się albo użyj innego adresu.')}
+          <a href="#logowanie">{t(L, 'Zaloguj się')}</a>
         </p>
       </form>
     </section>

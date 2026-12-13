@@ -1,11 +1,15 @@
 ---
 // Moje konto > Ulubione (WooCommerce: punkt końcowy „ulubione” z motywu). Header: serduszko prowadzi tutaj.
+// Dostępne też dla gościa (lista w przeglądarce), jak w motywie Woo: gość widzi listę i zachętę do logowania.
 import AccountShell from '../../components/AccountShell.astro';
 import FavList from '../../components/FavList.astro';
+import { href as hrefPl } from '../../lib/shop';
 import { langOf, t } from '../../i18n';
 const L = langOf(Astro.url.pathname);
+const href = (p: string) => hrefPl(p, L);
 ---
-<AccountShell title={t(L, 'Ulubione')} description={t(L, 'Twoje ulubione produkty w sklepie Gym Compression.')} path="moje-konto/ulubione" active="wishlist" noDemo>
+<AccountShell title={t(L, 'Ulubione')} description={t(L, 'Twoje ulubione produkty w sklepie Gym Compression.')} path="moje-konto/ulubione" active="wishlist" open>
   <h1 class="acc-h1">{t(L, 'Ulubione')}</h1>
+  <p class="acc-login-hint only-guest"><span>{t(L, 'Zaloguj się, żeby mieć ulubione na koncie i na każdym urządzeniu.')}</span><a class="link-u" href={href('moje-konto')}>{t(L, 'Zaloguj się lub załóż konto')}</a></p>
   <FavList />
 </AccountShell>

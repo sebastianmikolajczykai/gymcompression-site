@@ -25,9 +25,9 @@ const langPath = path === '404' ? '' : path;
         <summary aria-label={`${t(L, 'Język')}: ${LANG_NAME[L]}`}><LangFlag lang={L} uid="-s" /><span>{LANG_LABEL[L]}</span></summary>
         <nav class="lang__list" aria-label={t(L, 'Język')}>{LANGS.map((l) => <a href={hrefPl(langPath, l)} hreflang={l} lang={l} aria-current={l === L ? 'true' : undefined}><LangFlag lang={l} uid="-h" /><span>{LANG_NAME[l]}</span></a>)}</nav>
       </details>
-      <a class="icon-btn acc-btn" href={href('moje-konto')} aria-label={t(L, 'Moje konto')} title={t(L, 'Moje konto')}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/></svg>
-        <span class="acc-btn__label">{t(L, 'Konto')}</span>
+      <a class="icon-btn acc-btn" href={href('moje-konto')} aria-label={t(L, 'Moje konto')} title={t(L, 'Moje konto')} data-acc-btn>
+        <span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/></svg></span>
+        <span class="acc-btn__label"><span class="only-guest">{t(L, 'Zaloguj się')}</span><span class="only-logged acc-btn__name" data-acc-name></span></span>
       </a>
       <a class="icon-btn fav-btn" href={href('moje-konto/ulubione')} aria-label={t(L, 'Ulubione')} title={t(L, 'Ulubione')}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/></svg>
@@ -91,7 +91,9 @@ const langPath = path === '404' ? '' : path;
           ))}
         </nav>
         <a class="dlist__row dacc dfav" href={href('moje-konto/ulubione')}><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/></svg>{t(L, 'Ulubione')}</span><span class="fav-count fav-count--row" data-fav-count></span></a>
-        <a class="dlist__row dacc" href={href('moje-konto')}><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/></svg>{t(L, 'Zaloguj się lub załóż konto')}</span></a>
+        <a class="dlist__row dacc only-guest" href={href('moje-konto')}><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/></svg>{t(L, 'Zaloguj się lub załóż konto')}</span></a>
+        <a class="dlist__row dacc only-logged" href={href('moje-konto/panel')}><span><span class="acc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/></svg></span>{t(L, 'Moje konto')} <span class="dacc__who" data-acc-name></span></span></a>
+        <a class="dlist__row dacc only-logged" href={href('moje-konto')} data-logout><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>{t(L, 'Wyloguj się')}</span></a>
       </div>
       {mainNav.map((n, i) => n.cols && (
         <div class="dsub" id={`dsub-${i}`} data-dsub={i} hidden>
