@@ -272,3 +272,16 @@ add_filter( 'woocommerce_breadcrumb_defaults', function ( $d ) {
 	$d['home']        = 'Strona główna';
 	return $d;
 } );
+
+/* ---------- Strona „Wysyłka i dostawa”: informacja o progu darmowej dostawy ----------
+ * Treść strony jest w bazie sklepu (ceny bez progu), więc dopisek idzie z motywu: po wgraniu motywu na żywy sklep nie trzeba edytować strony.
+ */
+add_filter( 'the_content', function ( $html ) {
+	$min = gc_free_shipping_min();
+	if ( $min <= 0 || ! is_page( 'wysylka-i-dostawa' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $html;
+	}
+	$note = '<p class="gc-ship-note"><strong>Darmowa dostawa od ' . esc_html( wc_format_localized_price( $min ) ) . ' zł:</strong> przy takim zamówieniu kurier i dostawa za pobraniem są za darmo.'
+		. ( gc_lockers_free() ? ' Paczkomat InPost i punkt DPD są za darmo przy każdej kwocie.' : '' ) . '</p>';
+	return $note . $html;
+}, 20 );

@@ -169,3 +169,4 @@
 .gc .sizes th, .gc .sizes td { padding: .6rem .7rem; border: 1px solid var(--line); text-align: center; white-space: nowrap; }
 .gc .sizes thead th { background: var(--chalk); font-family: var(--f-display); }
 .gc .sizes tbody th { text-align: left; }
+.gc .gc-ship-note { margin: 0 0 var(--s-5); padding: .85rem 1rem; border: 1px solid var(--line); border-left: 3px solid var(--tape); background: var(--chalk); }
