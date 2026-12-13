@@ -1,30 +1,44 @@
 ---
 // Adresy (WooCommerce: myaccount/my-address.php): adres rozliczeniowy i adres wysyłki, każdy z linkiem „Edytuj”.
+// Prototyp: adresy z sesji konta w tej przeglądarce (window.gcAcc). Nowe konto nie ma żadnego adresu.
 import AccountShell from '../../../components/AccountShell.astro';
 import { href as hrefPl } from '../../../lib/shop';
 import { langOf, t } from '../../../i18n';
-import { accPath, addressSlug, demoCustomer } from '../../../data/account';
+import { accPath, addressSlug } from '../../../data/account';
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
-const b = demoCustomer.billing;
+const cards = [
+  { kind: 'billing', title: t(L, 'Adres do faktury'), empty: t(L, 'Nie dodano jeszcze adresu do faktury. Podpowiemy go przy kolejnym zamówieniu.') },
+  { kind: 'shipping', title: t(L, 'Adres dostawy'), empty: t(L, 'Nie dodano jeszcze adresu dostawy. Zamówienia wyślemy na adres do faktury albo do wybranego Paczkomatu.') },
+] as const;
 ---
 <AccountShell title={t(L, 'Adresy')} path="moje-konto/adresy" active="edit-address">
   <h1 class="acc-h1">{t(L, 'Adresy')}</h1>
   <p class="acc-lead">{t(L, 'Te adresy podpowiemy przy kolejnym zamówieniu.')}</p>
   <div class="acc-addrs woocommerce-Addresses addresses">
-    <section class="acc-card woocommerce-Address" aria-labelledby="h-bill">
-      <div class="acc-card__head woocommerce-Address-title title">
-        <h2 id="h-bill">{t(L, 'Adres do faktury')}</h2>
-        <a class="link-u edit" href={href(accPath('edit-address', addressSlug.billing))}>{t(L, 'Edytuj')}</a>
-      </div>
-      <address>{b.first} {b.last}<br />{b.address1} {b.address2}<br />{b.postcode} {b.city}<br />{t(L, b.country)}<br /><span class="mono">{b.phone}</span><br />{b.email}</address>
-    </section>
-    <section class="acc-card woocommerce-Address" aria-labelledby="h-ship">
-      <div class="acc-card__head woocommerce-Address-title title">
-        <h2 id="h-ship">{t(L, 'Adres dostawy')}</h2>
-        <a class="link-u edit" href={href(accPath('edit-address', addressSlug.shipping))}>{t(L, 'Dodaj')}</a>
-      </div>
-      <p class="acc-muted">{t(L, 'Nie dodano jeszcze adresu dostawy. Zamówienia wyślemy na adres do faktury albo do wybranego Paczkomatu.')}</p>
-    </section>
+    {cards.map((c) => (
+      <section class="acc-card woocommerce-Address" aria-labelledby={`h-${c.kind}`} data-addr-card={c.kind}>
+        <div class="acc-card__head woocommerce-Address-title title">
+          <h2 id={`h-${c.kind}`}>{c.title}</h2>
+          <a class="link-u edit" href={href(accPath('edit-address', addressSlug[c.kind]))}><span data-addr-add>{t(L, 'Dodaj')}</span><span data-addr-edit hidden>{t(L, 'Edytuj')}</span></a>
+        </div>
+        <address data-addr hidden></address>
+        <p class="acc-muted" data-addr-empty>{c.empty}</p>
+      </section>
+    ))}
   </div>
 </AccountShell>
+<script is:inline>
+  (function () {
+    var s = window.gcAcc && window.gcAcc.get(); if (!s) return;
+    document.querySelectorAll('[data-addr-card]').forEach(function (card) {
+      var a = s[card.dataset.addrCard]; if (!a || !a.address_1) return;
+      var box = card.querySelector('[data-addr]');
+      var lines = [[a.first_name, a.last_name].filter(Boolean).join(' '), a.company, [a.address_1, a.address_2].filter(Boolean).join(' '), [a.postcode, a.city].filter(Boolean).join(' '), a.country, a.phone, a.email].filter(Boolean);
+      box.textContent = '';
+      lines.forEach(function (l, i) { if (i) box.appendChild(document.createElement('br')); box.appendChild(document.createTextNode(l)); });
+      box.hidden = false; card.querySelector('[data-addr-empty]').hidden = true;
+      card.querySelector('[data-addr-add]').hidden = true; card.querySelector('[data-addr-edit]').hidden = false;
+    });
+  })();
+</script>

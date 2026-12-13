@@ -1,34 +1,25 @@
 ---
 // Panel konta (WooCommerce: myaccount/dashboard.php). W sklepie to /moje-konto/ po zalogowaniu.
+// Prototyp nie ma zamówień: nowe konto zaczyna od pustej historii, bez przykładowych danych.
 import AccountShell from '../../components/AccountShell.astro';
-import { href as hrefPl, pln, imgSrc } from '../../lib/shop';
-import { langOf, t, tf, pname, NUM_LOCALE } from '../../i18n';
-import { accPath, demoOrders, demoCustomer, statusLabel } from '../../data/account';
+import { href as hrefPl } from '../../lib/shop';
+import { langOf, t } from '../../i18n';
+import { accPath } from '../../data/account';
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
-const last = demoOrders[0];
-const date = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString(NUM_LOCALE[L], { day: 'numeric', month: 'long', year: 'numeric' });
 const tiles = [
-  { ep: 'orders' as const, title: 'Zamówienia', text: 'Status, szczegóły i ponowne zamówienie' },
+  { ep: 'orders' as const, title: 'Zamówienia', text: 'Status i szczegóły zamówień' },
+  { ep: 'wishlist' as const, title: 'Ulubione', text: 'Produkty zapisane na później' },
   { ep: 'edit-address' as const, title: 'Adresy', text: 'Adres do faktury i adres dostawy' },
   { ep: 'edit-account' as const, title: 'Dane konta', text: 'Imię, e-mail i zmiana hasła' },
 ];
 ---
 <AccountShell title={t(L, 'Moje konto')} path="moje-konto/panel" active="dashboard">
   <h1 class="acc-h1">{t(L, 'Panel')}</h1>
-  <section class="acc-card acc-last" aria-labelledby="h-last">
-    <div class="acc-card__head">
-      <h2 id="h-last">{t(L, 'Ostatnie zamówienie')}</h2>
-      <span class={`acc-status acc-status--${last.status}`}>{t(L, statusLabel[last.status])}</span>
-    </div>
-    <p class="acc-meta">{tf(L, 'Zamówienie nr {n}', { n: last.number })} · {date(last.date)}</p>
-    <ul class="acc-thumbs">
-      {last.lines.map((l) => <li><img src={imgSrc(l.p.images[0].base, 480)} width="96" height="96" alt={pname(L, l.p.name)} loading="lazy" /></li>)}
-    </ul>
-    <div class="acc-card__foot">
-      <span>{t(L, 'Razem')} <strong class="price">{pln(last.total, L)}</strong></span>
-      <a class="btn btn--ghost" href={href(accPath('view-order', String(last.number)))}>{t(L, 'Szczegóły')}</a>
-    </div>
+  <section class="acc-card acc-last acc-empty" aria-labelledby="h-last">
+    <h2 id="h-last">{t(L, 'Zamówienia')}</h2>
+    <p class="acc-muted">{t(L, 'Nie masz jeszcze żadnych zamówień. Tutaj zobaczysz ich status i szczegóły.')}</p>
+    <a class="btn" href={href('sklep')}>{t(L, 'Rozpocznij zakupy')}</a>
   </section>
 
   <ul class="acc-tiles">
@@ -36,5 +27,6 @@ const tiles = [
       <li><a href={href(accPath(x.ep))}><strong>{t(L, x.title)}</strong><span>{t(L, x.text)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
     ))}
   </ul>
-  <p class="acc-note">{tf(L, 'Zalogowano jako {e}.', { e: demoCustomer.email })} <a href={href('kontakt')}>{t(L, 'Potrzebujesz pomocy z zamówieniem? Napisz do nas.')}</a></p>
+  <p class="acc-note">{t(L, 'Zalogowano jako')} <strong data-acc-email></strong>. <a href={href(accPath())} data-logout>{t(L, 'Wyloguj się')}</a></p>
+  <p class="acc-note">{t(L, 'Wersja pokazowa: konto, adresy i dane zapisują się tylko w tej przeglądarce.')} <a href={href('kontakt')}>{t(L, 'Potrzebujesz pomocy z zamówieniem? Napisz do nas.')}</a></p>
 </AccountShell>

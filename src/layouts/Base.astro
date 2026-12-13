@@ -47,6 +47,24 @@ const org = {
   <meta name="supported-color-schemes" content="light only" />
   <meta name="claude:viewport-fit-sides" content="cover" />
   <title>{title}</title>
+  <script is:inline>
+    // Konto w prototypie: bez serwera, sesja tylko w localStorage tej przeglądarki. Domyślnie nikt nie jest zalogowany.
+    // Klasa is-logged na <html> jeszcze przed malowaniem strony, więc nagłówek i ekrany konta nie mrugają.
+    (function () {
+      var K = 'gc-acc', P = 'gc-acc-profiles';
+      function get() { try { var s = JSON.parse(localStorage.getItem(K) || 'null'); return s && s.email ? s : null; } catch (e) { return null; } }
+      function profiles() { try { return JSON.parse(localStorage.getItem(P) || '{}') || {}; } catch (e) { return {}; } }
+      function norm(e) { return String(e || '').trim().toLowerCase(); }
+      function save(s) { try { localStorage.setItem(K, JSON.stringify(s)); var p = profiles(); p[s.email] = s; localStorage.setItem(P, JSON.stringify(p)); } catch (e) {} document.documentElement.classList.add('is-logged'); }
+      function fresh(email) { return { email: email, display: email.split('@')[0], first: '', last: '', billing: null, shipping: null }; }
+      function exists(email) { return !!profiles()[norm(email)]; }
+      function login(email) { email = norm(email); var s = profiles()[email] || fresh(email); save(s); return s; }
+      function register(email) { email = norm(email); var s = fresh(email); save(s); return s; }
+      function logout() { try { localStorage.removeItem(K); } catch (e) {} document.documentElement.classList.remove('is-logged'); }
+      window.gcAcc = { get: get, save: save, login: login, register: register, logout: logout, exists: exists };
+      if (get()) document.documentElement.classList.add('is-logged');
+    })();
+  </script>
   <link rel="preload" href="/fonts/opensans-latin-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/barlowsc-latin-600.woff2" as="font" type="font/woff2" crossorigin />
   <style is:inline>
@@ -209,6 +227,23 @@ const org = {
         say(on ? favL.added : favL.removed, on);
       });
       window.addEventListener('storage', function (e) { if (e.key === KEY) paint(); });
+      paint();
+    })();
+  </script>
+  <script is:inline>
+    // Konto: imię i e-mail w nagłówku i panelu, przycisk Wyloguj się (sesja z window.gcAcc w <head>).
+    (function () {
+      function paint() {
+        var s = window.gcAcc && window.gcAcc.get();
+        document.querySelectorAll('[data-acc-name]').forEach(function (el) { el.textContent = s ? (s.display || s.email) : ''; });
+        document.querySelectorAll('[data-acc-email]').forEach(function (el) { el.textContent = s ? s.email : ''; });
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('[data-logout]'); if (!a) return;
+        window.gcAcc.logout();
+      });
+      window.addEventListener('storage', function (e) { if (e.key === 'gc-acc') { document.documentElement.classList.toggle('is-logged', !!window.gcAcc.get()); paint(); } });
+      window.gcAccPaint = paint;
       paint();
     })();
   </script>

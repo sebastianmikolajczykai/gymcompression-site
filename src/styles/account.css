@@ -149,7 +149,7 @@ select.acc-input { background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns
   .acc-nav a { display: flex; min-height: 3.25rem; padding: 0 .5rem; }
   .acc-nav .is-active a { box-shadow: inset 3px 0 0 var(--tape); padding-left: .9rem; }
   .acc-main { grid-area: main; max-width: 48rem; }
-  .acc-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .acc-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .acc-addrs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   /* Zamówienia jako zwykła tabela */
   .acc-orders thead { position: static; width: auto; height: auto; clip: auto; display: table-header-group; }
@@ -158,3 +158,10 @@ select.acc-input { background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns
   .acc-orders thead th { font: 600 var(--t-xs)/1 var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-bottom-color: var(--ink); }
   .acc-orders td:last-child { text-align: right; padding-right: 0; }
 }
+/* Ulubione dla gościa: bez menu konta, lista na całą szerokość i zachęta do logowania */
+html:not(.is-logged) .acc--open .acc-grid { display: block; }
+.acc-login-hint { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; justify-content: space-between; margin: 0 0 var(--s-4); padding: .8rem 1rem; border: 1px solid var(--line-2); font-size: var(--t-sm); line-height: 1.5; }
+.acc-login-hint a { font-weight: 600; color: var(--ink); }
+.acc-empty { display: grid; gap: .8rem; justify-items: start; }
+.acc-empty p { margin: 0; }
+.acc-note--small { font-size: var(--t-sm); color: var(--muted); }

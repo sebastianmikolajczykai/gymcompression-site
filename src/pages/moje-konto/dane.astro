@@ -4,19 +4,17 @@ import AccountShell from '../../components/AccountShell.astro';
 import AccField from '../../components/AccField.astro';
 import { href as hrefPl } from '../../lib/shop';
 import { langOf, t } from '../../i18n';
-import { demoCustomer } from '../../data/account';
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
-const c = demoCustomer;
 ---
 <AccountShell title={t(L, 'Dane konta')} path="moje-konto/dane" active="edit-account">
   <h1 class="acc-h1">{t(L, 'Dane konta')}</h1>
-  <form class="acc-card acc-form woocommerce-EditAccountForm edit-account" method="post" data-demo-form>
+  <form class="acc-card acc-form woocommerce-EditAccountForm edit-account" method="post" data-demo-form data-acc-form="account">
     <div class="acc-fields">
-      <AccField name="account_first_name" label={t(L, 'Imię')} autocomplete="given-name" value={c.first} pos="first" required />
-      <AccField name="account_last_name" label={t(L, 'Nazwisko')} autocomplete="family-name" value={c.last} pos="last" required />
-      <AccField name="account_display_name" label={t(L, 'Nazwa wyświetlana')} value={c.display} hint={t(L, 'Tak przywitamy Cię w panelu konta.')} required />
-      <AccField name="account_email" label={t(L, 'Adres e-mail')} type="email" autocomplete="email" value={c.email} required />
+      <AccField name="account_first_name" label={t(L, 'Imię')} autocomplete="given-name" pos="first" required />
+      <AccField name="account_last_name" label={t(L, 'Nazwisko')} autocomplete="family-name" pos="last" required />
+      <AccField name="account_display_name" label={t(L, 'Nazwa wyświetlana')} hint={t(L, 'Tak przywitamy Cię w panelu konta.')} required />
+      <AccField name="account_email" label={t(L, 'Adres e-mail')} type="email" autocomplete="email" required />
     </div>
     <fieldset class="acc-fieldset">
       <legend>{t(L, 'Zmiana hasła')}</legend>
@@ -26,10 +24,19 @@ const c = demoCustomer;
       <AccField match="repeat" name="password_2" label={t(L, 'Powtórz nowe hasło')} type="password" autocomplete="new-password" />
     </fieldset>
     <button type="submit" class="btn btn--block woocommerce-Button button" name="save_account_details" value="save">{t(L, 'Zapisz zmiany')}</button>
-    <p class="acc-msg" data-demo-msg role="status" tabindex="-1" hidden><strong>{t(L, 'Wersja pokazowa.')}</strong> {t(L, 'Zmiany nie zostały zapisane. Po podłączeniu do sklepu zapiszą się w koncie klienta.')}</p>
+    <p class="acc-msg acc-msg--ok" data-acc-ok role="status" tabindex="-1" hidden><strong>{t(L, 'Zmiany zapisane.')}</strong></p>
   </form>
   <section class="acc-card acc-danger" aria-labelledby="h-del">
     <h2 id="h-del">{t(L, 'Usunięcie konta')}</h2>
     <p class="acc-muted">{t(L, 'Chcesz usunąć konto i swoje dane? Napisz do nas z adresu e-mail przypisanego do konta.')} <a href={href('kontakt')}>{t(L, 'Kontakt')}</a></p>
   </section>
 </AccountShell>
+<script is:inline>
+  (function () {
+    var f = document.querySelector('[data-acc-form="account"]'), s = window.gcAcc && window.gcAcc.get(); if (!f || !s) return;
+    f.elements.account_first_name.value = s.first || '';
+    f.elements.account_last_name.value = s.last || '';
+    f.elements.account_display_name.value = s.display || '';
+    f.elements.account_email.value = s.email || '';
+  })();
+</script>

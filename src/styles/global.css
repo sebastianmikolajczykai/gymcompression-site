@@ -424,3 +424,10 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .fav-grid > li { list-style: none; }
 .fav-grid { margin: 0; padding: 0; }
 .fav-empty .btn { margin-top: var(--s-2); }
+/* Konto w prototypie: html.is-logged ustawia skrypt w <head> (window.gcAcc). Domyślnie widok gościa. */
+html:not(.is-logged) .only-logged, html.is-logged .only-guest { display: none !important; }
+.acc-btn__name { display: inline-block; max-width: 9rem; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+.acc-ico { position: relative; display: inline-flex; }
+html.is-logged .acc-ico::after { content: ""; position: absolute; top: -1px; right: -3px; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 2px #fff; }
+.dacc__who { color: var(--muted); }
+.dacc + .dacc.only-logged { margin-top: 0; }

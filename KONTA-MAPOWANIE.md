@@ -1,7 +1,7 @@
 # Konta klientów: ekrany w prototypie i jak je podłączyć
 
 Stan: 1.12.2026. Ekrany są pokazowe. Prototyp jest statyczny, więc nie ma logowania, sesji ani zapisu danych.
-Każdy formularz sprawdza pola jak prawdziwy, a po wysłaniu pokazuje komunikat „Wersja pokazowa”. Panel ma niebieską ramkę „Pokaz panelu klienta” i przykładowe dane (fikcyjny Jan Kowalski, zamówienia z produktami i cenami z katalogu).
+Od 13.12.2026 domyślnie nikt nie jest zalogowany. Rejestracja lub logowanie dowolnym e-mailem zakłada sesję w localStorage tej przeglądarki (window.gcAcc w Base.astro): panel, adresy i dane konta działają i zapisują się lokalnie, nowe konto nie ma zamówień ani adresów. Gość wchodzący na ekran panelu trafia na logowanie, jak w WooCommerce. Nagłówek pokazuje nazwę i zieloną kropkę po zalogowaniu. Przykładowe dane (Jan Kowalski, zamówienia) usunięte.
 
 ## Ekrany i adresy (PL, EN pod /en/, UA pod /uk/)
 
@@ -12,7 +12,7 @@ Każdy formularz sprawdza pola jak prawdziwy, a po wysłaniu pokazuje komunikat 
 | Reset hasła, krok 2 | ta sama strona, po wysłaniu e-maila | myaccount/form-reset-password.php | customer/password-new.tpl |
 | Panel | /moje-konto/panel/ (w sklepie: /moje-konto/ po zalogowaniu) | myaccount/dashboard.php | customer/my-account.tpl |
 | Zamówienia | /moje-konto/zamowienia/ | myaccount/orders.php, `orders` | customer/history.tpl |
-| Szczegóły zamówienia | /moje-konto/zamowienie/10482/ | myaccount/view-order.php, `view-order` | customer/order-detail.tpl |
+| Szczegóły zamówienia | brak w prototypie (bez zamówień) | myaccount/view-order.php, `view-order` | customer/order-detail.tpl |
 | Adresy | /moje-konto/adresy/ | myaccount/my-address.php, `edit-address` | customer/addresses.tpl |
 | Edycja adresu | /moje-konto/adresy/rozliczeniowy/ i /wysylkowy/ | myaccount/form-edit-address.php | customer/address.tpl |
 | Dane konta | /moje-konto/dane/ | myaccount/form-edit-account.php, `edit-account` | customer/identity.tpl |
@@ -47,7 +47,7 @@ Zostaje. W koszyku jest blok „Zamówienie bez zakładania konta” z linkami d
 
 ## Pliki
 
-- `src/data/account.ts` ustawienia, slugi, przykładowe dane
+- `src/data/account.ts` ustawienia i slugi
 - `src/components/AccountShell.astro` układ, menu konta, skrypt formularzy pokazowych
 - `src/components/AccField.astro` pole formularza w strukturze WooCommerce
 - `src/pages/moje-konto/**` ekrany, `src/pages/[lang]/moje-konto/**` wersje EN/UA
