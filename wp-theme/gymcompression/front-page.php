@@ -48,9 +48,10 @@ $gc_uses = array_values( array_filter( $gc_uses, fn( $t ) => $t['url'] ) );
 $gc_mnav = gc_nav();
 
 // Pod banerem dwie marki zamiast 2w1 do 7w1 (Sebastian 12.12.2026). W sklepie nie ma kategorii marek, więc wyszukiwanie po nazwie.
+// 13.12.2026 (Sebastian): same logotypy, bez ramek i podpisów. Spartan nie ma pliku logo, więc napis fontem nagłówków.
 $gc_brands = array(
-	array( 'name' => 'Gym Compression', 'sub' => 'Zestawy od 2w1 do 7w1', 'url' => gc_search_url( 'Gym Compression' ) ),
-	array( 'name' => 'Spartan', 'sub' => 'Zestawy od 2w1 do 5w1', 'url' => gc_search_url( 'Spartan' ) ),
+	array( 'name' => 'Gym Compression', 'logo' => GC_URI . '/assets/img/logo-black-white-bg.png', 'url' => gc_search_url( 'Gym Compression' ) ),
+	array( 'name' => 'Spartan', 'logo' => '', 'url' => gc_search_url( 'Spartan' ) ),
 );
 
 /** Karuzela produktów: lista produktów albo argumenty wc_get_products. */
@@ -143,7 +144,13 @@ $gc_best_url = gc_cat_url( 'zestawy-kompresyjne-meskie-2w1' );
 
 <nav class="wrap sets sets--brands" aria-label="Marki">
 	<?php foreach ( $gc_brands as $b ) : ?>
-		<a href="<?php echo esc_url( $b['url'] ); ?>"><strong><?php echo esc_html( $b['name'] ); ?></strong><span><?php echo esc_html( $b['sub'] ); ?></span></a>
+		<a href="<?php echo esc_url( $b['url'] ); ?>" aria-label="<?php echo esc_attr( $b['name'] ); ?>">
+			<?php if ( $b['logo'] ) : ?>
+				<img src="<?php echo esc_url( $b['logo'] ); ?>" width="360" height="108" alt="" loading="lazy" decoding="async">
+			<?php else : ?>
+				<strong><?php echo esc_html( $b['name'] ); ?></strong>
+			<?php endif; ?>
+		</a>
 	<?php endforeach; ?>
 </nav>
 
