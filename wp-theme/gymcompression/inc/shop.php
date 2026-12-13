@@ -223,8 +223,11 @@ add_action( 'woocommerce_init', function () {
 				return;
 			}
 			$digits = preg_replace( '/\D/', '', $v );
-			if ( ! preg_match( '/^(PL)?\d{10}$/i', $v ) || ! gc_nip_ok( $digits ) ) {
+			if ( ! preg_match( '/^(PL)?\d{10}$/i', $v ) ) {
 				return new WP_Error( 'gc_nip', 'Sprawdź NIP: powinien mieć 10 cyfr.' );
+			}
+			if ( ! gc_nip_ok( $digits ) ) {
+				return new WP_Error( 'gc_nip', 'Sprawdź NIP: ten numer nie jest poprawny, może jedna cyfra jest zmieniona.' );
 			}
 		},
 	) );
