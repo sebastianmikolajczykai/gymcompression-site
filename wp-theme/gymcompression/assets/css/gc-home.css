@@ -126,11 +126,13 @@
   .mcats__panel ul { margin: 0; padding: .25rem var(--s-4) var(--s-3); list-style: none; }
   .mcats__panel a { display: flex; align-items: center; min-height: 2.75rem; border-bottom: 1px solid var(--line-2); color: var(--ink); text-decoration: none; font-size: .9375rem; }
   .mcats__panel .mcats__all { font-weight: 700; }
-  /* Dwie marki pod banerem zamiast 2w1 do 7w1 */
-  .sets--brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sets--brands a { border: 1px solid var(--line); padding: var(--s-5) var(--s-3); }
-  .sets--brands a:hover { border-color: var(--ink); }
-  .sets--brands strong { text-transform: uppercase; letter-spacing: .06em; font-size: clamp(1.3rem, .9rem + 1.6vw, 2.4rem); }
+  /* Dwie marki pod banerem: same logotypy obok siebie, bez ramek i podpisów (Sebastian 13.12.2026) */
+  .sets--brands { --brand-h: clamp(2.6rem, 1.9rem + 1.6vw, 3.5rem); display: flex; justify-content: center; align-items: center; gap: clamp(2.5rem, 8vw, 7rem); padding-block: var(--s-6) var(--s-4); }
+  .sets.sets--brands a { display: flex; align-items: center; justify-content: center; height: var(--brand-h); min-height: 0; padding: 0; transition: opacity .2s; }
+  .sets--brands img { display: block; height: 100%; width: auto; }
+  .sets--brands strong { font: 700 calc(var(--brand-h) * .74)/1 var(--f-display); text-transform: uppercase; letter-spacing: .07em; color: var(--ink); }
+  .sets--brands a:hover { opacity: .65; }
+  .sets--brands a:hover strong { color: var(--ink); }
   /* Cały slajd banera prowadzi do kategorii (przycisk zostaje dla klawiatury i czytników) */
   .slide__hit { position: absolute; inset: 0; z-index: 2; }
   .slide__in { pointer-events: none; z-index: 3; }
@@ -143,10 +145,7 @@
     .uses-rail .rail__btn[disabled] { display: none; }
     .use__label { left: .6rem; right: .4rem; bottom: .65rem; gap: .3rem; font-size: clamp(.85rem, 3.6vw, 1.05rem); }
     .use__label::after { width: 1rem; height: 2px; }
-    .sets--brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .sets--brands a { padding: var(--s-4) var(--s-2); }
-    .sets--brands strong { font-size: clamp(1.05rem, 5vw, 1.4rem); letter-spacing: .03em; }
-    .sets--brands span { font-size: var(--t-xs); }
+    .sets--brands { --brand-h: 2.4rem; gap: 2.75rem; padding-block: var(--s-5) var(--s-3); }
   }
 
   .fit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); align-items: start; }

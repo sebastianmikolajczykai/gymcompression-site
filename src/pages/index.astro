@@ -7,12 +7,11 @@ import KidsSizeTable from '../components/KidsSizeTable.astro';
 import WomenSizeTable from '../components/WomenSizeTable.astro';
 import SizeTable from '../components/SizeTable.astro';
 import { byPath, company } from '../data/catalog';
-import { products, inCollection, href as hrefPl, pln as plnPl, imgSrc, srcset, posts, productPath, postPath } from '../lib/shop';
+import { products, inCollection, href as hrefPl, imgSrc, srcset, posts, productPath, postPath } from '../lib/shop';
 import { langOf, t, plural, pname, HTML_LANG, lp } from '../i18n';
 import { abs } from '../lib/shop';
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
-const pln = (n: number) => plnPl(n, L);
 import { itemListLd } from '../lib/schema';
 
 const sets = ['2w1', '3w1', '4w1', '5w1', '7w1'].map((n) => {
@@ -75,10 +74,11 @@ const uses: { img: string; label: string; path: string }[] = [
 ];
 // 12.12.2026 (Sebastian): na górze bez zdjęć płci; kategorie tekstem z rozwijaną listą (menu w nagłówku, na telefonie MobileCats).
 // 12.12.2026 (Sebastian): pod banerem dwie marki zamiast pasku 2w1 do 7w1.
+// 13.12.2026 (Sebastian): same logotypy, bez ramek i podpisów. Spartan nie ma pliku logo, więc napis fontem nagłówków.
 const brands = [
-  { name: 'Gym Compression', path: 'zestawy-kompresyjne/gym-compression', sub: 'Zestawy od 2w1 do 7w1' },
-  { name: 'Spartan', path: 'zestawy-kompresyjne/spartan', sub: 'Zestawy od 2w1 do 5w1' },
-].map((b) => { const col = byPath(b.path)!; const items = inCollection(col); return { ...b, col, from: Math.min(...items.map((p) => p.price)) }; });
+  { name: 'Gym Compression', path: 'zestawy-kompresyjne/gym-compression', logo: '/img/logo-black-white-bg.png' },
+  { name: 'Spartan', path: 'zestawy-kompresyjne/spartan', logo: '' },
+].map((b) => ({ ...b, col: byPath(b.path)! }));
 const setItems = inCollection(byPath('zestawy-kompresyjne')!).filter((p) => p.inStock).slice(0, 12);
 // Nowości: zestawy Spartan, od największych (5w1, 4w1, 3w1, 2w1). Wybór Sebastiana 12.12.2026.
 const setSize = (p: { name: string }) => Number(p.name.match(/^(\d)w1/)?.[1] || 0);
@@ -125,7 +125,7 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   </section>
 
   <nav class="wrap sets sets--brands" aria-label={t(L, 'Marki')}>
-    {brands.map((b) => <a href={href(b.col.path)}><strong>{b.name}</strong><span>{t(L, b.sub)} · {t(L, 'od')} {pln(b.from)}</span></a>)}
+    {brands.map((b) => <a href={href(b.col.path)} aria-label={b.name}>{b.logo ? <img src={b.logo} width="360" height="108" alt="" loading="lazy" decoding="async" /> : <strong>{b.name}</strong>}</a>)}
   </nav>
 
   <div class="wrap uses-wrap">
@@ -333,12 +333,15 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   .sets span { font-size: var(--t-sm); color: var(--muted); }
   .sets a:hover strong { color: var(--tape); }
   @media (max-width: 760px) { .sets { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); padding-block: var(--s-5) var(--s-3); } }
-  /* Dwie marki: duże napisy jak logotypy marek na sport2000 */
-  .sets--brands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sets--brands a { border: 1px solid var(--line); padding: var(--s-5) var(--s-3); }
-  .sets--brands a:hover { border-color: var(--ink); }
-  .sets--brands strong { text-transform: uppercase; letter-spacing: .06em; font-size: clamp(1.3rem, .9rem + 1.6vw, 2.4rem); }
-  @media (max-width: 760px) { .sets--brands { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sets--brands a { padding: var(--s-4) var(--s-2); } .sets--brands strong { font-size: clamp(1.05rem, 5vw, 1.4rem); letter-spacing: .03em; } .sets--brands span { font-size: var(--t-xs); } }
+  /* Dwie marki: same logotypy obok siebie, bez ramek i podpisów (Sebastian 13.12.2026) */
+  .sets--brands { display: flex; justify-content: center; align-items: center; gap: clamp(2.5rem, 8vw, 7rem); padding-block: var(--s-6) var(--s-4); }
+  .sets.sets--brands a { display: flex; align-items: center; justify-content: center; height: var(--brand-h); min-height: 0; padding: 0; transition: opacity .2s; }
+  .sets--brands { --brand-h: clamp(2.6rem, 1.9rem + 1.6vw, 3.5rem); }
+  .sets--brands img { display: block; height: 100%; width: auto; }
+  .sets--brands strong { font: 700 calc(var(--brand-h) * .74)/1 var(--f-display); text-transform: uppercase; letter-spacing: .07em; color: var(--ink); }
+  .sets--brands a:hover { opacity: .65; }
+  .sets--brands a:hover strong { color: var(--ink); }
+  @media (max-width: 760px) { .sets--brands { --brand-h: 2.4rem; gap: 2.75rem; padding-block: var(--s-5) var(--s-3); } }
 
   /* Kategorie według zastosowania wzorem sport2000: duże zdjęcia 4:5 z podpisem na dole, jeden rząd przewijany
      strzałkami (komputer: 5 widocznych, mniejszy ekran: 4) albo palcem (telefon: 2 i kawałek trzeciego), baner zostaje wysoko */
