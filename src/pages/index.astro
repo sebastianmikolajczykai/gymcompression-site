@@ -45,16 +45,16 @@ const IMG = (base: string) => ({ base, w: 1440, h: 1800 });
 // 7.12.2026 (rozmowa z Danielem): baner pokazuje cały zestaw, nie twarz; więcej modeli, w tym dziecko.
 // Nowe kadry 4:5 z sesji Allegro Daniela robi scripts/zastosowania/make-images.py, tła make-hero.py.
 // mpos = kadr na telefonie (kwadrat), domyślnie od góry; przy zdjęciach całej sylwetki środek, żeby był widoczny zestaw.
-// 13.12.2026 Sebastian wybrał 8 slajdów i ich kolejność (plansze karuzela-ruch-2026-12-13/slajdy-zdjecia): dzieci = zdjęcie 9 (dwóch chłopców),
+// 13.12.2026 Sebastian wybrał 8 slajdów, kolejność zmieniona 13.12 wieczorem (plansze karuzela-ruch-2026-12-13/slajdy-zdjecia): dzieci = zdjęcie 9 (dwóch chłopców),
 // „Zestawy na trening w terenie” zastąpione przez „Trening na świeżym powietrzu” i „Bluza z kapturem na poranny bieg”, dodane „Na trening i na co dzień”.
 const slides = [
   { img: IMG('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-koszulka-2'), wide: 'spartan', mpos: 'center 25%', eyebrow: 'Edycja Spartan', title: 'Kompresja na ciężki trening', cta: 'Zobacz Spartan', path: 'zestawy-kompresyjne/spartan' },
+  { img: { base: '2025-10-gymcompression-zestaw-meski-4w1-eclipse-grey-legginsy', w: 1440, h: 2160 }, wide: 'outdoor', mpos: 'center 30%', eyebrow: 'Outdoor', title: 'Trening na świeżym powietrzu', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
+  { img: { base: 'allegro-3w1-gym-compression-noir-fit-bluza-koszulka-legginsy-4', w: 1440, h: 2161 }, wide: 'codzien', mpos: 'center 30%', eyebrow: 'Damskie Noir Fit', title: 'Na trening i na co dzień', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
+  { img: IMG('hero-sporty-walki-hq'), hq: true, wide: 'sporty-walki', mpos: 'center 45%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
   { img: IMG('hero-damski-zestaw-caly'), wide: 'damskie', mpos: 'center 30%', eyebrow: 'Damskie', title: 'Kompresja dla kobiet', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
   { img: { base: 'allegro-5w1-spartan-dzieciecy-9', w: 1066, h: 1600 }, wide: 'dzieci', mpos: 'center 20%', eyebrow: 'Dla dzieci', title: 'Zestaw 5w1 Spartan dla dzieci', cta: 'Zobacz dziecięce', path: 'odziez-kompresyjna-dziecieca' },
-  { img: IMG('hero-sporty-walki-hq'), hq: true, wide: 'sporty-walki', mpos: 'center 45%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
   { img: IMG('hero-zestaw-meski-caly'), wide: 'zestawy', mpos: 'center 30%', eyebrow: 'Zestawy od 2w1 do 7w1', title: 'Cały strój treningowy w jednym zestawie', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
-  { img: { base: 'allegro-3w1-gym-compression-noir-fit-bluza-koszulka-legginsy-4', w: 1440, h: 2161 }, wide: 'codzien', mpos: 'center 30%', eyebrow: 'Damskie Noir Fit', title: 'Na trening i na co dzień', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
-  { img: { base: '2025-10-gymcompression-zestaw-meski-4w1-eclipse-grey-legginsy', w: 1440, h: 2160 }, wide: 'outdoor', mpos: 'center 30%', eyebrow: 'Outdoor', title: 'Trening na świeżym powietrzu', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
   { img: IMG('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-legginsy-2'), wide: 'bieg', mpos: 'center 30%', eyebrow: 'Bieganie', title: 'Bluza z kapturem na poranny bieg', cta: 'Zobacz bluzy', path: 'bluzy-kompresyjne' },
 ];
 // Na górze strony: kategorie według zastosowania (Daniel 7.12.2026, układ wzorem sport2000: duże zdjęcia z podpisem na dole).
