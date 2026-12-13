@@ -1,12 +1,12 @@
 ---
-// Pasek darmowej dostawy kurierem: „Dokup za X zł, a dostawa kurierem będzie darmowa” + pasek postępu.
+// Pasek darmowej dostawy: „Dokup za X zł, a dostawa kurierem i za pobraniem będzie darmowa” + pasek postępu.
 // Kwotę liczy na żywo skrypt koszyka w Base.astro (paint), z aktualnej sumy koszyka. Ten sam pasek w motywie Woo (inc/shop.php, gc-free.js).
 import { FREE_SHIP_MIN, shipping } from '../data/catalog';
 import { langOf, t } from '../i18n';
 const L = langOf(Astro.url.pathname);
 const lockersFree = shipping.filter((s) => s.price === 0).length > 0;
 ---
-<div class="gfree" data-free data-min={FREE_SHIP_MIN} data-left={t(L, 'Dokup za <strong>{kwota}</strong>, a dostawa kurierem będzie darmowa.')} data-done={t(L, 'Masz darmową dostawę kurierem.')} hidden>
+<div class="gfree" data-free data-min={FREE_SHIP_MIN} data-left={t(L, 'Dokup za <strong>{kwota}</strong>, a dostawa kurierem i za pobraniem będzie darmowa.')} data-done={t(L, 'Masz darmową dostawę, także kurierem i za pobraniem.')} hidden>
   <p class="gfree__msg" data-free-msg role="status"></p>
   <div class="gfree__bar" aria-hidden="true"><span data-free-fill></span></div>
   {lockersFree && <p class="gfree__sub">{t(L, 'Paczkomat InPost i punkt DPD są za darmo przy każdej kwocie.')}</p>}

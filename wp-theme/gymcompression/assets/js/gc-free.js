@@ -1,5 +1,5 @@
 /**
- * Pasek darmowej dostawy kurierem: „Dokup za X zł, a dostawa kurierem będzie darmowa”.
+ * Pasek darmowej dostawy: „Dokup za X zł, a dostawa kurierem i za pobraniem będzie darmowa”.
  * Liczy na żywo z aktualnej sumy koszyka (produkty po rabatach, z VAT), tak jak reguła w inc/shop.php.
  * Koszyk blokowy: dane z magazynu wc/store/cart (zmiana ilości bez przeładowania strony).
  * Pozostałe strony: po dodaniu lub usunięciu produktu pobiera koszyk ze Store API.
