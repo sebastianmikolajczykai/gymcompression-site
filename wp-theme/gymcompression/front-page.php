@@ -27,6 +27,7 @@ $gc_slides = array_values( array_filter( $gc_slides, fn( $s ) => $s['url'] ) );
 // Kategorie według zastosowania na górze strony (wzór sport2000.pl, ustalenia z Danielem 7.12.2026).
 // Zdjęcia wybrane przez Sebastiana 11.12.2026: assets/img/uz/<img>-320/640.webp, źródła w scripts/zastosowania/ZRODLA.md repozytorium.
 // Sportowe zastosowania prowadzą do zestawów, dopóki w sklepie nie ma tagów zastosowań. Dziecko na końcu.
+// 13.12.2026 (Sebastian): bieganie, rower, outdoor, fitness (na komputerze pierwszy widok), potem piłka, walki, zima, joga, trening.
 // Kafelek dla dzieci pokazuje się tylko, gdy w sklepie jest kategoria dziecięca I włączony jest filtr gc_show_kids_tile
 // (zgoda Daniela na zdjęcie dziecka do potwierdzenia): add_filter( 'gc_show_kids_tile', '__return_true' );
 $gc_sets_url = gc_cat_url( 'zestawy-kompresyjne-meskie' );
@@ -35,11 +36,11 @@ $gc_uses     = array(
 	array( 'img' => 'rower', 'label' => 'Rower', 'url' => $gc_sets_url ),
 	array( 'img' => 'outdoor', 'label' => 'Outdoor i góry', 'url' => $gc_sets_url ),
 	array( 'img' => 'fitness', 'label' => 'Fitness i siłownia', 'url' => $gc_sets_url ),
-	array( 'img' => 'trening', 'label' => 'Trening funkcjonalny', 'url' => $gc_sets_url ),
-	array( 'img' => 'walki', 'label' => 'Sporty walki', 'url' => gc_cat_url( 'rashguardy-dlugi-rekaw' ) ),
 	array( 'img' => 'pilka', 'label' => 'Piłka nożna', 'url' => $gc_sets_url ),
+	array( 'img' => 'walki', 'label' => 'Sporty walki', 'url' => gc_cat_url( 'rashguardy-dlugi-rekaw' ) ),
 	array( 'img' => 'zima', 'label' => 'Sporty zimowe', 'url' => $gc_sets_url ),
 	array( 'img' => 'joga', 'label' => 'Joga i stretching', 'url' => gc_cat_url( 'odziez-damska' ) ),
+	array( 'img' => 'trening', 'label' => 'Trening funkcjonalny', 'url' => $gc_sets_url ),
 	array( 'img' => 'dzieci', 'label' => 'Dla dzieci', 'url' => apply_filters( 'gc_show_kids_tile', false ) ? gc_kids_url() : '' ),
 );
 $gc_uses = array_values( array_filter( $gc_uses, fn( $t ) => $t['url'] ) );
@@ -161,7 +162,7 @@ $gc_best_url = gc_cat_url( 'zestawy-kompresyjne-meskie-2w1' );
 		<button class="rail__btn rail__btn--prev" type="button" aria-label="Poprzednie kategorie" disabled><?php echo gc_icon( 'prev' ); // phpcs:ignore ?></button>
 		<nav class="rail__track uses" aria-label="Wybierz według sportu">
 			<?php foreach ( $gc_uses as $i => $u ) : ?>
-				<a class="use" href="<?php echo esc_url( $u['url'] ); ?>"><img src="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp' ); ?>" srcset="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp' ); ?> 320w, <?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-640.webp' ); ?> 640w" sizes="(max-width: 760px) 42vw, (max-width: 1100px) 24vw, 19vw" width="320" height="400" alt="" loading="<?php echo $i < 5 ? 'eager' : 'lazy'; ?>" decoding="async"><span class="use__label"><?php echo esc_html( $u['label'] ); ?></span></a>
+				<a class="use" href="<?php echo esc_url( $u['url'] ); ?>"><img src="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp' ); ?>" srcset="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp' ); ?> 320w, <?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-640.webp' ); ?> 640w" sizes="(max-width: 760px) 60vw, 24vw" width="320" height="400" alt="" loading="<?php echo $i < 5 ? 'eager' : 'lazy'; ?>" decoding="async"><span class="use__label"><?php echo esc_html( $u['label'] ); ?></span></a>
 			<?php endforeach; ?>
 		</nav>
 		<button class="rail__btn rail__btn--next" type="button" aria-label="Następne kategorie"><?php echo gc_icon( 'next' ); // phpcs:ignore ?></button>

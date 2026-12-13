@@ -103,9 +103,8 @@
   /* Kategorie według zastosowania wzorem sport2000: duże zdjęcia 4:5 z podpisem na dole, 5 w rzędzie na komputerze,
      jeden rząd przewijany strzałkami (5 widocznych) albo palcem na telefonie (2 i kawałek trzeciego) */
   .uses-wrap { padding-top: var(--s-5); }
-  .uses.rail__track { grid-auto-columns: calc((100% - 4 * var(--s-3)) / 5); gap: var(--s-3); }
+  .uses.rail__track { grid-auto-columns: calc((100% - 3 * var(--s-3)) / 4); gap: var(--s-3); }
   .uses-rail .rail__btn { top: calc(50% - 1.5rem); }
-  @media (max-width: 1100px) { .uses.rail__track { grid-auto-columns: calc((100% - 3 * var(--s-3)) / 4); } }
   .use { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #1d1a1b; text-decoration: none; border-radius: 4px; }
   .use img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
   .use::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / .7)); }
