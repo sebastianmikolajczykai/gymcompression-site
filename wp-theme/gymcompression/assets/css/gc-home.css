@@ -78,8 +78,12 @@
     /* Telefon: strzałki w dolnym pasku po obu stronach wskaźników */
     .hero__arrow { top: auto; bottom: .25rem; translate: none; width: 2.75rem; height: 2.75rem; background: transparent; }
     .hero__arrow svg { width: 20px; height: 20px; }
-    .hero__arrow--prev { left: calc(50% - 4.75rem - 3.4rem); }
-    .hero__arrow--next { right: calc(50% - 4.75rem - 3.4rem); }
+    /* Wskaźniki zwężają się przy wielu slajdach, żeby strzałki i pauza się nie nakładały (8 slajdów od 13.12.2026, od 320 px). */
+    .hero { --gap: .35rem; --dw: min(1.25rem, calc((100vw - 13rem - (var(--n, 4) - 1) * var(--gap)) / var(--n, 4))); --dots-half: calc((var(--n, 4) * var(--dw) + (var(--n, 4) - 1) * var(--gap)) / 2); }
+    .hero__dots { gap: var(--gap); }
+    .hero__dots button { width: var(--dw); }
+    .hero__arrow--prev { left: calc(50% - var(--dots-half) - .25rem - 2.75rem); }
+    .hero__arrow--next { right: calc(50% - var(--dots-half) - .25rem - 2.75rem); }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero__track, .hero.js .slide__copy > *, .hero.js .slide__img, .hero.js .slide__eyebrow::before { transition: none !important; }

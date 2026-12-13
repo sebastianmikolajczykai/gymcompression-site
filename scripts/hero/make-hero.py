@@ -4,6 +4,7 @@
 # Lepsza jakość zdjęcia sparingu (hero-sporty-walki-hq-*.webp): oryginał 1600x2000 z gymcompression.pl
 # (wp-content/uploads/2026/04/spartan-blue-and-black-koszulka2.webp) -> LANCZOS 2000x2500, UnsharpMask(1.8, 75, 2), kontrast 1.04.
 # 7.12.2026: nowe slajdy (cały zestaw zamiast twarzy, dziecko, bieganie), kadry z scripts/zastosowania/make-images.py.
+# 13.12.2026: dzieci = allegro-5w1-spartan-dzieciecy-9, nowe slajdy codzien, outdoor, bieg; slajd bieganie-park usunięty z banera.
 # Uruchomienie: python3 scripts/hero/make-hero.py  -> public/img/hero/<nazwa>-bg.webp
 from PIL import Image, ImageFilter, ImageEnhance
 SRC = 'public/img/p/'
@@ -12,10 +13,13 @@ W, H = 1200, 500
 SLIDES = [
   ('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-koszulka-2', 'spartan'),
   ('hero-zestaw-meski-caly', 'zestawy'),
-  ('allegro-5w1-spartan-dzieciecy-8', 'dzieci'),
-  ('hero-bieganie-park', 'bieganie'),
+  ('allegro-5w1-spartan-dzieciecy-9', 'dzieci'),
   ('hero-sporty-walki-hq', 'sporty-walki'),
   ('hero-damski-zestaw-caly', 'damskie'),
+  # 13.12.2026: nowe slajdy wybrane przez Sebastiana
+  ('allegro-3w1-gym-compression-noir-fit-bluza-koszulka-legginsy-4', 'codzien'),
+  ('2025-10-gymcompression-zestaw-meski-4w1-eclipse-grey-legginsy', 'outdoor'),
+  ('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-legginsy-2', 'bieg'),
 ]
 for src, name in SLIDES:
   im = Image.open(f'{SRC}{src}-1440.webp').convert('RGB')
