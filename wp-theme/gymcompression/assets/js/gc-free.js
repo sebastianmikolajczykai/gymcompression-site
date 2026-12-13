@@ -1,5 +1,5 @@
 /**
- * Pasek darmowej dostawy kurierem: „Dokup za X zł, a dostawa kurierem będzie darmowa”.
+ * Pasek darmowej dostawy: „Dokup za X zł, a dostawa kurierem i za pobraniem będzie darmowa”.
  * Liczy na żywo z aktualnej sumy koszyka (produkty po rabatach, z VAT), tak jak reguła w inc/shop.php.
  * Koszyk blokowy: dane z magazynu wc/store/cart (zmiana ilości bez przeładowania strony).
  * Pozostałe strony: po dodaniu lub usunięciu produktu pobiera koszyk ze Store API.
@@ -29,6 +29,9 @@
 		var n = function ( k ) { return Number( t[ k ] || 0 ) / u; };
 		paint( n( 'total_items' ) + n( 'total_items_tax' ) - n( 'total_discount' ) - n( 'total_discount_tax' ), ! count );
 	}
+
+	// Panel „Dodano do koszyka” (gc-added.js) podaje sumy z koszyka po dodaniu produktu.
+	window.gcFreePaint = fromTotals;
 
 	function fetchCart() {
 		if ( ! window.fetch || ! D.cart ) return;

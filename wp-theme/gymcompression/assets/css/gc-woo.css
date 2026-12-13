@@ -169,3 +169,58 @@
 .gc .sizes th, .gc .sizes td { padding: .6rem .7rem; border: 1px solid var(--line); text-align: center; white-space: nowrap; }
 .gc .sizes thead th { background: var(--chalk); font-family: var(--f-display); }
 .gc .sizes tbody th { text-align: left; }
+.gc .gc-ship-note { margin: 0 0 var(--s-5); padding: .85rem 1rem; border: 1px solid var(--line); border-left: 3px solid var(--tape); background: var(--chalk); }
+
+/* ---------- Panel „Dodano do koszyka” na karcie produktu (assets/js/gc-added.js, inc/shop.php). Ten sam wygląd co w prototypie (AddedSheet.astro). ---------- */
+.gc .added { position: fixed; z-index: 1000; right: var(--gutter-r, 1.5rem); top: var(--added-top, 8rem); width: 25rem; max-width: calc(100% - 2rem); box-sizing: border-box; display: grid; gap: .85rem; padding: 1.1rem 1.15rem 1.25rem; background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 24px 50px -20px rgb(0 0 0 / .45); overflow: hidden; opacity: 0; transform: translateY(-.75rem); transition: opacity .22s ease, transform .22s ease; }
+.gc .added[hidden] { display: none; }
+.gc .added.is-on { opacity: 1; transform: none; }
+.gc .added p { margin: 0; }
+.gc .added__top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.gc .added__h { display: flex; align-items: center; gap: .55rem; font: 700 1.0625rem/1.2 var(--f-body); color: var(--ok); }
+.gc .added__h svg { width: 1.6rem; height: 1.6rem; flex: none; padding: .25rem; border-radius: 50%; background: var(--ok); color: #fff; box-sizing: border-box; }
+.gc .added__bad, .gc .added__err { display: none; }
+.gc .added.is-err .added__ok, .gc .added.is-err .added__item, .gc .added.is-err .added__cart, .gc .added.is-err .gc-free, .gc .added.is-err .added__timer { display: none; }
+.gc .added.is-err .added__bad { display: inline; }
+.gc .added.is-err .added__h { color: var(--tape); }
+.gc .added.is-err .added__h svg { display: none; }
+.gc .added.is-err .added__err { display: block; font-size: var(--t-sm); line-height: 1.45; }
+.gc .added .added__x { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; min-height: 0; margin: -.5rem -.5rem -.5rem 0; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); box-shadow: none; cursor: pointer; }
+.gc .added__x svg { width: 1.35rem; height: 1.35rem; }
+.gc .added__item { display: grid; grid-template-columns: 4.5rem 1fr; gap: .9rem; align-items: start; }
+.gc .added__item img { width: 4.5rem; height: 5.6rem; object-fit: cover; background: var(--chalk); }
+.gc .added__item img[hidden] { display: none; }
+.gc .added__item img[hidden] + .added__info { grid-column: 1 / -1; }
+.gc .added__info { display: grid; gap: .3rem; min-width: 0; }
+.gc .added__name { font-weight: 600; font-size: .9375rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gc .added__meta, .gc .added__cart { font-size: var(--t-sm); color: var(--graphite); }
+.gc .added__cart[hidden] { display: none; }
+.gc .added__price { font: 700 1.0625rem/1.2 var(--f-body); }
+.gc .added .gc-free { margin: 0; }
+.gc .added .gc-free__sub { display: none; }
+.gc .added__btns { display: grid; gap: .6rem; }
+.gc .added__btns .btn { width: 100%; min-height: 3.25rem; box-sizing: border-box; padding: 0 1rem; border: 1px solid var(--ink); border-radius: 0; font: 600 var(--t-md)/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; box-shadow: none; cursor: pointer; }
+.gc .added__btns .btn:not(.btn--ghost) { background: var(--ink); color: var(--paper); }
+.gc .added__btns .btn--ghost { background: var(--paper); color: var(--ink); }
+.gc .added__btns .btn--ghost:hover { background: var(--ink); color: var(--paper); }
+.gc .added__timer { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line-2); }
+.gc .added__timer span { display: block; height: 100%; background: var(--ink); transform-origin: left; animation: gc-added-t 8s linear forwards; }
+.gc .added.is-held .added__timer { visibility: hidden; }
+@keyframes gc-added-t { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (max-width: 900px) {
+	.gc .added { top: auto; right: 0; left: 0; bottom: 0; width: auto; max-width: none; padding: 1rem var(--gutter-r, 1rem) calc(1rem + env(safe-area-inset-bottom, 0px)) var(--gutter-l, 1rem); border-width: 1px 0 0; border-radius: 14px 14px 0 0; box-shadow: 0 -18px 40px -18px rgb(0 0 0 / .45); transform: translateY(100%); max-height: calc(100dvh - var(--hdr-h) - 1rem); overflow-y: auto; }
+	.gc .added__timer { top: 0; bottom: auto; }
+}
+/* Licznik koszyka w nagłówku podskakuje po dodaniu */
+.cart-btn.is-bump .cart-count { animation: gc-cart-bump .5s ease; }
+@keyframes gc-cart-bump { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.45); } }
+/* Przycisk w trakcie dodawania */
+.gc form.cart.gc-busy .single_add_to_cart_button { opacity: .7; pointer-events: none; }
+/* Liczba sztuk: minus, pole, plus (duże pola pod palec) */
+.gc.single-product .quantity.gc-qty { display: inline-grid; grid-template-columns: 3rem 3.5rem 3rem; height: 3.125rem; border: 1px solid var(--ink); box-sizing: border-box; }
+.gc.single-product .quantity.gc-qty .qty { width: 100%; min-height: 0; height: 100%; border: 0; border-inline: 1px solid var(--line); font-weight: 700; -moz-appearance: textfield; appearance: textfield; }
+.gc.single-product .quantity.gc-qty .qty::-webkit-inner-spin-button, .gc.single-product .quantity.gc-qty .qty::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.gc.single-product .gc-qb { display: grid; place-items: center; width: auto; min-height: 0; height: 100%; padding: 0; border: 0; border-radius: 0; background: var(--paper); color: var(--ink); box-shadow: none; cursor: pointer; }
+.gc.single-product .gc-qb svg { width: 1.1rem; height: 1.1rem; }
+.gc.single-product .gc-qb:disabled { color: var(--line); cursor: default; }
+@media (prefers-reduced-motion: reduce) { .gc .added { transition: none; } .gc .added__timer span { animation: none; } .cart-btn.is-bump .cart-count { animation: none; } }

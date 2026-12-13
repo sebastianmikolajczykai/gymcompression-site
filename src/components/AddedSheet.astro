@@ -1,0 +1,111 @@
+---
+// Potwierdzenie po dodaniu do koszyka (13.12.2026, Sebastian: klient nie widział, że produkt się dodał).
+// Telefon: panel przyklejony do dołu ekranu (pod kciukiem, nie zasłania nagłówka). Komputer: okienko w prawym górnym rogu pod nagłówkiem.
+// Pokazuje zdjęcie, nazwę, rozmiar, ilość, cenę, ile sztuk i za ile jest w koszyku, pasek darmowej dostawy
+// oraz przyciski „Przejdź do koszyka” i „Kontynuuj zakupy”. Zamyka się krzyżykiem, klawiszem Esc, przyciskiem
+// albo sam po 8 sekundach (odliczanie staje, gdy klient dotknie panelu albo najedzie na niego myszą).
+// Wywołanie: window.gcAdded.show({ name, img, size, qty, price }) po window.gcCart.add (strona produktu).
+// Ten sam panel w motywie WooCommerce: assets/js/gc-added.js + inc/shop.php (gc_added_sheet).
+import FreeShipBar from './FreeShipBar.astro';
+import { langOf, t } from '../i18n';
+import { href } from '../lib/shop';
+const L = langOf(Astro.url.pathname);
+const txt = {
+  size: t(L, 'Rozmiar'),
+  qty: t(L, 'Ilość: {n} szt.'),
+  cart: t(L, 'W koszyku masz {n} szt. za {kwota}.'),
+};
+---
+<div class="added" data-added role="dialog" aria-modal="false" aria-labelledby="added-h" hidden data-t={JSON.stringify(txt)}>
+  <div class="added__top">
+    <p class="added__h" id="added-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{t(L, 'Dodano do koszyka')}</p>
+    <button type="button" class="added__x" data-added-close aria-label={t(L, 'Zamknij')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="added__item">
+    <img data-added-img alt="" width="72" height="90" />
+    <div class="added__info">
+      <p class="added__name" data-added-name></p>
+      <p class="added__meta" data-added-meta></p>
+      <p class="added__price" data-added-price></p>
+    </div>
+  </div>
+  <p class="added__cart" data-added-cart role="status"></p>
+  <FreeShipBar />
+  <div class="added__btns">
+    <a class="btn btn--block" href={href('koszyk', L)}>{t(L, 'Przejdź do koszyka')}</a>
+    <button type="button" class="btn btn--ghost btn--block" data-added-close>{t(L, 'Kontynuuj zakupy')}</button>
+  </div>
+  <span class="added__timer" aria-hidden="true"><span data-added-timer></span></span>
+</div>
+<script is:inline>
+  (function () {
+    var box = document.querySelector('[data-added]'); if (!box) return;
+    var T = JSON.parse(box.dataset.t), tm, loc = document.documentElement.lang === 'uk' ? 'uk-UA' : document.documentElement.lang === 'en' ? 'en-GB' : 'pl-PL';
+    var fmt = new Intl.NumberFormat(loc, { style: 'currency', currency: 'PLN' });
+    var bar = box.querySelector('[data-added-timer]'), WAIT = 8000;
+    function hide() { clearTimeout(tm); box.classList.remove('is-on'); setTimeout(function () { if (!box.classList.contains('is-on')) box.hidden = true; }, 260); }
+    function stop() { clearTimeout(tm); box.classList.add('is-held'); }
+    function show(it) {
+      var qty = Math.max(1, Number(it.qty) || 1);
+      var img = box.querySelector('[data-added-img]'); img.src = it.img || ''; img.hidden = !it.img;
+      box.querySelector('[data-added-name]').textContent = it.name;
+      box.querySelector('[data-added-meta]').textContent = (it.size ? T.size + ': ' + it.size + ' · ' : '') + T.qty.replace('{n}', qty);
+      box.querySelector('[data-added-price]').textContent = fmt.format(it.price * qty);
+      var c = window.gcCart ? window.gcCart.read() : [];
+      var n = c.reduce(function (s, i) { return s + i.qty; }, 0), sum = c.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+      box.querySelector('[data-added-cart]').textContent = T.cart.replace('{n}', n).replace('{kwota}', fmt.format(sum));
+      // Komputer: okienko tuż pod nagłówkiem (nie zasłania koszyka ani menu). Nagłówek może być przewinięty poza ekran.
+      var hb = 0; document.querySelectorAll('.hdr, .nav').forEach(function (h) { var r = h.getBoundingClientRect(); if (r.height && r.bottom > hb) hb = r.bottom; });
+      box.style.setProperty('--added-top', Math.max(12, Math.round(hb) + 12) + 'px');
+      touched = false;
+      box.hidden = false; box.classList.remove('is-held', 'is-on'); void box.offsetWidth; box.classList.add('is-on');
+      // Odliczanie do zamknięcia: pasek u dołu panelu kurczy się przez 8 s.
+      bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      clearTimeout(tm); tm = setTimeout(hide, WAIT);
+      document.querySelectorAll('.cart-btn').forEach(function (b) { b.classList.remove('is-bump'); void b.offsetWidth; b.classList.add('is-bump'); });
+    }
+    box.addEventListener('click', function (e) { if (e.target.closest('[data-added-close]')) hide(); });
+    box.addEventListener('pointerdown', stop);
+    // Myszka nad panelem wstrzymuje odliczanie, po zjechaniu liczy od nowa. Dotknięcie albo klawiatura zatrzymuje je na stałe.
+    var touched = false;
+    box.addEventListener('pointerdown', function () { touched = true; });
+    box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') stop(); });
+    box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && !touched && !box.hidden && box.classList.contains('is-on')) { box.classList.remove('is-held'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; tm = setTimeout(hide, WAIT); } });
+    box.addEventListener('keydown', function () { touched = true; stop(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) hide(); });
+    window.gcAdded = { show: show, hide: hide };
+  })();
+</script>
+<style>
+  .added { position: fixed; z-index: 90; right: var(--gutter-r, 1.5rem); top: var(--added-top, calc(env(safe-area-inset-top, 0px) + var(--hdr-h) + .75rem)); width: 25rem; max-width: calc(100% - 2rem); display: grid; gap: .85rem; padding: 1.1rem 1.15rem 1.25rem; background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 24px 50px -20px rgb(0 0 0 / .45); overflow: hidden; opacity: 0; transform: translateY(-.75rem); transition: opacity .22s ease, transform .22s ease; }
+  .added[hidden] { display: none; }
+  .added.is-on { opacity: 1; transform: none; }
+  .added__top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+  .added__h { margin: 0; display: flex; align-items: center; gap: .55rem; font: 700 1.0625rem/1.2 var(--f-body); color: var(--ok, #1a7f37); }
+  .added__h svg { width: 1.6rem; height: 1.6rem; flex: none; padding: .25rem; border-radius: 50%; background: var(--ok, #1a7f37); color: #fff; }
+  .added__x { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -.5rem -.5rem -.5rem 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .added__x svg { width: 1.35rem; height: 1.35rem; }
+  .added__item { display: grid; grid-template-columns: 4.5rem 1fr; gap: .9rem; align-items: start; }
+  .added__item img { width: 4.5rem; height: 5.6rem; object-fit: cover; background: var(--chalk); }
+  .added__item img[hidden] { display: none; }
+  .added__item img[hidden] + .added__info { grid-column: 1 / -1; }
+  .added__info { display: grid; gap: .3rem; min-width: 0; }
+  .added__name { margin: 0; font-weight: 600; font-size: .9375rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .added__meta { margin: 0; font-size: var(--t-sm); color: var(--graphite); }
+  .added__price { margin: 0; font: 700 1.0625rem/1.2 var(--f-body); }
+  .added__cart { margin: 0; font-size: var(--t-sm); color: var(--graphite); }
+  .added__btns { display: grid; gap: .6rem; }
+  /* Dopisek o Paczkomacie i punkcie DPD jest w koszyku; tu tylko kwota i pasek, żeby panel był niski na telefonie */
+  .added :global(.gfree__sub) { display: none; }
+  .added__btns .btn { min-height: 3.25rem; }
+  .added__timer { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line-2); }
+  .added__timer span { display: block; height: 100%; background: var(--ink); transform-origin: left; animation: added-t 8s linear forwards; }
+  .added.is-held .added__timer { visibility: hidden; }
+  @keyframes added-t { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+  /* Telefon: panel przy dolnej krawędzi, na całą szerokość, nad stałym paskiem „Dodaj do koszyka” */
+  @media (max-width: 900px) {
+    .added { top: auto; right: 0; left: 0; bottom: 0; width: auto; max-width: none; padding: 1rem var(--gutter-r, 1rem) calc(1rem + env(safe-area-inset-bottom, 0px)) var(--gutter-l, 1rem); border-width: 1px 0 0; border-radius: 14px 14px 0 0; box-shadow: 0 -18px 40px -18px rgb(0 0 0 / .45); transform: translateY(100%); max-height: calc(100dvh - var(--hdr-h) - 1rem); overflow-y: auto; }
+    .added__timer { top: 0; bottom: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .added { transition: none; } .added__timer span { animation: none; } }
+</style>

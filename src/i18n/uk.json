@@ -632,8 +632,8 @@
  "Zestawy kompresyjne z linii Gym Compression: komplety 2w1, 3w1, 4w1, 5w1 i 7w1 dla mężczyzn na siłownię, bieganie i sporty walki.": "Компресійні комплекти лінії Gym Compression: комплекти 2 в 1, 3 в 1, 4 в 1, 5 в 1 і 7 в 1 для чоловіків для спортзалу, бігу та єдиноборств.",
  "Zestawy od 2w1 do 5w1": "Комплекти від 2 в 1 до 5 в 1",
  "Marki": "Бренди",
- "Dokup za <strong>{kwota}</strong>, a dostawa kurierem będzie darmowa.": "Додайте товарів ще на <strong>{kwota}</strong>, і доставка кур’єром буде безкоштовною.",
- "Masz darmową dostawę kurierem.": "У вас безкоштовна доставка кур’єром.",
+ "Dokup za <strong>{kwota}</strong>, a dostawa kurierem i za pobraniem będzie darmowa.": "Додайте товарів ще на <strong>{kwota}</strong>, і доставка кур’єром та з оплатою при отриманні буде безкоштовною.",
+ "Masz darmową dostawę, także kurierem i za pobraniem.": "У вас безкоштовна доставка, також кур’єром і з оплатою при отриманні.",
  "Paczkomat InPost i punkt DPD są za darmo przy każdej kwocie.": "Поштомати InPost і пункти DPD безкоштовні за будь-якої суми.",
  "Damskie Noir Fit": "Жіноча колекція Noir Fit",
  "Na trening i na co dzień": "Для тренувань і на щодень",
@@ -2338,5 +2338,12 @@
  "<strong>Szorty</strong>": "<strong>Шорти</strong>",
  "Lekkie spodenki sportowe do noszenia samodzielnie lub na legginsy.": "Легкі спортивні шорти, які можна носити окремо або поверх легінсів.",
  "<strong>Jak dobrać rozmiar dla dziecka?</strong>": "<strong>Як підібрати розмір для дитини?</strong>",
- "Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Podane zakresy uwzględniają zapas na wzrost. Zestaw nie musi od razu mocno opinać ciała, materiał jest elastyczny. Tabela rozmiarów i wymiary ubrań są niżej na stronie.": "Орієнтуйтеся насамперед на зріст і вагу дитини, вік є лише підказкою. Вказані діапазони враховують запас на ріст. Комплект не мусить одразу щільно облягати тіло, матеріал еластичний. Таблиця розмірів і заміри одягу є нижче на сторінці."
+ "Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Podane zakresy uwzględniają zapas na wzrost. Zestaw nie musi od razu mocno opinać ciała, materiał jest elastyczny. Tabela rozmiarów i wymiary ubrań są niżej na stronie.": "Орієнтуйтеся насамперед на зріст і вагу дитини, вік є лише підказкою. Вказані діапазони враховують запас на ріст. Комплект не мусить одразу щільно облягати тіло, матеріал еластичний. Таблиця розмірів і заміри одягу є нижче на сторінці.",
+ "Dodano do koszyka": "Додано в кошик",
+ "Zamknij": "Закрити",
+ "Ilość: {n} szt.": "Кількість: {n} шт.",
+ "W koszyku masz {n} szt. za {kwota}.": "У кошику {n} шт. на суму {kwota}.",
+ "Zmniejsz ilość": "Зменшити кількість",
+ "Zwiększ ilość": "Збільшити кількість",
+ "Liczba sztuk": "Кількість"
 }

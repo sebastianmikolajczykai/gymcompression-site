@@ -70,7 +70,7 @@ add_action( 'woocommerce_single_product_summary', function () {
 	<div class="pinfo">
 		<?php if ( $size ) : ?><a class="pinfo__size" href="<?php echo esc_url( $size ); ?>">Tabela rozmiarów</a><?php endif; ?>
 		<ul class="pinfo__list">
-			<li><strong>Darmowa dostawa</strong> do Paczkomatu InPost i punktu DPD<?php echo $min > 0 ? ', kurierem od ' . esc_html( wc_format_localized_price( $min ) ) . ' zł' : ''; ?></li>
+			<li><strong>Darmowa dostawa</strong> do Paczkomatu InPost i punktu DPD<?php echo $min > 0 ? ', kurierem i za pobraniem od ' . esc_html( wc_format_localized_price( $min ) ) . ' zł' : ''; ?></li>
 			<li><strong>Wysyłka tego samego dnia</strong>: InPost przy zamówieniu do 13:30, DPD do 15:30</li>
 			<li><strong>14 dni na zwrot</strong><?php if ( $ret ) : ?>, <a href="<?php echo esc_url( $ret ); ?>">zasady zwrotów</a><?php endif; ?></li>
 			<li><strong>Bezpieczne płatności</strong> online przez Przelewy24 lub za pobraniem</li>
@@ -80,7 +80,7 @@ add_action( 'woocommerce_single_product_summary', function () {
 	<?php
 }, 35 );
 
-/* ---------- Darmowa dostawa kurierem od progu (WooCommerce > Ustawienia > Wysyłka > Opcje wysyłki) ---------- */
+/* ---------- Darmowa dostawa kurierem i za pobraniem od progu (WooCommerce > Ustawienia > Wysyłka > Opcje wysyłki) ---------- */
 function gc_free_shipping_min() {
 	$v = get_option( 'gc_free_shipping_min', '' );
 	return '' === $v ? 0.0 : (float) str_replace( ',', '.', $v );
@@ -88,8 +88,8 @@ function gc_free_shipping_min() {
 add_filter( 'woocommerce_shipping_settings', function ( $s ) {
 	$add = array(
 		array(
-			'title'    => 'Darmowa dostawa kurierem od (zł)',
-			'desc'     => 'Kurier InPost i DPD za 0 zł od tej kwoty koszyka (po rabatach, z VAT). Puste pole wyłącza próg. Paczkomat i punkt DPD mają własne ceny w strefie wysyłki. Za pobraniem bez zmian.',
+			'title'    => 'Darmowa dostawa kurierem i za pobraniem od (zł)',
+			'desc'     => 'Kurier i dostawa za pobraniem (InPost i DPD) za 0 zł od tej kwoty koszyka (po rabatach, z VAT). Puste pole wyłącza próg. Paczkomat i punkt DPD mają własne ceny w strefie wysyłki.',
 			'id'       => 'gc_free_shipping_min',
 			'type'     => 'text',
 			'default'  => '',
@@ -115,7 +115,8 @@ add_filter( 'woocommerce_package_rates', function ( $rates, $package ) {
 	}
 	foreach ( $rates as $rate ) {
 		$label = $rate->get_label();
-		if ( false !== stripos( $label, 'kurier' ) && false === stripos( $label, 'pobrani' ) ) {
+		// 13.12.2026 Daniel: od progu darmowe wszystkie formy dostawy, także za pobraniem.
+		if ( false !== stripos( $label, 'kurier' ) || false !== stripos( $label, 'pobrani' ) ) {
 			$rate->set_cost( 0 );
 			$rate->set_taxes( array_map( fn() => 0, (array) $rate->get_taxes() ) );
 		}
@@ -123,8 +124,8 @@ add_filter( 'woocommerce_package_rates', function ( $rates, $package ) {
 	return $rates;
 }, 20, 2 );
 
-/* ---------- Koszyk: pasek „Dokup za X zł, a dostawa kurierem będzie darmowa” ----------
- * Próg ten sam co w regule wysyłki wyżej (gc_free_shipping_min), więc komunikat dotyczy kuriera.
+/* ---------- Koszyk: pasek „Dokup za X zł, a dostawa kurierem i za pobraniem będzie darmowa” ----------
+ * Próg ten sam co w regule wysyłki wyżej (gc_free_shipping_min), więc komunikat dotyczy kuriera i pobrania.
  * Kwota liczona jak w regule: wartość produktów po rabatach, z VAT. Na żywo odświeża ją assets/js/gc-free.js
  * (koszyk blokowy: magazyn wc/store/cart; inne strony: Store API po dodaniu lub zmianie w koszyku).
  */
@@ -167,7 +168,7 @@ function gc_free_shipping_bar( $total = null ) {
 	$pct   = $left <= 0.001 ? 100 : min( 99, $total / $min * 100 );
 	$fmt   = fn( $v ) => wp_strip_all_tags( wc_price( $v ) );
 	$done  = $left <= 0.001;
-	$msg   = $done ? 'Masz darmową dostawę kurierem.' : 'Dokup za <strong>' . esc_html( $fmt( $left ) ) . '</strong>, a dostawa kurierem będzie darmowa.';
+	$msg   = $done ? 'Masz darmową dostawę, także kurierem i za pobraniem.' : 'Dokup za <strong>' . esc_html( $fmt( $left ) ) . '</strong>, a dostawa kurierem i za pobraniem będzie darmowa.';
 	$sub   = gc_lockers_free() ? '<p class="gc-free__sub">Paczkomat InPost i punkt DPD są za darmo przy każdej kwocie.</p>' : '';
 	return '<div class="gc-free' . ( $done ? ' is-done' : '' ) . '" data-free data-min="' . esc_attr( $min ) . '"' . ( WC()->cart->is_empty() ? ' hidden' : '' ) . '>'
 		. '<p class="gc-free__msg" data-free-msg role="status">' . $msg . '</p>'
@@ -198,11 +199,65 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_localize_script( 'gc-free', 'gcFree', array(
 		'min'   => gc_free_shipping_min(),
 		'cart'  => esc_url_raw( rest_url( 'wc/store/v1/cart' ) ),
-		'left'  => 'Dokup za <strong>{kwota}</strong>, a dostawa kurierem będzie darmowa.',
-		'done'  => 'Masz darmową dostawę kurierem.',
+		'left'  => 'Dokup za <strong>{kwota}</strong>, a dostawa kurierem i za pobraniem będzie darmowa.',
+		'done'  => 'Masz darmową dostawę, także kurierem i za pobraniem.',
 		'loc'   => 'pl-PL',
 	) );
 }, 30 );
+
+/* ---------- Karta produktu: panel „Dodano do koszyka” (assets/js/gc-added.js) ----------
+ * 13.12.2026 Sebastian: po kliknięciu „Dodaj do koszyka” klient ma od razu widzieć, co i ile dodał, i móc przejść do koszyka.
+ * Formularz idzie w tle tymi samymi polami co zwykle; panel pokazuje nazwę, rozmiar, ilość, stan koszyka i pasek darmowej dostawy.
+ * Gdy w WooCommerce włączone jest „Przekieruj do koszyka po dodaniu”, zostaje zwykłe przekierowanie.
+ */
+function gc_added_on() {
+	return is_product() && 'yes' !== get_option( 'woocommerce_cart_redirect_after_add' );
+}
+add_action( 'wp_enqueue_scripts', function () {
+	if ( ! gc_added_on() ) {
+		return;
+	}
+	wp_enqueue_script( 'gc-added', GC_URI . '/assets/js/gc-added.js', array(), gc_v( 'assets/js/gc-added.js' ), true );
+	wp_localize_script( 'gc-added', 'gcAdded', array(
+		'store' => esc_url_raw( rest_url( 'wc/store/v1/cart' ) ),
+		'frag'  => esc_url_raw( WC_AJAX::get_endpoint( 'get_refreshed_fragments' ) ),
+		'qty'   => 'Ilość: {n} szt.',
+		'cart'  => 'W koszyku masz {n} szt. za {kwota}.',
+		'fail'  => 'Nie udało się dodać produktu do koszyka. Spróbuj jeszcze raz.',
+		'less'  => 'Zmniejsz ilość',
+		'more'  => 'Zwiększ ilość',
+	) );
+}, 30 );
+add_action( 'wp_footer', function () {
+	if ( ! gc_added_on() || ! WC()->cart ) {
+		return;
+	}
+	$cart = wc_get_cart_url();
+	?>
+	<div class="added" data-added role="dialog" aria-modal="false" aria-labelledby="added-h" hidden>
+		<div class="added__top">
+			<p class="added__h" id="added-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span class="added__ok">Dodano do koszyka</span><span class="added__bad">Nie dodano do koszyka</span></p>
+			<button type="button" class="added__x" data-added-close aria-label="Zamknij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+		</div>
+		<p class="added__err" data-added-err role="alert"></p>
+		<div class="added__item">
+			<img data-added-img alt="" width="72" height="90" />
+			<div class="added__info">
+				<p class="added__name" data-added-name></p>
+				<p class="added__meta" data-added-meta></p>
+				<p class="added__price" data-added-price></p>
+			</div>
+		</div>
+		<p class="added__cart" data-added-cart role="status"></p>
+		<?php echo gc_free_shipping_bar(); // phpcs:ignore ?>
+		<div class="added__btns">
+			<a class="btn btn--block added__go" href="<?php echo esc_url( $cart ); ?>">Przejdź do koszyka</a>
+			<button type="button" class="btn btn--ghost btn--block" data-added-close>Kontynuuj zakupy</button>
+		</div>
+		<span class="added__timer" aria-hidden="true"><span data-added-timer></span></span>
+	</div>
+	<?php
+} );
 
 /* ---------- Zamówienie: NIP do faktury (kasa blokowa WooCommerce) ---------- */
 add_action( 'woocommerce_init', function () {
@@ -222,8 +277,11 @@ add_action( 'woocommerce_init', function () {
 				return;
 			}
 			$digits = preg_replace( '/\D/', '', $v );
-			if ( ! preg_match( '/^(PL)?\d{10}$/i', $v ) || ! gc_nip_ok( $digits ) ) {
+			if ( ! preg_match( '/^(PL)?\d{10}$/i', $v ) ) {
 				return new WP_Error( 'gc_nip', 'Sprawdź NIP: powinien mieć 10 cyfr.' );
+			}
+			if ( ! gc_nip_ok( $digits ) ) {
+				return new WP_Error( 'gc_nip', 'Sprawdź NIP: ten numer nie jest poprawny, może jedna cyfra jest zmieniona.' );
 			}
 		},
 	) );
@@ -268,3 +326,16 @@ add_filter( 'woocommerce_breadcrumb_defaults', function ( $d ) {
 	$d['home']        = 'Strona główna';
 	return $d;
 } );
+
+/* ---------- Strona „Wysyłka i dostawa”: informacja o progu darmowej dostawy ----------
+ * Treść strony jest w bazie sklepu (ceny bez progu), więc dopisek idzie z motywu: po wgraniu motywu na żywy sklep nie trzeba edytować strony.
+ */
+add_filter( 'the_content', function ( $html ) {
+	$min = gc_free_shipping_min();
+	if ( $min <= 0 || ! is_page( 'wysylka-i-dostawa' ) || ! in_the_loop() || ! is_main_query() ) {
+		return $html;
+	}
+	$note = '<p class="gc-ship-note"><strong>Darmowa dostawa od ' . esc_html( wc_format_localized_price( $min ) ) . ' zł:</strong> przy takim zamówieniu kurier i dostawa za pobraniem są za darmo.'
+		. ( gc_lockers_free() ? ' Paczkomat InPost i punkt DPD są za darmo przy każdej kwocie.' : '' ) . '</p>';
+	return $note . $html;
+}, 20 );

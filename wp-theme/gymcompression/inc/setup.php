@@ -160,7 +160,7 @@ function gc_status_rows() {
 	$rows[] = array( 'Zakładanie konta przy zamówieniu', $ok( 'yes' === get_option( 'woocommerce_enable_signup_and_login_from_checkout' ) ) );
 	$rows[] = array( 'Zakładanie konta na stronie Moje konto', $ok( 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ) ) );
 	$min    = get_option( 'gc_free_shipping_min', '' );
-	$rows[] = array( 'Darmowa dostawa kurierem od kwoty', '' !== $min ? $min . ' zł' : 'wyłączona' );
+	$rows[] = array( 'Darmowa dostawa kurierem i za pobraniem od kwoty', '' !== $min ? $min . ' zł' : 'wyłączona' );
 	if ( function_exists( 'WC' ) ) {
 		$gw = WC()->payment_gateways() ? WC()->payment_gateways()->payment_gateways() : array();
 		foreach ( $gw as $id => $g ) {

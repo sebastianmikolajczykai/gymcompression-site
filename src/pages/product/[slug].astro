@@ -4,7 +4,6 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Rail from '../../components/Rail.astro';
 import SizeAdvisor from '../../components/SizeAdvisor.astro';
 import Shipping from '../../components/Shipping.astro';
-import FreeShipBar from '../../components/FreeShipBar.astro';
 import SizeTable from '../../components/SizeTable.astro';
 import KidsSizeTable from '../../components/KidsSizeTable.astro';
 import KidsSizeAdvisor from '../../components/KidsSizeAdvisor.astro';
@@ -115,9 +114,18 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
 
           <div class="buy__price"><span class:list={['price', { 'price--sale': sale }]}>{pln(p.price)}</span><span class="unit">/ {p0.setItems.length ? t(L, 'zestaw') : t(L, 'szt.')}</span>{sale && <><s class="price--old">{pln(sale.ref)}</s><span class="buy__pct">−{sale.pct}%</span></>}</div>
           {sale && <p class="buy__omnibus">{t(L, 'Najniższa cena z 30 dni przed obniżką:')} {pln(sale.ref)}</p>}
+          {p.inStock && (
+            <div class="qty">
+              <label class="qty__l" for={`qty-${p.id}`}>{t(L, 'Liczba sztuk')}</label>
+              <div class="qty__box">
+                <button type="button" class="qty__b" data-qty="-1" aria-label={t(L, 'Zmniejsz ilość')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <input id={`qty-${p.id}`} name="qty" type="number" inputmode="numeric" min="1" max="10" value="1" data-qty-in />
+                <button type="button" class="qty__b" data-qty="1" aria-label={t(L, 'Zwiększ ilość')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+            </div>
+          )}
           <button class="btn btn--block" type="submit" disabled={!p.inStock}>{p.inStock ? t(L, 'Dodaj do koszyka') : t(L, 'Chwilowo niedostępny')}</button>
           <button type="button" class="fav-pdp" data-fav={p.id} aria-pressed="false"><span>{t(L, 'Ulubione')}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/></svg></button>
-          <div class="buy__ok" data-ok hidden role="status"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{t(L, 'Dodano do koszyka.')}</p><FreeShipBar /><a class="btn btn--ghost btn--block" href={href('koszyk')}>{t(L, 'Przejdź do koszyka')}</a></div>
           <ul class="buy__facts">
             <li><span class="dot" style={p.inStock ? '' : 'background:var(--warn)'}></span>{p.inStock ? (p.stockText || t(L, 'Dostępny')) : t(L, 'Brak w magazynie')}</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>{t(L, '14 dni na zwrot bez podania przyczyny')} <a href="#dostawa">{t(L, 'szczegóły')}</a></li>
@@ -268,10 +276,14 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
   .linkbtn { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; font-size: var(--t-sm); color: var(--ink); }
   .sa-box { padding: var(--s-4); border: 1px solid var(--line); background: var(--chalk); }
   .buy__err { color: var(--tape); font-size: var(--t-sm); font-weight: 600; }
-  .buy__ok { display: grid; gap: var(--s-2); font-size: var(--t-md); }
-  .buy__ok[hidden] { display: none; }
-  .buy__ok p { display: flex; align-items: center; gap: .5rem; color: var(--ok); font-weight: 600; }
-  .buy__ok svg { width: 1.2rem; height: 1.2rem; flex: none; }
+  .qty { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+  .qty__l { font-weight: 600; font-size: var(--t-md); }
+  .qty__box { display: grid; grid-template-columns: 3rem 3.5rem 3rem; height: 3rem; border: 1px solid var(--ink); }
+  .qty__b { display: grid; place-items: center; border: 0; background: var(--paper); color: var(--ink); cursor: pointer; }
+  .qty__b svg { width: 1.1rem; height: 1.1rem; }
+  .qty__b:disabled { color: var(--line); cursor: default; }
+  .qty__box input { width: 100%; min-width: 0; border: 0; border-inline: 1px solid var(--line); text-align: center; font: 700 var(--t-md)/1 var(--f-body); color: var(--ink); background: var(--paper); -moz-appearance: textfield; appearance: textfield; }
+  .qty__box input::-webkit-inner-spin-button, .qty__box input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   .buy__price { display: flex; flex-wrap: wrap; gap: .4rem .6rem; align-items: baseline; padding-top: var(--s-3); border-top: 1px solid var(--line-2); }
   .buy__price .price { font-size: 1.75rem; }
   .buy__pct { padding: .2rem .45rem; background: var(--tape); color: #fff; font: 700 .8rem/1 var(--f-body); }
@@ -373,7 +385,16 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
 <script is:inline>
   (function () {
     var form = document.querySelector('[data-buy]'); if (!form) return;
-    var err = form.querySelector('[data-err]'), ok = form.querySelector('[data-ok]'), box = form.querySelector('[data-sa-box]');
+    var err = form.querySelector('[data-err]'), box = form.querySelector('[data-sa-box]');
+    // Liczba sztuk: przyciski minus i plus, 1 do 10
+    var qtyIn = form.querySelector('[data-qty-in]');
+    function clampQ(v) { v = Math.floor(Number(v)); return isFinite(v) && v >= 1 ? Math.min(10, v) : 1; }
+    function qtyPaint() { if (!qtyIn) return; var v = clampQ(qtyIn.value); form.querySelector('[data-qty="-1"]').disabled = v <= 1; form.querySelector('[data-qty="1"]').disabled = v >= 10; }
+    if (qtyIn) {
+      form.querySelectorAll('[data-qty]').forEach(function (b) { b.addEventListener('click', function () { qtyIn.value = clampQ(clampQ(qtyIn.value) + Number(b.dataset.qty)); qtyPaint(); }); });
+      qtyIn.addEventListener('change', function () { qtyIn.value = clampQ(qtyIn.value); qtyPaint(); });
+      qtyPaint();
+    }
     var openSa = form.querySelector('[data-open-sa]');
     if (openSa && box) openSa.addEventListener('click', function () { box.hidden = !box.hidden; openSa.setAttribute('aria-expanded', String(!box.hidden)); var i = box.querySelector('input'); if (!box.hidden && i) i.focus(); });
     // Odzież dziecięca: link pod kalkulatorem otwiera tabelę rozmiarów dla dzieci
@@ -386,8 +407,13 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
       e.preventDefault();
       var s = form.querySelector('input[name=size]:checked');
       if (!s) { err.hidden = false; form.querySelector('.sizes').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-      window.gcCart && window.gcCart.add({ id: Number(form.dataset.id), name: form.dataset.name, price: Number(form.dataset.price), img: new URL(form.dataset.img, document.baseURI).href, url: new URL(form.dataset.url, document.baseURI).href, size: s.value });
-      ok.hidden = false;
+      var it = { id: Number(form.dataset.id), name: form.dataset.name, price: Number(form.dataset.price), img: new URL(form.dataset.img, document.baseURI).href, url: new URL(form.dataset.url, document.baseURI).href, size: s.value };
+      var n = qtyIn ? clampQ(qtyIn.value) : 1;
+      if (!window.gcCart) return;
+      window.gcCart.add(it, n);
+      // Wyraźne potwierdzenie na ekranie: nazwa, rozmiar, ilość, stan koszyka i przycisk do koszyka (AddedSheet.astro)
+      if (window.gcAdded) window.gcAdded.show(Object.assign({ qty: n }, it));
+      if (qtyIn) { qtyIn.value = 1; qtyPaint(); }
       added();
     });
     function added() {
