@@ -261,6 +261,10 @@ export const shipping = [
   { name: 'Za pobraniem (InPost lub DPD)', price: 14.99 },
 ];
 
+// Próg darmowej dostawy kurierem (12.12.2026 na prośbę Sebastiana; ten sam co w motywie Woo, gc_free_shipping_min).
+// Paczkomat i punkt DPD są dziś za 0 zł od każdej kwoty; czy tak zostaje, decyduje Daniel.
+export const FREE_SHIP_MIN = 300;
+
 // Dane firmy z obecnej stopki gymcompression.pl
 export const company = {
   name: 'Gym Compression',

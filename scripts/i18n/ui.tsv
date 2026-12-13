@@ -634,3 +634,6 @@ Zestawy kompresyjne z linii Gym Compression: komplety 2w1, 3w1, 4w1, 5w1 i 7w1 d
 Zestawy od 2w1 do 7w1	Sets from 2-in-1 to 7-in-1	Комплекти від 2 в 1 до 7 в 1
 Zestawy od 2w1 do 5w1	Sets from 2-in-1 to 5-in-1	Комплекти від 2 в 1 до 5 в 1
 Marki	Brands	Бренди
+Dokup za <strong>{kwota}</strong>, a dostawa kurierem będzie darmowa.	Add <strong>{kwota}</strong> more and courier delivery is free.	Додайте товарів ще на <strong>{kwota}</strong>, і доставка кур’єром буде безкоштовною.
+Masz darmową dostawę kurierem.	You have free courier delivery.	У вас безкоштовна доставка кур’єром.
+Paczkomat InPost i punkt DPD są za darmo przy każdej kwocie.	InPost parcel lockers and DPD pickup points are free for any order value.	Поштомати InPost і пункти DPD безкоштовні за будь-якої суми.

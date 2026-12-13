@@ -109,6 +109,15 @@ const org = {
         document.querySelectorAll('[data-cart-count]').forEach(function (el) { el.textContent = n ? String(n) : ''; });
         var sum = c.reduce(function (s, i) { return s + i.price * i.qty; }, 0), loc = document.documentElement.lang === 'uk' ? 'uk-UA' : document.documentElement.lang === 'en' ? 'en-GB' : 'pl-PL';
         document.querySelectorAll('[data-cart-sum]').forEach(function (el) { el.textContent = new Intl.NumberFormat(loc, { style: 'currency', currency: 'PLN' }).format(sum); });
+        // Pasek darmowej dostawy kurierem (FreeShipBar.astro): ile brakuje do progu, liczone z bieżącej sumy koszyka.
+        document.querySelectorAll('[data-free]').forEach(function (el) {
+          var min = Number(el.dataset.min), left = Math.max(0, Math.round((min - sum) * 100) / 100), done = left <= 0;
+          el.hidden = !c.length;
+          el.classList.toggle('is-done', done);
+          var html = done ? el.dataset.done : el.dataset.left.replace('{kwota}', new Intl.NumberFormat(loc, { style: 'currency', currency: 'PLN' }).format(left));
+          var m = el.querySelector('[data-free-msg]'); if (m.innerHTML !== html) m.innerHTML = html;
+          el.querySelector('[data-free-fill]').style.width = (done ? 100 : Math.min(99, sum / min * 100)).toFixed(1) + '%';
+        });
         document.dispatchEvent(new CustomEvent('gc:cart', { detail: c }));
       }
       window.gcCart = {

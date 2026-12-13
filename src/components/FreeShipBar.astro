@@ -1,0 +1,25 @@
+---
+// Pasek darmowej dostawy kurierem: „Dokup za X zł, a dostawa kurierem będzie darmowa” + pasek postępu.
+// Kwotę liczy na żywo skrypt koszyka w Base.astro (paint), z aktualnej sumy koszyka. Ten sam pasek w motywie Woo (inc/shop.php, gc-free.js).
+import { FREE_SHIP_MIN, shipping } from '../data/catalog';
+import { langOf, t } from '../i18n';
+const L = langOf(Astro.url.pathname);
+const lockersFree = shipping.filter((s) => s.price === 0).length > 0;
+---
+<div class="gfree" data-free data-min={FREE_SHIP_MIN} data-left={t(L, 'Dokup za <strong>{kwota}</strong>, a dostawa kurierem będzie darmowa.')} data-done={t(L, 'Masz darmową dostawę kurierem.')} hidden>
+  <p class="gfree__msg" data-free-msg role="status"></p>
+  <div class="gfree__bar" aria-hidden="true"><span data-free-fill></span></div>
+  {lockersFree && <p class="gfree__sub">{t(L, 'Paczkomat InPost i punkt DPD są za darmo przy każdej kwocie.')}</p>}
+</div>
+<style>
+  .gfree { display: grid; gap: .5rem; padding: .85rem 1rem; border: 1px solid var(--line); background: var(--chalk); color: var(--ink); text-align: left; }
+  .gfree[hidden] { display: none; }
+  .gfree__msg { margin: 0; font-size: .9375rem; line-height: 1.35; }
+  .gfree__msg :global(strong) { font-weight: 700; color: var(--tape); white-space: nowrap; }
+  .gfree__bar { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .gfree__bar span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--ink); transition: width .35s ease; }
+  .gfree.is-done .gfree__bar span { background: #1a7f37; }
+  .gfree.is-done .gfree__msg { display: flex; align-items: center; gap: .5rem; font-weight: 700; color: #1a7f37; }
+  .gfree.is-done .gfree__msg::before { content: ""; width: 1.1rem; height: 1.1rem; flex: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a7f37' stroke-width='2.6'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .gfree__sub { margin: 0; font-size: var(--t-xs); color: var(--graphite); }
+</style>

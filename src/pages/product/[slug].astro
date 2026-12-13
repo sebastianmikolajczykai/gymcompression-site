@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Rail from '../../components/Rail.astro';
 import SizeAdvisor from '../../components/SizeAdvisor.astro';
 import Shipping from '../../components/Shipping.astro';
+import FreeShipBar from '../../components/FreeShipBar.astro';
 import SizeTable from '../../components/SizeTable.astro';
 import KidsSizeTable from '../../components/KidsSizeTable.astro';
 import KidsSizeAdvisor from '../../components/KidsSizeAdvisor.astro';
@@ -116,7 +117,7 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
           {sale && <p class="buy__omnibus">{t(L, 'Najniższa cena z 30 dni przed obniżką:')} {pln(sale.ref)}</p>}
           <button class="btn btn--block" type="submit" disabled={!p.inStock}>{p.inStock ? t(L, 'Dodaj do koszyka') : t(L, 'Chwilowo niedostępny')}</button>
           <button type="button" class="fav-pdp" data-fav={p.id} aria-pressed="false"><span>{t(L, 'Ulubione')}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/></svg></button>
-          <div class="buy__ok" data-ok hidden role="status"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{t(L, 'Dodano do koszyka.')}</p><a class="btn btn--ghost btn--block" href={href('koszyk')}>{t(L, 'Przejdź do koszyka')}</a></div>
+          <div class="buy__ok" data-ok hidden role="status"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{t(L, 'Dodano do koszyka.')}</p><FreeShipBar /><a class="btn btn--ghost btn--block" href={href('koszyk')}>{t(L, 'Przejdź do koszyka')}</a></div>
           <ul class="buy__facts">
             <li><span class="dot" style={p.inStock ? '' : 'background:var(--warn)'}></span>{p.inStock ? (p.stockText || t(L, 'Dostępny')) : t(L, 'Brak w magazynie')}</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>{t(L, '14 dni na zwrot bez podania przyczyny')} <a href="#dostawa">{t(L, 'szczegóły')}</a></li>
