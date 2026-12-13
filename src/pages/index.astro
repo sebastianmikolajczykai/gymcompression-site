@@ -236,7 +236,10 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   .hero.js .slide.is-active .slide__copy > * { opacity: 1; transform: none; }
   .hero.js .slide.is-active .slide__eyebrow { transition-delay: .3s; }
   .hero.js .slide.is-active .slide__title { transition-delay: .42s; }
-  .hero.js .slide.is-active .btn-pill { transition-delay: .54s; }
+  .hero.js .slide__copy > .btn-pill { transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1), color .25s .15s; }
+  .hero.js .slide.is-active .btn-pill { transition-delay: .54s, .54s, .15s; }
+  /* Wciśnięcie przycisku (lekkie zmniejszenie) po wejściu tekstu, bez opóźnienia */
+  .hero.js .slide.is-active .btn-pill:active { transform: scale(.97); transition-delay: 0s, 0s, .15s; }
   /* 12.12.2026: bez przybliżania zdjęcia (efekt ucinał stopy i głowy); zdjęcie zawsze w całości */
   .hero__ctrl { position: absolute; z-index: 5; left: 0; right: 0; bottom: 1.1rem; display: flex; justify-content: center; pointer-events: none; }
   .hero__dots { display: flex; gap: .5rem; pointer-events: auto; }
@@ -271,7 +274,7 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     .slide__eyebrow::before { width: 1.5rem; height: 2px; }
     .slide__title { font-size: clamp(1.35rem, 6.4vw, 1.75rem); }
     .slide__copy .btn-pill { min-height: 2.75rem; gap: .8rem; padding-left: 1.1rem; font-size: .8125rem; }
-    .slide__copy .btn-pill::after { width: 2.15rem; height: 2.15rem; }
+    .slide__copy .btn-pill { --pd: 2.15rem; }
     .hero__ctrl { bottom: 1.6rem; }
     .hero__pause { bottom: -1.35rem; right: .5rem; width: 2.75rem; height: 2.75rem; background: transparent; }
     /* Telefon: strzałki w dolnym pasku po obu stronach wskaźników */
@@ -283,6 +286,34 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     .hero__arrow--prev { left: calc(50% - var(--dots-half) - .25rem - 2.75rem); }
     .hero__arrow--next { right: calc(50% - var(--dots-half) - .25rem - 2.75rem); }
   }
+
+  /* Warianty ruchu banera do wyboru (13.12.2026). Domyślnie WYŁĄCZONE: włącza je tylko adres z ?ruch=a, ?ruch=b, ?ruch=c
+     (można łączyć, np. ?ruch=ac). Przy prefers-reduced-motion żaden wariant się nie włącza. Zdjęcie nigdy nie jest przybliżane
+     ponad pełny kadr, więc nic nie zostaje ucięte.
+     A: zdjęcie powoli dochodzi do pełnego kadru (z 94% do 100%) przez czas slajdu, rozmyte tło lekko się przybliża. */
+  .hero.m-a .slide__img { scale: .94; will-change: scale; }
+  @media (min-width: 761px) { .hero.m-a .slide__img { transform-origin: 50% 100%; } } /* na komputerze postać stoi na dolnej krawędzi */
+  .hero.m-a .slide::before { will-change: transform; }
+  .hero.m-a .slide.is-active .slide__img { animation: hero-zoom var(--dur) cubic-bezier(.3, 0, .6, 1) both; }
+  .hero.m-a .slide.is-active::before { animation: hero-bgzoom var(--dur) linear both; }
+  .hero.m-a:not(.is-playing) .slide.is-active .slide__img, .hero.m-a:not(.is-playing) .slide.is-active::before { animation-play-state: paused; }
+  @keyframes hero-zoom { from { scale: .94; } to { scale: 1; } }
+  @keyframes hero-bgzoom { from { transform: none; } to { transform: scale(1.08); } }
+  /* B: paralaksa. Przy zmianie slajdu (strzałki, automat, palec) zdjęcie jedzie wolniej niż slajd, co daje głębię. */
+  .hero.m-b .slide__img { transform: translate3d(calc((var(--o, 0) + var(--p, 0)) * -28vw), 0, 0); transition: transform .8s cubic-bezier(.65, 0, .35, 1); will-change: transform; }
+  .hero.m-b .hero__track.no-anim .slide__img, .hero.m-b .hero__track.is-dragging .slide__img { transition: none; }
+  @media (max-width: 760px) { .hero.m-b .slide__img { transform: translate3d(calc((var(--o, 0) + var(--p, 0)) * -45vw), 0, 0); } }
+  /* C: tekst jak w dużych sklepach: czerwona kreska się rysuje, tytuł wysuwa się spod maski, przycisk wjeżdża ostatni,
+     pasek postępu slajdu czerwony. */
+  .hero.m-c .slide__eyebrow::before { transform: scaleX(0); transform-origin: left center; transition: transform .7s cubic-bezier(.7, 0, .2, 1); }
+  .hero.m-c .slide.is-active .slide__eyebrow::before { transform: none; transition-delay: .55s; }
+  .hero.m-c .slide__title { clip-path: inset(0 0 100% 0); transform: translateY(40%); transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
+  .hero.m-c .slide.is-active .slide__title { clip-path: inset(0 0 -.2em 0); transform: none; transition-delay: .4s; }
+  .hero.m-c .slide__copy > .btn-pill { transform: translateY(26px) scale(.96); }
+  .hero.m-c .slide.is-active .slide__copy > .btn-pill { transform: none; transition-delay: .75s, .75s, .15s; }
+  .hero.m-c .slide.is-active .slide__copy > .btn-pill:active { transform: scale(.97); transition-delay: 0s, 0s, .15s; }
+  .hero.m-c .hero__dots span { background: var(--tape); }
+  .hero.m-c .hero__dots button { height: 4px; }
   @media (prefers-reduced-motion: reduce) {
     .hero__track, .hero.js .slide__copy > *, .hero.js .slide__img { transition: none !important; }
     .hero.js .slide__img { scale: 1; }
@@ -378,9 +409,22 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     var ci = clone.querySelector('img'); if (ci) { ci.removeAttribute('fetchpriority'); ci.loading = 'lazy'; }
     tr.appendChild(clone);
     h.classList.add('js');
-    function setX(i, px, anim) { tr.classList.toggle('no-anim', !anim); tr.style.transform = 'translate3d(calc(' + (-i * 100) + '% + ' + (px || 0) + 'px),0,0)'; }
+    // Warianty ruchu (do wyboru, domyślnie wyłączone): ?ruch=a / b / c, można łączyć. Zob. style .hero.m-a, .m-b, .m-c.
+    var ruch = (location.search.match(/[?&]ruch=([abc]+)/i) || [])[1] || '';
+    if (!reduce) ruch.toLowerCase().split('').forEach(function (c) { h.classList.add('m-' + c); });
+    var par = h.classList.contains('m-b');
+    // Paralaksa: każdy slajd (z kopią pierwszego na końcu) dostaje --o = położenie względem widocznego slajdu, od -1 do 1.
+    function offs(vis) { if (!par) return; Array.prototype.forEach.call(tr.children, function (s, k) { s.style.setProperty('--o', String(Math.max(-1, Math.min(1, k - vis)))); }); }
+    function setX(i, px, anim) { tr.classList.toggle('no-anim', !anim); tr.style.transform = 'translate3d(calc(' + (-i * 100) + '% + ' + (px || 0) + 'px),0,0)'; offs(i); if (par) tr.style.setProperty('--p', String(px ? px / vp.clientWidth : 0)); }
+    // Zdjęcie następnego (i poprzedniego) slajdu ładujemy z wyprzedzeniem, ale dopiero po załadowaniu strony,
+    // żeby nie spowalniać pierwszego ekranu. Wcześniej przy pierwszym przejściu wjeżdżał pusty slajd i zdjęcie doskakiwało.
+    var loaded = document.readyState === 'complete';
+    function warm(k) { var s = tr.children[k], im = s && s.querySelector('img'); if (im && im.loading === 'lazy') im.loading = 'eager'; }
+    function warmAround(i) { if (!loaded) return; warm(i + 1); warm((i - 1 + n) % n); }
+    window.addEventListener('load', function () { loaded = true; warmAround(cur); });
     function mark(i) {
       cur = i;
+      warmAround(i);
       slides.forEach(function (s, k) { var on = k === i; s.classList.toggle('is-active', on); s.toggleAttribute('inert', !on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); var a = s.querySelector('.btn-pill'); if (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); } });
       dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
       // restart paska postępu na aktywnym wskaźniku
@@ -420,7 +464,7 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     vp.addEventListener('pointerdown', function (e) { if (busy || (e.pointerType === 'mouse' && e.button !== 0)) return; x0 = e.clientX; y0 = e.clientY; dx = 0; t0 = Date.now(); drag = false; moved = false; });
     vp.addEventListener('pointermove', function (e) {
       if (x0 === null) return; var mx = e.clientX - x0, my = e.clientY - y0;
-      if (!drag) { if (Math.abs(mx) < 8 || Math.abs(mx) < Math.abs(my)) { if (Math.abs(my) > 10) x0 = null; return; } drag = true; moved = true; tr.classList.add('is-dragging'); clearTimeout(timer); h.classList.remove('is-playing'); try { vp.setPointerCapture(e.pointerId); } catch (_) {} }
+      if (!drag) { if (Math.abs(mx) < 8 || Math.abs(mx) < Math.abs(my)) { if (Math.abs(my) > 10) x0 = null; return; } drag = true; moved = true; pillsOff(); tr.classList.add('is-dragging'); clearTimeout(timer); h.classList.remove('is-playing'); try { vp.setPointerCapture(e.pointerId); } catch (_) {} }
       dx = mx; setX(cur, cur === 0 && dx > 0 ? dx / 3 : dx, false);
     });
     function end() {
@@ -432,6 +476,12 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
     vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     window.addEventListener('resize', function () { setX(cur, 0, false); });
+    // Przycisk w banerze: czerwone wypełnienie od razu po dotknięciu albo kliknięciu (na telefonie nie ma najechania),
+    // także gdy klient kliknie w samo zdjęcie slajdu. Przy przeciąganiu slajdu wypełnienie znika. Po powrocie przyciskiem Wstecz czyścimy stan.
+    function pillsOff() { h.querySelectorAll('.btn-pill.is-go').forEach(function (b) { b.classList.remove('is-go'); }); }
+    h.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('.btn-pill'); if (b && !(e.pointerType === 'mouse' && e.button !== 0)) b.classList.add('is-go'); });
+    h.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.slide__hit, .btn-pill')) return; var s = e.target.closest('.slide'); var b = s && s.querySelector('.btn-pill'); if (b) b.classList.add('is-go'); });
+    window.addEventListener('pageshow', pillsOff);
     mark(0); setX(0, 0, false);
     if (reduce) { pause.setAttribute('aria-pressed', 'true'); pause.setAttribute('aria-label', pause.dataset.lPlay); tr.setAttribute('aria-live', 'polite'); }
     tick();

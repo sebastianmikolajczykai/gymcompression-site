@@ -24,7 +24,10 @@
   .hero.js .slide.is-active .slide__copy > * { opacity: 1; transform: none; }
   .hero.js .slide.is-active .slide__eyebrow { transition-delay: .3s; }
   .hero.js .slide.is-active .slide__title { transition-delay: .42s; }
-  .hero.js .slide.is-active .btn-pill { transition-delay: .54s; }
+  .hero.js .slide__copy > .btn-pill { transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1), color .25s .15s; }
+  .hero.js .slide.is-active .btn-pill { transition-delay: .54s, .54s, .15s; }
+  /* Wciśnięcie przycisku (lekkie zmniejszenie) po wejściu tekstu, bez opóźnienia */
+  .hero.js .slide.is-active .btn-pill:active { transform: scale(.97); transition-delay: 0s, 0s, .15s; }
   /* 12.12.2026: bez przybliżania zdjęcia (efekt ucinał stopy i głowy) */
   .hero__ctrl { position: absolute; z-index: 5; left: 0; right: 0; bottom: 1.1rem; display: flex; justify-content: center; pointer-events: none; }
   .hero__dots { display: flex; gap: .5rem; pointer-events: auto; }
@@ -58,7 +61,7 @@
     .slide__eyebrow::before { width: 1.5rem; height: 2px; }
     .slide__title { font-size: clamp(1.35rem, 6.4vw, 1.75rem); }
     .slide__copy .btn-pill { min-height: 2.75rem; gap: .8rem; padding-left: 1.1rem; font-size: .8125rem; }
-    .slide__copy .btn-pill::after { width: 2.15rem; height: 2.15rem; }
+    .slide__copy .btn-pill { --pd: 2.15rem; }
     .hero__ctrl { bottom: 1.6rem; }
     .hero__pause { bottom: -1.35rem; right: .5rem; width: 2.75rem; height: 2.75rem; background: transparent; }
     /* Telefon: strzałki w dolnym pasku po obu stronach wskaźników */

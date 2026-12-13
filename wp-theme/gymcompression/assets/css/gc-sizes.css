@@ -1,7 +1,5 @@
 /* Tabela rozmiarów i kalkulator: style komponentów z prototypu (bez stylów bazowych, które są w gc-base.css). */
 *,*:before,*:after{box-sizing:border-box}
-.btn-pill:after{content:"";flex:none;width:2.65rem;height:2.65rem;border-radius:50%;background:var(--tape) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 1.15rem no-repeat;transition:transform .15s}
-.btn-pill:hover:after{transform:translate(3px)}
 body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
 .nav a.top[aria-current],.nav a.top.is-hot{color:var(--tape)}
 .lang summary:after{content:"";width:.45rem;height:.45rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg)}

@@ -69,11 +69,22 @@ p { margin: 0; }
 .btn--light { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .btn--block { width: 100%; }
 .btn[disabled] { background: var(--line); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
-/* Przycisk w kształcie pigułki z czerwonym kółkiem i strzałką (baner na stronie głównej) */
-.btn-pill { display: inline-flex; align-items: center; gap: 1.1rem; min-height: 3.25rem; padding: .3rem .3rem .3rem 1.6rem; border-radius: 999px; background: var(--paper); color: var(--ink); font: 700 var(--t-md)/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
-.btn-pill::after { content: ""; flex: none; width: 2.65rem; height: 2.65rem; border-radius: 50%; background: var(--tape) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 1.15rem no-repeat; transition: transform .15s; }
-.btn-pill:hover { color: var(--ink); }
-.btn-pill:hover::after { transform: translateX(3px); }
+/* Przycisk w kształcie pigułki z czerwonym kółkiem i strzałką (baner na stronie głównej).
+   Po najechaniu, kliknięciu albo fokusie klawiatury czerwone kółko rozlewa się na cały przycisk, tekst robi się biały,
+   a strzałka wyjeżdża w prawo i wjeżdża nowa (efekt wzorem sport2000.pl, własny kod). Kółko: --pd, odstęp od krawędzi: --pp. */
+.btn-pill { --pd: 2.65rem; --pp: .3rem; position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 1.1rem; min-height: 3.25rem; padding: var(--pp) var(--pp) var(--pp) 1.6rem; border-radius: 999px; background: var(--paper); color: var(--ink); font: 700 var(--t-md)/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: color .25s .15s, transform .2s; }
+.btn-pill::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--tape); clip-path: inset(calc(var(--pp) + 1px) calc(var(--pp) + 1px) calc(var(--pp) + 1px) calc(100% - var(--pp) - var(--pd) - 1px) round 999px); transition: clip-path .6s cubic-bezier(.7, 0, .15, 1); }
+.btn-pill::after { content: ""; flex: none; width: var(--pd); height: var(--pd); border-radius: 50%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") 50% 50% / 1.15rem no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") -1.4rem 50% / 1.15rem no-repeat var(--tape); transition: background-position .5s cubic-bezier(.7, 0, .15, 1); }
+.btn-pill:focus-visible, .btn-pill.is-go { color: #fff; }
+.btn-pill:focus-visible::before, .btn-pill.is-go::before { clip-path: inset(0 round 999px); }
+.btn-pill:focus-visible::after, .btn-pill.is-go::after { background-position: calc(100% + 1.4rem) 50%, 50% 50%; }
+.btn-pill:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.btn-pill:active { transform: scale(.97); }
+@media (hover: hover) {
+  .btn-pill:hover { color: #fff; }
+  .btn-pill:hover::before { clip-path: inset(0 round 999px); }
+  .btn-pill:hover::after { background-position: calc(100% + 1.4rem) 50%, 50% 50%; }
+}
 .link-u { font-size: var(--t-sm); color: var(--ink); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
 .link-u:hover { color: var(--tape); }
 

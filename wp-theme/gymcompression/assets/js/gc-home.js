@@ -14,8 +14,15 @@
     tr.appendChild(clone);
     h.classList.add('js');
     function setX(i, px, anim) { tr.classList.toggle('no-anim', !anim); tr.style.transform = 'translate3d(calc(' + (-i * 100) + '% + ' + (px || 0) + 'px),0,0)'; }
+    // Zdjęcie następnego (i poprzedniego) slajdu ładujemy z wyprzedzeniem, ale dopiero po załadowaniu strony,
+    // żeby nie spowalniać pierwszego ekranu. Wcześniej przy pierwszym przejściu wjeżdżał pusty slajd i zdjęcie doskakiwało.
+    var loaded = document.readyState === 'complete';
+    function warm(k) { var s = tr.children[k], im = s && s.querySelector('img'); if (im && im.loading === 'lazy') im.loading = 'eager'; }
+    function warmAround(i) { if (!loaded) return; warm(i + 1); warm((i - 1 + n) % n); }
+    window.addEventListener('load', function () { loaded = true; warmAround(cur); });
     function mark(i) {
       cur = i;
+      warmAround(i);
       slides.forEach(function (s, k) { var on = k === i; s.classList.toggle('is-active', on); s.toggleAttribute('inert', !on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); var a = s.querySelector('.btn-pill'); if (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); } });
       dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
       // restart paska postępu na aktywnym wskaźniku
@@ -55,7 +62,7 @@
     vp.addEventListener('pointerdown', function (e) { if (busy || (e.pointerType === 'mouse' && e.button !== 0)) return; x0 = e.clientX; y0 = e.clientY; dx = 0; t0 = Date.now(); drag = false; moved = false; });
     vp.addEventListener('pointermove', function (e) {
       if (x0 === null) return; var mx = e.clientX - x0, my = e.clientY - y0;
-      if (!drag) { if (Math.abs(mx) < 8 || Math.abs(mx) < Math.abs(my)) { if (Math.abs(my) > 10) x0 = null; return; } drag = true; moved = true; tr.classList.add('is-dragging'); clearTimeout(timer); h.classList.remove('is-playing'); try { vp.setPointerCapture(e.pointerId); } catch (_) {} }
+      if (!drag) { if (Math.abs(mx) < 8 || Math.abs(mx) < Math.abs(my)) { if (Math.abs(my) > 10) x0 = null; return; } drag = true; moved = true; pillsOff(); tr.classList.add('is-dragging'); clearTimeout(timer); h.classList.remove('is-playing'); try { vp.setPointerCapture(e.pointerId); } catch (_) {} }
       dx = mx; setX(cur, cur === 0 && dx > 0 ? dx / 3 : dx, false);
     });
     function end() {
@@ -67,6 +74,12 @@
     vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
     vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     window.addEventListener('resize', function () { setX(cur, 0, false); });
+    // Przycisk w banerze: czerwone wypełnienie od razu po dotknięciu albo kliknięciu (na telefonie nie ma najechania),
+    // także gdy klient kliknie w samo zdjęcie slajdu. Przy przeciąganiu slajdu wypełnienie znika. Po powrocie przyciskiem Wstecz czyścimy stan.
+    function pillsOff() { h.querySelectorAll('.btn-pill.is-go').forEach(function (b) { b.classList.remove('is-go'); }); }
+    h.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('.btn-pill'); if (b && !(e.pointerType === 'mouse' && e.button !== 0)) b.classList.add('is-go'); });
+    h.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.slide__hit, .btn-pill')) return; var s = e.target.closest('.slide'); var b = s && s.querySelector('.btn-pill'); if (b) b.classList.add('is-go'); });
+    window.addEventListener('pageshow', pillsOff);
     mark(0); setX(0, 0, false);
     if (reduce) { pause.setAttribute('aria-pressed', 'true'); pause.setAttribute('aria-label', pause.dataset.lPlay); tr.setAttribute('aria-live', 'polite'); }
     tick();
