@@ -123,27 +123,86 @@ add_filter( 'woocommerce_package_rates', function ( $rates, $package ) {
 	return $rates;
 }, 20, 2 );
 
-/* ---------- Koszyk: ile brakuje do darmowej dostawy kurierem ---------- */
-function gc_free_shipping_note() {
+/* ---------- Koszyk: pasek „Dokup za X zł, a dostawa kurierem będzie darmowa” ----------
+ * Próg ten sam co w regule wysyłki wyżej (gc_free_shipping_min), więc komunikat dotyczy kuriera.
+ * Kwota liczona jak w regule: wartość produktów po rabatach, z VAT. Na żywo odświeża ją assets/js/gc-free.js
+ * (koszyk blokowy: magazyn wc/store/cart; inne strony: Store API po dodaniu lub zmianie w koszyku).
+ */
+function gc_cart_goods_total() {
+	return WC()->cart ? (float) WC()->cart->get_cart_contents_total() + (float) WC()->cart->get_cart_contents_tax() : 0.0;
+}
+/** Czy w strefach wysyłki jest włączona metoda „Paczkomat” albo „punkt” za 0 zł (wtedy dopisek, że to zawsze za darmo). */
+function gc_lockers_free() {
+	static $free = null;
+	if ( null !== $free ) {
+		return $free;
+	}
+	$free = false;
+	if ( ! class_exists( 'WC_Shipping_Zones' ) ) {
+		return $free;
+	}
+	$zones = WC_Shipping_Zones::get_zones();
+	foreach ( $zones as $z ) {
+		foreach ( $z['shipping_methods'] as $m ) {
+			$title = strtolower( remove_accents( (string) $m->get_title() ) );
+			if ( 'yes' !== $m->enabled || ( false === strpos( $title, 'paczkomat' ) && false === strpos( $title, 'punkt' ) ) || false !== strpos( $title, 'pobrani' ) ) {
+				continue;
+			}
+			$cost = isset( $m->instance_settings['cost'] ) ? (float) str_replace( ',', '.', (string) $m->instance_settings['cost'] ) : null;
+			if ( 'free_shipping' === $m->id || ( null !== $cost && $cost <= 0 ) ) {
+				$free = true;
+				return $free;
+			}
+		}
+	}
+	return $free;
+}
+function gc_free_shipping_bar( $total = null ) {
 	$min = gc_free_shipping_min();
-	if ( $min <= 0 || ! WC()->cart || WC()->cart->is_empty() ) {
+	if ( $min <= 0 || ! WC()->cart ) {
 		return '';
 	}
-	$total = (float) WC()->cart->get_cart_contents_total() + (float) WC()->cart->get_cart_contents_tax();
-	if ( $total >= $min ) {
-		return '<p class="gc-free">Masz darmową dostawę kurierem. Paczkomat i punkt DPD są zawsze za 0 zł.</p>';
-	}
-	return '<p class="gc-free">Do darmowej dostawy kurierem brakuje ' . wp_strip_all_tags( wc_price( $min - $total ) ) . '. Paczkomat i punkt DPD są zawsze za 0 zł.</p>';
+	$total = null === $total ? gc_cart_goods_total() : (float) $total;
+	$left  = max( 0, $min - $total );
+	$pct   = $left <= 0.001 ? 100 : min( 99, $total / $min * 100 );
+	$fmt   = fn( $v ) => wp_strip_all_tags( wc_price( $v ) );
+	$done  = $left <= 0.001;
+	$msg   = $done ? 'Masz darmową dostawę kurierem.' : 'Dokup za <strong>' . esc_html( $fmt( $left ) ) . '</strong>, a dostawa kurierem będzie darmowa.';
+	$sub   = gc_lockers_free() ? '<p class="gc-free__sub">Paczkomat InPost i punkt DPD są za darmo przy każdej kwocie.</p>' : '';
+	return '<div class="gc-free' . ( $done ? ' is-done' : '' ) . '" data-free data-min="' . esc_attr( $min ) . '"' . ( WC()->cart->is_empty() ? ' hidden' : '' ) . '>'
+		. '<p class="gc-free__msg" data-free-msg role="status">' . $msg . '</p>'
+		. '<div class="gc-free__bar" aria-hidden="true"><span data-free-fill style="width:' . esc_attr( round( $pct, 1 ) ) . '%"></span></div>'
+		. $sub . '</div>';
 }
+// Koszyk blokowy (tak jest na sklepie): pasek nad koszykiem.
 add_filter( 'render_block', function ( $html, $block ) {
 	if ( 'woocommerce/cart' === ( $block['blockName'] ?? '' ) && ! is_admin() ) {
-		$html = gc_free_shipping_note() . $html;
+		$html = gc_free_shipping_bar() . $html;
 	}
 	return $html;
 }, 10, 2 );
+// Koszyk klasyczny (gdyby ktoś wrócił do shortcode).
 add_action( 'woocommerce_before_cart', function () {
-	echo gc_free_shipping_note(); // phpcs:ignore
+	echo gc_free_shipping_bar(); // phpcs:ignore
 } );
+// Karta produktu: komunikat „dodano do koszyka” z paskiem pod spodem (odpowiednik mini-koszyka).
+add_filter( 'wc_add_to_cart_message_html', function ( $message ) {
+	return $message . gc_free_shipping_bar();
+}, 20 );
+// Teksty dla skryptu: te same co w PHP, kwota wstawiana w {kwota}.
+add_action( 'wp_enqueue_scripts', function () {
+	if ( gc_free_shipping_min() <= 0 ) {
+		return;
+	}
+	wp_enqueue_script( 'gc-free', GC_URI . '/assets/js/gc-free.js', array(), gc_v( 'assets/js/gc-free.js' ), true );
+	wp_localize_script( 'gc-free', 'gcFree', array(
+		'min'   => gc_free_shipping_min(),
+		'cart'  => esc_url_raw( rest_url( 'wc/store/v1/cart' ) ),
+		'left'  => 'Dokup za <strong>{kwota}</strong>, a dostawa kurierem będzie darmowa.',
+		'done'  => 'Masz darmową dostawę kurierem.',
+		'loc'   => 'pl-PL',
+	) );
+}, 30 );
 
 /* ---------- Zamówienie: NIP do faktury (kasa blokowa WooCommerce) ---------- */
 add_action( 'woocommerce_init', function () {

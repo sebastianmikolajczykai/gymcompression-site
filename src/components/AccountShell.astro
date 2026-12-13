@@ -7,13 +7,14 @@ import Base from '../layouts/Base.astro';
 import { href as hrefPl } from '../lib/shop';
 import { langOf, t } from '../i18n';
 import { accountNav, accPath, demoCustomer, endpoints } from '../data/account';
-interface Props { title: string; description?: string; path: string; active?: keyof typeof endpoints; guest?: boolean; back?: { path: string; label: string } }
-const { title, description, path, active, guest = false, back } = Astro.props;
+interface Props { title: string; description?: string; path: string; active?: keyof typeof endpoints; guest?: boolean; noDemo?: boolean; back?: { path: string; label: string } }
+const { title, description, path, active, guest = false, noDemo = false, back } = Astro.props;
 const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
 const icons: Record<string, string> = {
   dashboard: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
   orders: '<path d="M3.5 8.5h17l-1.4 11.5H4.9z"/><path d="M8.5 8.5V7a3.5 3.5 0 0 1 7 0v1.5"/>',
+  wishlist: '<path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/>',
   'edit-address': '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   'edit-account': '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.9 3.8-6 7.5-6s6.7 2.1 7.5 6"/>',
   'customer-logout': '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>',
@@ -21,7 +22,7 @@ const icons: Record<string, string> = {
 ---
 <Base title={`${title} | Gym Compression`} description={description ?? t(L, 'Konto klienta w sklepie Gym Compression.')} path={path} noindex>
   <div class:list={['wrap acc', { 'acc--guest': guest }]}>
-    {!guest && (
+    {!guest && !noDemo && (
       <p class="acc-demo" role="note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
         <span><strong>{t(L, 'Pokaz panelu klienta.')}</strong> {t(L, 'Dane są przykładowe, nikt nie jest zalogowany. Po podłączeniu do sklepu klient zobaczy tu swoje zamówienia i adresy.')}</span>

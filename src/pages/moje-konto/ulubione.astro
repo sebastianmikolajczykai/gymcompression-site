@@ -1,0 +1,11 @@
+---
+// Moje konto > Ulubione (WooCommerce: punkt końcowy „ulubione” z motywu). Header: serduszko prowadzi tutaj.
+import AccountShell from '../../components/AccountShell.astro';
+import FavList from '../../components/FavList.astro';
+import { langOf, t } from '../../i18n';
+const L = langOf(Astro.url.pathname);
+---
+<AccountShell title={t(L, 'Ulubione')} description={t(L, 'Twoje ulubione produkty w sklepie Gym Compression.')} path="moje-konto/ulubione" active="wishlist" noDemo>
+  <h1 class="acc-h1">{t(L, 'Ulubione')}</h1>
+  <FavList />
+</AccountShell>

@@ -19,6 +19,7 @@ require GC_DIR . '/inc/data.php';
 require GC_DIR . '/inc/setup.php';
 require GC_DIR . '/inc/shop.php';
 require GC_DIR . '/inc/newsletter.php';
+require GC_DIR . '/inc/favorites.php';
 
 /* ---------- Style, fonty, skrypty ---------- */
 add_action( 'wp_enqueue_scripts', function () {
@@ -109,6 +110,7 @@ function gc_icon( $name ) {
 		'search' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>',
 		'next'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>',
 		'prev'   => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>',
+		'heart'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 6.5 6.5z"/></svg>',
 		'close'  => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
 	);
 	return $i[ $name ] ?? '';

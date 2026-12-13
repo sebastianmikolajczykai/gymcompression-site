@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Shipping from '../components/Shipping.astro';
+import FreeShipBar from '../components/FreeShipBar.astro';
 import { href as hrefPl, pln, isShowcase } from '../lib/shop';
 import { langOf, t, NUM_LOCALE } from '../i18n';
 const L = langOf(Astro.url.pathname);
@@ -15,6 +16,7 @@ const cm = { size: t(L, 'Rozmiar'), less: t(L, 'Mniej'), more: t(L, 'Więcej'), 
       <li><span>3</span>{t(L, 'Podsumowanie')}</li>
     </ol>
     <h1>{t(L, 'Koszyk')}</h1>
+    <FreeShipBar />
     <div class="cart__grid">
       <div>
         <div class="cart__head" aria-hidden="true"><span>{t(L, 'Produkt')}</span><span>{t(L, 'Ilość')}</span><span>{t(L, 'Wartość')}</span></div>

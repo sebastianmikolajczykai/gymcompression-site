@@ -42,6 +42,7 @@ $gc_free = function_exists( 'gc_free_shipping_min' ) && function_exists( 'wc_for
 		<?php gc_search_form( 'q-top', 'top' ); ?>
 		<div class="tools">
 			<a class="icon-btn acc-btn" href="<?php echo esc_url( $gc_acc ); ?>" aria-label="Moje konto" title="Moje konto"><?php echo gc_icon( 'user' ); // phpcs:ignore ?><span class="acc-btn__label"><?php echo is_user_logged_in() ? 'Moje konto' : 'Konto'; ?></span></a>
+			<?php if ( function_exists( 'gc_fav_page_url' ) ) : ?><a class="icon-btn fav-btn" href="<?php echo esc_url( gc_fav_page_url() ); ?>" aria-label="Ulubione" title="Ulubione"><?php echo gc_icon( 'heart' ); // phpcs:ignore ?><span class="fav-count" data-fav-count></span></a><?php endif; ?>
 			<a class="icon-btn cart-btn" href="<?php echo esc_url( $gc_cart ); ?>" aria-label="Koszyk" title="Koszyk"><?php echo gc_icon( 'cart' ); // phpcs:ignore ?><?php echo function_exists( 'gc_cart_count_html' ) ? gc_cart_count_html() . gc_cart_sum_html() : ''; // phpcs:ignore ?></a>
 		</div>
 	</div>
@@ -88,6 +89,7 @@ $gc_free = function_exists( 'gc_free_shipping_min' ) && function_exists( 'wc_for
 						<?php endif; ?>
 					<?php endforeach; ?>
 				</nav>
+				<?php if ( function_exists( 'gc_fav_page_url' ) ) : ?><a class="dlist__row dacc dfav" href="<?php echo esc_url( gc_fav_page_url() ); ?>"><span><?php echo gc_icon( 'heart' ); // phpcs:ignore ?>Ulubione</span><span class="fav-count fav-count--row" data-fav-count></span></a><?php endif; ?>
 				<a class="dlist__row dacc" href="<?php echo esc_url( $gc_acc ); ?>"><span><?php echo gc_icon( 'user' ); // phpcs:ignore ?><?php echo is_user_logged_in() ? 'Moje konto' : 'Zaloguj się lub załóż konto'; ?></span></a>
 			</div>
 			<?php foreach ( $gc_nav as $i => $n ) : ?>
