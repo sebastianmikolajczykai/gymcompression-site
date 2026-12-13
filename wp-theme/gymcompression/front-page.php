@@ -10,11 +10,17 @@ get_header();
 $gc_up  = content_url( 'uploads/' );
 $gc_img = GC_URI . '/assets/img/';
 
+// 13.12.2026 Sebastian wybrał 8 slajdów i kolejność (jak w prototypie). Slajd dziecięcy tylko przy kategorii dziecięcej
+// i włączonym filtrze gc_show_kids_tile (zgoda Daniela na zdjęcie dzieci do potwierdzenia). Slajdy bez adresu są pomijane.
 $gc_slides = array(
-	array( 'img' => $gc_up . '2026/03/spartan-black-and-white-rashguard-dlugi-rekaw3.webp', 'bg' => 'zestawy', 'eyebrow' => 'Zestawy od 2w1 do 7w1', 'title' => 'Cały strój treningowy w jednym zestawie', 'cta' => 'Zobacz zestawy', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
 	array( 'img' => $gc_up . '2025/11/gymcompression-zestaw-meski-5w1-obsidian-black-koszulka-2.webp', 'bg' => 'spartan', 'eyebrow' => 'Edycja Spartan', 'title' => 'Kompresja na ciężki trening', 'cta' => 'Zobacz Spartan', 'url' => gc_search_url( 'Spartan' ) ),
-	array( 'img' => $gc_up . '2026/04/spartan-blue-and-black-koszulka2.webp', 'bg' => 'sporty-walki', 'eyebrow' => 'Sporty walki i MMA', 'title' => 'Rashguardy na sparing i trening', 'cta' => 'Zobacz rashguardy', 'url' => gc_cat_url( 'rashguardy-dlugi-rekaw' ) ),
 	array( 'img' => $gc_img . 'damskie-slajd.webp', 'bg' => 'damskie', 'eyebrow' => 'Damskie', 'title' => 'Kompresja dla kobiet', 'cta' => 'Zobacz damskie', 'url' => gc_cat_url( 'odziez-damska' ) ),
+	array( 'img' => $gc_img . 'dzieci-slajd.webp', 'w' => 1066, 'h' => 1600, 'bg' => 'dzieci', 'eyebrow' => 'Dla dzieci', 'title' => 'Zestaw 5w1 Spartan dla dzieci', 'cta' => 'Zobacz dziecięce', 'url' => apply_filters( 'gc_show_kids_tile', false ) ? gc_kids_url() : '' ),
+	array( 'img' => $gc_up . '2026/04/spartan-blue-and-black-koszulka2.webp', 'bg' => 'sporty-walki', 'eyebrow' => 'Sporty walki i MMA', 'title' => 'Rashguardy na sparing i trening', 'cta' => 'Zobacz rashguardy', 'url' => gc_cat_url( 'rashguardy-dlugi-rekaw' ) ),
+	array( 'img' => $gc_img . 'zestawy-slajd.webp', 'bg' => 'zestawy', 'eyebrow' => 'Zestawy od 2w1 do 7w1', 'title' => 'Cały strój treningowy w jednym zestawie', 'cta' => 'Zobacz zestawy', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
+	array( 'img' => $gc_img . 'codzien-slajd.webp', 'h' => 2161, 'bg' => 'codzien', 'eyebrow' => 'Damskie Noir Fit', 'title' => 'Na trening i na co dzień', 'cta' => 'Zobacz damskie', 'url' => gc_cat_url( 'odziez-damska' ) ),
+	array( 'img' => $gc_up . '2025/10/gymcompression-zestaw-meski-4w1-eclipse-grey-legginsy.webp', 'h' => 2160, 'bg' => 'outdoor', 'eyebrow' => 'Outdoor', 'title' => 'Trening na świeżym powietrzu', 'cta' => 'Zobacz zestawy', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
+	array( 'img' => $gc_up . '2025/11/gymcompression-zestaw-meski-5w1-obsidian-black-legginsy-2.webp', 'bg' => 'bieg', 'eyebrow' => 'Bieganie', 'title' => 'Bluza z kapturem na poranny bieg', 'cta' => 'Zobacz bluzy', 'url' => gc_cat_url( 'bluzy' ) ),
 );
 $gc_slides = array_values( array_filter( $gc_slides, fn( $s ) => $s['url'] ) );
 
@@ -109,13 +115,13 @@ $gc_best_url = gc_cat_url( 'zestawy-kompresyjne-meskie-2w1' );
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dd.forEach(function (d) { d.open = false; }); });
 })();
 </script>
-<section class="hero" aria-roledescription="carousel" aria-label="Polecane kategorie" data-hero>
+<section class="hero" aria-roledescription="carousel" aria-label="Polecane kategorie" style="--n:<?php echo (int) count( $gc_slides ); ?>" data-hero>
 	<div class="hero__viewport">
 		<div class="hero__track" id="hero-track" data-hero-track aria-live="off">
 			<?php foreach ( $gc_slides as $i => $s ) : ?>
 				<div class="slide<?php echo 0 === $i ? ' is-active' : ''; ?>" role="group" aria-roledescription="slide" aria-label="<?php echo (int) ( $i + 1 ) . ' / ' . count( $gc_slides ); ?>" id="slide-<?php echo (int) $i; ?>" style="--bg:url(<?php echo esc_url( $gc_img . $s['bg'] . '-bg.webp' ); ?>)" data-slide>
 					<a class="slide__hit" href="<?php echo esc_url( $s['url'] ); ?>" tabindex="-1" aria-hidden="true" draggable="false"></a>
-					<img class="slide__img" src="<?php echo esc_url( $s['img'] ); ?>" width="1440" height="1800" alt="" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>"<?php echo 0 === $i ? ' fetchpriority="high"' : ''; ?> decoding="async" draggable="false">
+					<img class="slide__img" src="<?php echo esc_url( $s['img'] ); ?>" width="<?php echo (int) ( $s['w'] ?? 1440 ); ?>" height="<?php echo (int) ( $s['h'] ?? 1800 ); ?>" alt="" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>"<?php echo 0 === $i ? ' fetchpriority="high"' : ''; ?> decoding="async" draggable="false">
 					<div class="wrap slide__in">
 						<div class="slide__copy">
 							<p class="slide__eyebrow"><?php echo esc_html( $s['eyebrow'] ); ?></p>

@@ -45,13 +45,17 @@ const IMG = (base: string) => ({ base, w: 1440, h: 1800 });
 // 7.12.2026 (rozmowa z Danielem): baner pokazuje cały zestaw, nie twarz; więcej modeli, w tym dziecko.
 // Nowe kadry 4:5 z sesji Allegro Daniela robi scripts/zastosowania/make-images.py, tła make-hero.py.
 // mpos = kadr na telefonie (kwadrat), domyślnie od góry; przy zdjęciach całej sylwetki środek, żeby był widoczny zestaw.
+// 13.12.2026 Sebastian wybrał 8 slajdów i ich kolejność (plansze karuzela-ruch-2026-12-13/slajdy-zdjecia): dzieci = zdjęcie 9 (dwóch chłopców),
+// „Zestawy na trening w terenie” zastąpione przez „Trening na świeżym powietrzu” i „Bluza z kapturem na poranny bieg”, dodane „Na trening i na co dzień”.
 const slides = [
-  { img: IMG('hero-zestaw-meski-caly'), wide: 'zestawy', mpos: 'center 30%', eyebrow: 'Zestawy od 2w1 do 7w1', title: 'Cały strój treningowy w jednym zestawie', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
   { img: IMG('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-koszulka-2'), wide: 'spartan', mpos: 'center 25%', eyebrow: 'Edycja Spartan', title: 'Kompresja na ciężki trening', cta: 'Zobacz Spartan', path: 'zestawy-kompresyjne/spartan' },
-  { img: { base: 'allegro-5w1-spartan-dzieciecy-8', w: 1440, h: 2160 }, wide: 'dzieci', mpos: 'center 20%', eyebrow: 'Dla dzieci', title: 'Zestaw 5w1 Spartan dla dzieci', cta: 'Zobacz dziecięce', path: 'odziez-kompresyjna-dziecieca' },
-  { img: IMG('hero-bieganie-park'), wide: 'bieganie', mpos: 'center 30%', eyebrow: 'Bieganie i outdoor', title: 'Zestawy na trening w terenie', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
-  { img: IMG('hero-sporty-walki-hq'), hq: true, wide: 'sporty-walki', mpos: 'center 45%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
   { img: IMG('hero-damski-zestaw-caly'), wide: 'damskie', mpos: 'center 30%', eyebrow: 'Damskie', title: 'Kompresja dla kobiet', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
+  { img: { base: 'allegro-5w1-spartan-dzieciecy-9', w: 1066, h: 1600 }, wide: 'dzieci', mpos: 'center 20%', eyebrow: 'Dla dzieci', title: 'Zestaw 5w1 Spartan dla dzieci', cta: 'Zobacz dziecięce', path: 'odziez-kompresyjna-dziecieca' },
+  { img: IMG('hero-sporty-walki-hq'), hq: true, wide: 'sporty-walki', mpos: 'center 45%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
+  { img: IMG('hero-zestaw-meski-caly'), wide: 'zestawy', mpos: 'center 30%', eyebrow: 'Zestawy od 2w1 do 7w1', title: 'Cały strój treningowy w jednym zestawie', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
+  { img: { base: 'allegro-3w1-gym-compression-noir-fit-bluza-koszulka-legginsy-4', w: 1440, h: 2161 }, wide: 'codzien', mpos: 'center 30%', eyebrow: 'Damskie Noir Fit', title: 'Na trening i na co dzień', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
+  { img: { base: '2025-10-gymcompression-zestaw-meski-4w1-eclipse-grey-legginsy', w: 1440, h: 2160 }, wide: 'outdoor', mpos: 'center 30%', eyebrow: 'Outdoor', title: 'Trening na świeżym powietrzu', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
+  { img: IMG('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-legginsy-2'), wide: 'bieg', mpos: 'center 30%', eyebrow: 'Bieganie', title: 'Bluza z kapturem na poranny bieg', cta: 'Zobacz bluzy', path: 'bluzy-kompresyjne' },
 ];
 // Na górze strony: kategorie według zastosowania (Daniel 7.12.2026, układ wzorem sport2000: duże zdjęcia z podpisem na dole).
 // 11.12.2026: 10 kategorii i zdjęcia wybrane przez Sebastiana (makieta zdjecia-kategorii-2026-12-11, wersja 6).
@@ -236,7 +240,21 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
   .hero.js .slide.is-active .slide__copy > * { opacity: 1; transform: none; }
   .hero.js .slide.is-active .slide__eyebrow { transition-delay: .3s; }
   .hero.js .slide.is-active .slide__title { transition-delay: .42s; }
-  .hero.js .slide.is-active .btn-pill { transition-delay: .54s; }
+  .hero.js .slide__copy > .btn-pill { transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1), color .25s .15s; }
+  .hero.js .slide.is-active .btn-pill { transition-delay: .54s, .54s, .15s; }
+  /* Wciśnięcie przycisku (lekkie zmniejszenie) po wejściu tekstu, bez opóźnienia */
+  .hero.js .slide.is-active .btn-pill:active { transform: scale(.97); transition-delay: 0s, 0s, .15s; }
+  /* Wejście tekstu (wariant C wybrany przez Sebastiana 13.12.2026, domyślny): czerwona kreska się rysuje, tytuł wysuwa się spod maski, przycisk wjeżdża ostatni,
+     pasek postępu slajdu czerwony. */
+  .hero.js .slide__eyebrow::before { transform: scaleX(0); transform-origin: left center; transition: transform .7s cubic-bezier(.7, 0, .2, 1); }
+  .hero.js .slide.is-active .slide__eyebrow::before { transform: none; transition-delay: .55s; }
+  .hero.js .slide__title { clip-path: inset(0 0 100% 0); transform: translateY(40%); transition: clip-path .8s cubic-bezier(.7, 0, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1), opacity .3s; }
+  .hero.js .slide.is-active .slide__title { clip-path: inset(-.35em -.3em -.3em -.3em); transform: none; transition-delay: .4s; }
+  .hero.js .slide__copy > .btn-pill { transform: translateY(26px) scale(.96); }
+  .hero.js .slide.is-active .slide__copy > .btn-pill { transform: none; transition-delay: .75s, .75s, .15s; }
+  .hero.js .slide.is-active .slide__copy > .btn-pill:active { transform: scale(.97); transition-delay: 0s, 0s, .15s; }
+  .hero.js .hero__dots span { background: var(--tape); }
+  .hero.js .hero__dots button { height: 4px; }
   /* 12.12.2026: bez przybliżania zdjęcia (efekt ucinał stopy i głowy); zdjęcie zawsze w całości */
   .hero__ctrl { position: absolute; z-index: 5; left: 0; right: 0; bottom: 1.1rem; display: flex; justify-content: center; pointer-events: none; }
   .hero__dots { display: flex; gap: .5rem; pointer-events: auto; }
@@ -271,20 +289,39 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     .slide__eyebrow::before { width: 1.5rem; height: 2px; }
     .slide__title { font-size: clamp(1.35rem, 6.4vw, 1.75rem); }
     .slide__copy .btn-pill { min-height: 2.75rem; gap: .8rem; padding-left: 1.1rem; font-size: .8125rem; }
-    .slide__copy .btn-pill::after { width: 2.15rem; height: 2.15rem; }
+    .slide__copy .btn-pill { --pd: 2.15rem; }
     .hero__ctrl { bottom: 1.6rem; }
     .hero__pause { bottom: -1.35rem; right: .5rem; width: 2.75rem; height: 2.75rem; background: transparent; }
     /* Telefon: strzałki w dolnym pasku po obu stronach wskaźników */
     .hero__arrow { top: auto; bottom: .25rem; translate: none; width: 2.75rem; height: 2.75rem; background: transparent; }
     .hero__arrow svg { width: 20px; height: 20px; }
     /* Strzałki zawsze tuż obok wskaźników, niezależnie od liczby slajdów (--n) */
-    .hero__dots button { width: 1.25rem; }
-    .hero { --dots-half: calc((var(--n, 4) * 1.25rem + (var(--n, 4) - 1) * .5rem) / 2); }
+    /* Wskaźniki zwężają się przy wielu slajdach, żeby strzałki i pauza się nie nakładały (8 slajdów od 13.12.2026, od 320 px). */
+    .hero { --gap: .35rem; --dw: min(1.25rem, calc((100vw - 13rem - (var(--n, 4) - 1) * var(--gap)) / var(--n, 4))); --dots-half: calc((var(--n, 4) * var(--dw) + (var(--n, 4) - 1) * var(--gap)) / 2); }
+    .hero__dots { gap: var(--gap); }
+    .hero__dots button { width: var(--dw); }
     .hero__arrow--prev { left: calc(50% - var(--dots-half) - .25rem - 2.75rem); }
     .hero__arrow--next { right: calc(50% - var(--dots-half) - .25rem - 2.75rem); }
   }
+
+  /* Warianty ruchu banera do wyboru (13.12.2026). Domyślnie WYŁĄCZONE: włącza je tylko adres z ?ruch=a albo ?ruch=b
+     (wariant C jest już domyślny, wyżej). Przy prefers-reduced-motion żaden wariant się nie włącza. Zdjęcie nigdy nie jest przybliżane
+     ponad pełny kadr, więc nic nie zostaje ucięte.
+     A: zdjęcie powoli dochodzi do pełnego kadru (z 94% do 100%) przez czas slajdu, rozmyte tło lekko się przybliża. */
+  .hero.m-a .slide__img { scale: .94; will-change: scale; }
+  @media (min-width: 761px) { .hero.m-a .slide__img { transform-origin: 50% 100%; } } /* na komputerze postać stoi na dolnej krawędzi */
+  .hero.m-a .slide::before { will-change: transform; }
+  .hero.m-a .slide.is-active .slide__img { animation: hero-zoom var(--dur) cubic-bezier(.3, 0, .6, 1) both; }
+  .hero.m-a .slide.is-active::before { animation: hero-bgzoom var(--dur) linear both; }
+  .hero.m-a:not(.is-playing) .slide.is-active .slide__img, .hero.m-a:not(.is-playing) .slide.is-active::before { animation-play-state: paused; }
+  @keyframes hero-zoom { from { scale: .94; } to { scale: 1; } }
+  @keyframes hero-bgzoom { from { transform: none; } to { transform: scale(1.08); } }
+  /* B: paralaksa. Przy zmianie slajdu (strzałki, automat, palec) zdjęcie jedzie wolniej niż slajd, co daje głębię. */
+  .hero.m-b .slide__img { transform: translate3d(calc((var(--o, 0) + var(--p, 0)) * -28vw), 0, 0); transition: transform .8s cubic-bezier(.65, 0, .35, 1); will-change: transform; }
+  .hero.m-b .hero__track.no-anim .slide__img, .hero.m-b .hero__track.is-dragging .slide__img { transition: none; }
+  @media (max-width: 760px) { .hero.m-b .slide__img { transform: translate3d(calc((var(--o, 0) + var(--p, 0)) * -45vw), 0, 0); } }
   @media (prefers-reduced-motion: reduce) {
-    .hero__track, .hero.js .slide__copy > *, .hero.js .slide__img { transition: none !important; }
+    .hero__track, .hero.js .slide__copy > *, .hero.js .slide__img, .hero.js .slide__eyebrow::before { transition: none !important; }
     .hero.js .slide__img { scale: 1; }
   }
 
@@ -378,9 +415,22 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     var ci = clone.querySelector('img'); if (ci) { ci.removeAttribute('fetchpriority'); ci.loading = 'lazy'; }
     tr.appendChild(clone);
     h.classList.add('js');
-    function setX(i, px, anim) { tr.classList.toggle('no-anim', !anim); tr.style.transform = 'translate3d(calc(' + (-i * 100) + '% + ' + (px || 0) + 'px),0,0)'; }
+    // Warianty ruchu do podglądu (domyślnie wyłączone): ?ruch=a / b. Zob. style .hero.m-a, .m-b.
+    var ruch = (location.search.match(/[?&]ruch=([ab]+)/i) || [])[1] || '';
+    if (!reduce) ruch.toLowerCase().split('').forEach(function (c) { h.classList.add('m-' + c); });
+    var par = h.classList.contains('m-b');
+    // Paralaksa: każdy slajd (z kopią pierwszego na końcu) dostaje --o = położenie względem widocznego slajdu, od -1 do 1.
+    function offs(vis) { if (!par) return; Array.prototype.forEach.call(tr.children, function (s, k) { s.style.setProperty('--o', String(Math.max(-1, Math.min(1, k - vis)))); }); }
+    function setX(i, px, anim) { tr.classList.toggle('no-anim', !anim); tr.style.transform = 'translate3d(calc(' + (-i * 100) + '% + ' + (px || 0) + 'px),0,0)'; offs(i); if (par) tr.style.setProperty('--p', String(px ? px / vp.clientWidth : 0)); }
+    // Zdjęcie następnego (i poprzedniego) slajdu ładujemy z wyprzedzeniem, ale dopiero po załadowaniu strony,
+    // żeby nie spowalniać pierwszego ekranu. Wcześniej przy pierwszym przejściu wjeżdżał pusty slajd i zdjęcie doskakiwało.
+    var loaded = document.readyState === 'complete';
+    function warm(k) { var s = tr.children[k], im = s && s.querySelector('img'); if (im && im.loading === 'lazy') im.loading = 'eager'; }
+    function warmAround(i) { if (!loaded) return; warm(i + 1); warm((i - 1 + n) % n); }
+    window.addEventListener('load', function () { loaded = true; warmAround(cur); });
     function mark(i) {
       cur = i;
+      warmAround(i);
       slides.forEach(function (s, k) { var on = k === i; s.classList.toggle('is-active', on); s.toggleAttribute('inert', !on); s.setAttribute('aria-hidden', on ? 'false' : 'true'); var a = s.querySelector('.btn-pill'); if (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); } });
       dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
       // restart paska postępu na aktywnym wskaźniku
@@ -420,7 +470,7 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     vp.addEventListener('pointerdown', function (e) { if (busy || (e.pointerType === 'mouse' && e.button !== 0)) return; x0 = e.clientX; y0 = e.clientY; dx = 0; t0 = Date.now(); drag = false; moved = false; });
     vp.addEventListener('pointermove', function (e) {
       if (x0 === null) return; var mx = e.clientX - x0, my = e.clientY - y0;
-      if (!drag) { if (Math.abs(mx) < 8 || Math.abs(mx) < Math.abs(my)) { if (Math.abs(my) > 10) x0 = null; return; } drag = true; moved = true; tr.classList.add('is-dragging'); clearTimeout(timer); h.classList.remove('is-playing'); try { vp.setPointerCapture(e.pointerId); } catch (_) {} }
+      if (!drag) { if (Math.abs(mx) < 8 || Math.abs(mx) < Math.abs(my)) { if (Math.abs(my) > 10) x0 = null; return; } drag = true; moved = true; pillsOff(); tr.classList.add('is-dragging'); clearTimeout(timer); h.classList.remove('is-playing'); try { vp.setPointerCapture(e.pointerId); } catch (_) {} }
       dx = mx; setX(cur, cur === 0 && dx > 0 ? dx / 3 : dx, false);
     });
     function end() {
@@ -432,6 +482,12 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
     vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
     vp.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     window.addEventListener('resize', function () { setX(cur, 0, false); });
+    // Przycisk w banerze: czerwone wypełnienie od razu po dotknięciu albo kliknięciu (na telefonie nie ma najechania),
+    // także gdy klient kliknie w samo zdjęcie slajdu. Przy przeciąganiu slajdu wypełnienie znika. Po powrocie przyciskiem Wstecz czyścimy stan.
+    function pillsOff() { h.querySelectorAll('.btn-pill.is-go').forEach(function (b) { b.classList.remove('is-go'); }); }
+    h.addEventListener('pointerdown', function (e) { var b = e.target.closest && e.target.closest('.btn-pill'); if (b && !(e.pointerType === 'mouse' && e.button !== 0)) b.classList.add('is-go'); });
+    h.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.slide__hit, .btn-pill')) return; var s = e.target.closest('.slide'); var b = s && s.querySelector('.btn-pill'); if (b) b.classList.add('is-go'); });
+    window.addEventListener('pageshow', pillsOff);
     mark(0); setX(0, 0, false);
     if (reduce) { pause.setAttribute('aria-pressed', 'true'); pause.setAttribute('aria-label', pause.dataset.lPlay); tr.setAttribute('aria-live', 'polite'); }
     tick();
