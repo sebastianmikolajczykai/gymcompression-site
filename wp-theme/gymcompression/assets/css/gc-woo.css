@@ -190,6 +190,7 @@
 .gc .added__item { display: grid; grid-template-columns: 4.5rem 1fr; gap: .9rem; align-items: start; }
 .gc .added__item img { width: 4.5rem; height: 5.6rem; object-fit: cover; background: var(--chalk); }
 .gc .added__item img[hidden] { display: none; }
+.gc .added__item img[hidden] + .added__info { grid-column: 1 / -1; }
 .gc .added__info { display: grid; gap: .3rem; min-width: 0; }
 .gc .added__name { font-weight: 600; font-size: .9375rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .gc .added__meta, .gc .added__cart { font-size: var(--t-sm); color: var(--graphite); }
