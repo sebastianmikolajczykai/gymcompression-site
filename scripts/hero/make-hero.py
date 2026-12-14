@@ -11,7 +11,7 @@ SRC = 'public/img/p/'
 OUT = 'public/img/hero/'
 W, H = 1200, 500
 SLIDES = [
-  ('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-koszulka-2', 'spartan'),
+  ('2026-04-spartan-grey-and-camo-spodenki-2', 'spartan'),  # 14.12.2026: zdjęcie Spartan zamiast Gym Compression Obsidian
   ('hero-zestaw-meski-caly', 'zestawy'),
   ('allegro-5w1-spartan-dzieciecy-9', 'dzieci'),
   ('hero-sporty-walki-hq', 'sporty-walki'),
