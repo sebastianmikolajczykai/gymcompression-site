@@ -14,6 +14,7 @@ export interface Collection {
   ownSeo?: boolean;      // nie bierz opisu i meta z kategorii WooCommerce (np. kolekcja łącząca kilka kategorii)
   line?: 'Spartan' | 'Gym Compression'; // tylko produkty danej linii (po nazwie produktu)
   exclude?: string[];    // kategorie WooCommerce, których produkty pomijamy (np. zestawy w „pojedynczych”)
+  ids?: number[];        // strona według zastosowania: własny dobór produktów w tej kolejności (sortowanie „Polecane”)
 }
 
 // Opisy meta podkategorii zestawów (≤160 znaków, bez nowych twierdzeń względem opisów w sklepie)
@@ -212,6 +213,47 @@ export const collections: Collection[] = [
     intro: 'Komplety sportowe dla dzieci na WF, trening piłkarski i bieganie. Rozmiar dobierzesz po wzroście i wadze dziecka.',
   },
 ];
+
+// Strony według zastosowania (Sebastian 14.12.2026): każdy kafelek „Wybierz według sportu” prowadzi do innego doboru
+// i innej kolejności produktów, zamiast do tej samej listy zestawów. Dobór po opisach produktów (do czego służą),
+// kolejność = co najbardziej przyda się w danym sporcie. Nowe adresy, więc bez starych przekierowań.
+const USE = (path: string, name: string, h1: string, desc: string, intro: string, ids: number[]): Collection =>
+  ({ path: `sport/${path}`, name, h1, title: `${h1} | Gym Compression`, desc, intro, woo: [], old: [], ownSeo: true, ids });
+export const useCollections: Collection[] = [
+  USE('bieganie', 'Bieganie', 'Odzież kompresyjna do biegania',
+    'Odzież do biegania Gym Compression: spodenki z legginsami i kieszonką na telefon, lekkie zestawy 2w1, rashguardy, legginsy i bluzy na chłodne poranki.',
+    'Na bieganie najbardziej przydają się spodenki z legginsami, lekka koszulka kompresyjna i bluza na chłodniejsze poranki.',
+    [9018, 9014, 565, 9017, 1259, 524, 538, 1373, 1333, 9010, 1365, 1386, 9011, 9013, 567, 9012, 9019, 9008, 599]),
+  USE('rower', 'Rower', 'Odzież kompresyjna na rower',
+    'Odzież na rower Gym Compression: spodenki rowerowe z legginsami, rashguardy z długim rękawem, legginsy i zestawy 3w1, które nie krępują ruchów.',
+    'Na rower najlepiej sprawdzają się spodenki z wbudowanymi legginsami, rashguard z długim rękawem i legginsy kompresyjne.',
+    [9016, 9017, 1259, 9018, 9013, 9012, 9010, 9001, 1321, 1416, 1365, 1298, 1428, 565, 2134, 9014, 9011]),
+  USE('outdoor', 'Outdoor i góry', 'Odzież kompresyjna na outdoor i w góry',
+    'Odzież na trening w terenie i w góry: zestawy z bluzą z kapturem, rashguardy z długim rękawem i legginsy do łączenia warstw.',
+    'Na dwór i w góry warto mieć warstwy: bluzę z kapturem, rashguard z długim rękawem i legginsy. Najwięcej dają zestawy 4w1 do 7w1.',
+    [502, 9008, 9015, 599, 569, 596, 516, 625, 9011, 1279, 1422, 1292, 9010, 9001, 1443, 1365, 2148, 2122]),
+  USE('fitness', 'Fitness i siłownia', 'Odzież kompresyjna na fitness i siłownię',
+    'Odzież na siłownię i fitness: rashguardy z krótkim rękawem, szorty treningowe, zestawy 2w1 i 3w1 oraz komplety 5w1 Gym Compression i Spartan.',
+    'Na siłownię wystarczy koszulka kompresyjna i szorty, a zestawy 3w1 i 5w1 dają strój na każdy trening.',
+    [1373, 9009, 1333, 1345, 9019, 539, 523, 537, 567, 9014, 1259, 2161, 1982, 9008, 595, 598, 2122, 1404, 1365]),
+  USE('pilka-nozna', 'Piłka nożna', 'Odzież kompresyjna do piłki nożnej',
+    'Odzież do piłki nożnej: koszulki kompresyjne, spodenki z legginsami, zestawy 2w1 na trening oraz dziecięce komplety Spartan na WF i trening piłkarski.',
+    'Na trening piłkarski przydaje się koszulka kompresyjna, spodenki z legginsami i legginsy na chłodniejsze dni. Są też komplety dla dzieci.',
+    [539, 537, 535, 523, 9017, 1259, 1373, 1345, 1365, 9019, 9003, 9004, 9005, 9006, 9002]),
+  USE('sporty-walki', 'Sporty walki', 'Odzież kompresyjna do sportów walki i MMA',
+    'Odzież do sportów walki i MMA: rashguardy z długim i krótkim rękawem, zestawy Spartan z rashguardem, legginsami i szortami oraz spodenki z legginsami.',
+    'Na sparing i trening MMA najważniejszy jest rashguard. Do niego legginsy i szorty, najlepiej w zestawie.',
+    [9001, 9010, 1321, 1416, 1469, 1410, 1392, 1443, 1982, 2161, 2180, 2171, 2191, 2108, 9009, 1373, 1339, 1259, 1365]),
+  USE('joga', 'Joga i stretching', 'Odzież na jogę i stretching',
+    'Damska odzież na jogę, pilates i stretching Noir Fit: legginsy, topy sportowe, koszulki, longsleeve’y oraz zestawy z legginsami.',
+    'Na jogę i stretching najlepiej sprawdzają się dopasowane legginsy i top albo koszulka, które nie przesuwają się przy ruchu.',
+    [401, 403, 402, 411, 407, 410, 409, 404, 405, 406, 408, 626]),
+  USE('trening-funkcjonalny', 'Trening funkcjonalny', 'Odzież kompresyjna na trening funkcjonalny i crossfit',
+    'Odzież na trening funkcjonalny i crossfit: zestawy 3w1 i 4w1, rashguardy z taśmą Slip-Stop, spodenki z legginsami i szorty treningowe.',
+    'Na trening funkcjonalny i crossfit przydaje się strój, który się nie podwija: rashguard z taśmą Slip-Stop, spodenki z legginsami i legginsy.',
+    [567, 9013, 568, 9015, 1373, 9009, 1436, 1461, 9017, 1259, 9019, 1365, 2180, 2161, 9008, 597]),
+];
+collections.push(...useCollections);
 
 export const byPath = (p: string) => collections.find((c) => c.path === p);
 

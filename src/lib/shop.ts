@@ -110,7 +110,7 @@ export const isShowcase = process.env.SHOWCASE === '1';
 export const showBanner = isDraft && !isShowcase;
 
 export const line = (p: { name: string }) => (/spartan/i.test(p.name) ? 'Spartan' : 'Gym Compression');
-export const inCollection = (c: Collection) => products.filter((p) => p.categories.some((s) => c.woo.includes(s)) && !(c.exclude && p.categories.some((s) => c.exclude!.includes(s))) && (!c.line || line(p) === c.line));
+export const inCollection = (c: Collection) => c.ids ? c.ids.map((id) => products.find((p) => p.id === id)).filter((p): p is (typeof products)[number] => !!p && p.inStock) : products.filter((p) => p.categories.some((s) => c.woo.includes(s)) && !(c.exclude && p.categories.some((s) => c.exclude!.includes(s))) && (!c.line || line(p) === c.line));
 export const catBySlug = (s: string) => categories.find((c) => c.slug === s);
 export const productPath = (p: Product) => `product/${p.slug}`;
 
@@ -155,6 +155,7 @@ export const kind = (p: Product) => {
   if (n.startsWith('rashguard z kapturem')) return 'Rashguard z kapturem';
   if (n.startsWith('legginsy')) return 'Legginsy kompresyjne';
   if (n.startsWith('spodenki')) return 'Spodenki z legginsami';
+  if (n.startsWith('szorty')) return 'Szorty treningowe';
   if (n.startsWith('bluza damska')) return 'Bluza damska';
   if (n.startsWith('bluza')) return 'Bluza kompresyjna';
   if (n.startsWith('koszulka damska')) return 'Koszulka damska';
@@ -166,8 +167,13 @@ export const kind = (p: Product) => {
 export const colorway = (p: Product) => p.name.replace(/^(\dw1\s+)?(Rashguard z (krótkim|długim) rękawem|Rashguard z kapturem|Legginsy damskie|Koszulka damska z krótkim rękawem|Longsleeve damski|Bluza damska z kapturem|Top sportowy|Legginsy|Bluza kompresyjna|Bluza|Spodenki z legginsami)?\s*/i, '').replace(/^(Gym Compression|Spartan)\s*/i, '').trim() || p.name;
 
 // Zdjęcia: wersje 480/960/1440 generowane przez fetch-data.mjs
-export const imgSrc = (base: string, w = 960) => `/img/p/${base}-${w}.webp`;
-export const srcset = (base: string) => [480, 960, 1440].map((w) => `/img/p/${base}-${w}.webp ${w}w`).join(', ');
+// Wyjątek: base "allegro:<ścieżka>" to zdjęcie z CDN Allegro (nowe oferty Daniela, 14.12.2026), w wersjach s360/s720/original.
+const ALLEGRO = 'https://a.allegroimg.com/';
+const allegroSize = (w: number) => (w <= 480 ? 's360' : w <= 960 ? 's720' : 'original');
+export const imgSrc = (base: string, w = 960) => base.startsWith('allegro:') ? `${ALLEGRO}${allegroSize(w)}/${base.slice(8)}` : `/img/p/${base}-${w}.webp`;
+export const srcset = (base: string) => base.startsWith('allegro:')
+  ? [[360, 's360'], [720, 's720'], [1440, 'original']].map(([w, s]) => `${ALLEGRO}${s}/${base.slice(8)} ${w}w`).join(', ')
+  : [480, 960, 1440].map((w) => `/img/p/${base}-${w}.webp ${w}w`).join(', ');
 
 // Link w obrębie strony: produkcja -> "/sciezka/", podgląd -> "/sciezka.html" (później zamieniane na względne).
 export function href(path: string, lang: string = 'pl'): string {

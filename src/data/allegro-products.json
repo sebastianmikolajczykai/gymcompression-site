@@ -1909,5 +1909,1207 @@
    "alt": "Wymiary ubrań w zestawach dziecięcych Spartan, rozmiary S, M, L i XL",
    "original": "https://a.allegroimg.com/original/110a6f/794e5a0547c8af09e18e7cdfb998"
   }
+ },
+ {
+  "id": 9008,
+  "name": "5w1 Gym Compression Shadow Black",
+  "slug": "5w1-gym-compression-shadow-black",
+  "sku": "",
+  "price": 349.99,
+  "regularPrice": 349.99,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-kompresyjna",
+   "odziez-meska",
+   "zestawy-kompresyjne-meskie-5w1",
+   "zestawy-kompresyjne-meskie"
+  ],
+  "sizes": [
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "short": "Czarny zestaw 5w1 Shadow Black: bluza z kapturem, rashguard z długim rękawem, koszulka z krótkim rękawem, spodenki i legginsy. Termoaktywny materiał i kompresyjny krój na każdy trening.",
+  "descHtml": "<p>Shadow Black 5w1 to komplet dla osób, które chcą mieć jeden strój na siłownię, bieganie, sporty walki i rower. Pięć elementów można nosić razem albo osobno, w zależności od pogody i treningu.</p>\n<ul>\n<li>Pięć elementów w zestawie</li>\n<li>Kompresyjny krój wspierający mięśnie</li>\n<li>Oddychający, termoaktywny materiał</li>\n<li>Rozciągliwość 10–20%</li>\n<li>Polska marka Gym Compression</li>\n</ul>\n<p><strong>Funkcjonalność odzieży termoaktywnej</strong></p>\n<p>Materiał to mieszanka 92% poliestru i 8% spandexu, która daje rozciągliwość od 10 do 20%. Termoaktywna tkanina odprowadza wilgoć i szybko schnie, a kompresyjny krój wspiera mięśnie podczas wysiłku.</p>\n<p><strong>Co jest w zestawie</strong></p>\n<p>Bluza z kapturem chroni przed chłodem na treningu na dworze. Rashguard z długim rękawem stabilizuje mięśnie, a koszulka z krótkim rękawem sprawdzi się w cieplejsze dni. Spodenki z elastycznym pasem dobrze współgrają z legginsami, które wspierają mięśnie nóg.</p>\n<p><strong>Do czego się sprawdzi</strong></p>\n<p>Bieganie, siłownia, sporty walki, crossfit, fitness i jazda na rowerze. To komplet na trening w hali i na dworze.</p>\n",
+  "setItems": [
+   "bluza sportowa z kapturem",
+   "rashguard z długim rękawem",
+   "koszulka kompresyjna z krótkim rękawem",
+   "spodenki sportowe",
+   "spodnie kompresyjne (legginsy)"
+  ],
+  "spec": [
+   "Skład: 92% poliester, 8% spandex",
+   "Rozciągliwość: 10–20%",
+   "Krój: dopasowany, kompresyjny",
+   "Technologia: termoaktywna, szybkoschnąca",
+   "Liczba elementów: 5 (bluza, rashguard, koszulka, spodenki, legginsy)",
+   "Kolor: czarny (Shadow Black)"
+  ],
+  "faq": [
+   {
+    "q": "Czy zestaw nadaje się na zimę i lato?",
+    "a": "Tak, elementy można łączyć w zależności od pogody i rodzaju treningu."
+   },
+   {
+    "q": "Czy materiał dobrze dopasowuje się do sylwetki?",
+    "a": "Tak, elastyczność 10–20% sprawia, że ubrania dobrze przylegają do ciała."
+   },
+   {
+    "q": "Czy materiał szybko wysycha po praniu?",
+    "a": "Tak, poliester ze spandexem schnie znacznie szybciej niż bawełna."
+   },
+   {
+    "q": "Jak dobrać rozmiar?",
+    "a": "Porównaj swój wzrost i wagę z tabelą rozmiarów albo skorzystaj z kalkulatora rozmiaru na stronie produktu."
+   }
+  ],
+  "seoTitle": "5w1 Gym Compression Shadow Black | Gym Compression",
+  "seoDesc": "Zestaw kompresyjny 5w1 Gym Compression Shadow Black: bluza, rashguard, koszulka, spodenki i legginsy. Termoaktywny materiał, rozmiary M do 3XL.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro:111b98/7e9192d340bbaf967a05fd408f52/GYM-COMPRESSION-KOMPLET-SPORTOWY-MESKI-5W1-BLUZA-KOSZULKI-LEGGINSY-SZORTY",
+    "w": 1280,
+    "h": 1280,
+    "alt": "5w1 Gym Compression Shadow Black, zestaw na białym tle",
+    "original": "https://a.allegroimg.com/original/111b98/7e9192d340bbaf967a05fd408f52/GYM-COMPRESSION-KOMPLET-SPORTOWY-MESKI-5W1-BLUZA-KOSZULKI-LEGGINSY-SZORTY"
+   },
+   {
+    "base": "allegro:116ff7/0d0cdc1147a89914a654b6fb7809/GYM-COMPRESSION-KOMPLET-SPORTOWY-MESKI-5W1-BLUZA-KOSZULKI-LEGGINSY-SZORTY-Stan-opakowania-oryginalne",
+    "w": 1706,
+    "h": 2560,
+    "alt": "5w1 Gym Compression Shadow Black, w sali treningowej",
+    "original": "https://a.allegroimg.com/original/116ff7/0d0cdc1147a89914a654b6fb7809/GYM-COMPRESSION-KOMPLET-SPORTOWY-MESKI-5W1-BLUZA-KOSZULKI-LEGGINSY-SZORTY-Stan-opakowania-oryginalne"
+   },
+   {
+    "base": "allegro:1101e0/e0f449ea478c8d4d581ff8e96c89/GYM-COMPRESSION-KOMPLET-SPORTOWY-MESKI-5W1-BLUZA-KOSZULKI-LEGGINSY-SZORTY-Kod-producenta-Rashguard-dlugi-i-krotki-rekaw-meski-zestaw",
+    "w": 1706,
+    "h": 2560,
+    "alt": "5w1 Gym Compression Shadow Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/1101e0/e0f449ea478c8d4d581ff8e96c89/GYM-COMPRESSION-KOMPLET-SPORTOWY-MESKI-5W1-BLUZA-KOSZULKI-LEGGINSY-SZORTY-Kod-producenta-Rashguard-dlugi-i-krotki-rekaw-meski-zestaw"
+   },
+   {
+    "base": "allegro:1123c7/00dd5fe24fe88291bc156cd07563/GYM-COMPRESSION-KOMPLET-SPORTOWY-MESKI-5W1-BLUZA-KOSZULKI-LEGGINSY-SZORTY-Marka-Gym-Compression",
+    "w": 1706,
+    "h": 2560,
+    "alt": "5w1 Gym Compression Shadow Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/1123c7/00dd5fe24fe88291bc156cd07563/GYM-COMPRESSION-KOMPLET-SPORTOWY-MESKI-5W1-BLUZA-KOSZULKI-LEGGINSY-SZORTY-Marka-Gym-Compression"
+   },
+   {
+    "base": "allegro:11de02/eeae4295456eb5282cba66b85c9f/GYM-COMPRESSION-KOMPLET-SPORTOWY-MESKI-5W1-BLUZA-KOSZULKI-LEGGINSY-SZORTY-Kolekcja-Komplet-sportowy-meski-kompresyjny",
+    "w": 1706,
+    "h": 2560,
+    "alt": "5w1 Gym Compression Shadow Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/11de02/eeae4295456eb5282cba66b85c9f/GYM-COMPRESSION-KOMPLET-SPORTOWY-MESKI-5W1-BLUZA-KOSZULKI-LEGGINSY-SZORTY-Kolekcja-Komplet-sportowy-meski-kompresyjny"
+   },
+   {
+    "base": "allegro:110087/4c9e072a49b7ba8b4b4d95e795be/GYM-COMPRESSION-KOMPLET-SPORTOWY-MESKI-5W1-BLUZA-KOSZULKI-LEGGINSY-SZORTY-Rozmiar-XL",
+    "w": 1706,
+    "h": 2560,
+    "alt": "5w1 Gym Compression Shadow Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/110087/4c9e072a49b7ba8b4b4d95e795be/GYM-COMPRESSION-KOMPLET-SPORTOWY-MESKI-5W1-BLUZA-KOSZULKI-LEGGINSY-SZORTY-Rozmiar-XL"
+   }
+  ],
+  "allegroOffer": "19039947501"
+ },
+ {
+  "id": 9009,
+  "name": "Rashguard z krótkim rękawem Gym Compression Dark Graphite",
+  "slug": "rashguard-z-krotkim-rekawem-gym-compression-dark-graphite",
+  "sku": "",
+  "price": 132.08,
+  "regularPrice": 132.08,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-kompresyjna",
+   "odziez-meska",
+   "rashguardy-krotki-rekaw"
+  ],
+  "sizes": [
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "short": "Rashguard z krótkim rękawem Dark Graphite: termoaktywny, szybkoschnący materiał, kompresyjny krój i taśma Slip-Stop w pasie.",
+  "descHtml": "<p>Dark Graphite to rashguard z krótkim rękawem dla mężczyzn, którzy cenią komfort, trwałość i nowoczesny wygląd. Termoaktywny materiał pomaga zachować suchość podczas długich treningów, na siłowni i w plenerze.</p>\n<ul>\n<li>Termoaktywna, oddychająca tkanina</li>\n<li>Kompresyjny, dopasowany krój</li>\n<li>Rozciągliwość 10–20%</li>\n<li>Silikonowa taśma Slip-Stop w pasie</li>\n<li>Polska marka Gym Compression</li>\n</ul>\n<p><strong>Funkcjonalność odzieży termoaktywnej</strong></p>\n<p>Materiał to mieszanka 92% poliestru i 8% spandexu, która daje rozciągliwość od 10 do 20%. Termoaktywna tkanina odprowadza wilgoć i szybko schnie, a kompresyjny krój wspiera mięśnie podczas wysiłku.</p>\n<p><strong>Taśma Slip-Stop</strong></p>\n<p>W pasie jest silikonowa taśma Slip-Stop, dzięki której koszulka nie podwija się i nie przesuwa podczas intensywnego treningu.</p>\n<p><strong>Do czego się sprawdzi</strong></p>\n<p>Siłownia, bieganie, sporty walki, crossfit, fitness i rower. Prosty wzór pasuje też do codziennego noszenia.</p>\n",
+  "setItems": [],
+  "spec": [
+   "Skład: 92% poliester, 8% spandex",
+   "Rozciągliwość: 10–20%",
+   "Krój: dopasowany, kompresyjny",
+   "Technologia: termoaktywna, szybkoschnąca",
+   "Pas: silikonowa taśma Slip-Stop",
+   "Kolor: czarno szary (Dark Graphite)"
+  ],
+  "faq": [
+   {
+    "q": "Czy rashguard nadaje się do intensywnych treningów?",
+    "a": "Tak, został zaprojektowany do wymagających ćwiczeń, sportów walki i crossfitu."
+   },
+   {
+    "q": "Czy materiał szybko schnie?",
+    "a": "Tak, tkanina jest szybkoschnąca."
+   },
+   {
+    "q": "Czy koszulka podwija się podczas treningu?",
+    "a": "Silikonowa taśma Slip-Stop w pasie utrzymuje materiał przy ciele."
+   },
+   {
+    "q": "Czy nadaje się na rower?",
+    "a": "Tak, sprawdza się również podczas jazdy na rowerze."
+   }
+  ],
+  "seoTitle": "Rashguard z krótkim rękawem Gym Compression Dark Graphite | Gym Compression",
+  "seoDesc": "Rashguard z krótkim rękawem Gym Compression Dark Graphite. Termoaktywny, kompresyjny, z taśmą Slip-Stop. Rozmiary M do 3XL.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro:11bab1/954eec994d4481342357f9d668d1/RASHGUARD-MESKI-KOMPRESYJNY-KROTKI-REKAW-NA-TRENING-MMA-SILOWNIE-ROWER-BIEG",
+    "w": 1280,
+    "h": 1280,
+    "alt": "Rashguard z krótkim rękawem Gym Compression Dark Graphite, na białym tle",
+    "original": "https://a.allegroimg.com/original/11bab1/954eec994d4481342357f9d668d1/RASHGUARD-MESKI-KOMPRESYJNY-KROTKI-REKAW-NA-TRENING-MMA-SILOWNIE-ROWER-BIEG"
+   },
+   {
+    "base": "allegro:11cdf4/85b7d8ec481a8c33b64d111f8719/RASHGUARD-MESKI-KOMPRESYJNY-KROTKI-REKAW-NA-TRENING-MMA-SILOWNIE-ROWER-BIEG-Stan-opakowania-oryginalne",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Rashguard z krótkim rękawem Gym Compression Dark Graphite, w sali treningowej",
+    "original": "https://a.allegroimg.com/original/11cdf4/85b7d8ec481a8c33b64d111f8719/RASHGUARD-MESKI-KOMPRESYJNY-KROTKI-REKAW-NA-TRENING-MMA-SILOWNIE-ROWER-BIEG-Stan-opakowania-oryginalne"
+   },
+   {
+    "base": "allegro:11c4c3/5c4b61d1448598ce2e8fa27f6ec0/RASHGUARD-MESKI-KOMPRESYJNY-KROTKI-REKAW-NA-TRENING-MMA-SILOWNIE-ROWER-BIEG-Kod-producenta-Rashguard-krotki-na-trening-silownie-fitness",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Rashguard z krótkim rękawem Gym Compression Dark Graphite, na modelu",
+    "original": "https://a.allegroimg.com/original/11c4c3/5c4b61d1448598ce2e8fa27f6ec0/RASHGUARD-MESKI-KOMPRESYJNY-KROTKI-REKAW-NA-TRENING-MMA-SILOWNIE-ROWER-BIEG-Kod-producenta-Rashguard-krotki-na-trening-silownie-fitness"
+   },
+   {
+    "base": "allegro:11f77e/143116ff42ab8c8de26bc3d855b2/RASHGUARD-MESKI-KOMPRESYJNY-KROTKI-REKAW-NA-TRENING-MMA-SILOWNIE-ROWER-BIEG-Marka-Gym-Compression",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Rashguard z krótkim rękawem Gym Compression Dark Graphite, na modelu",
+    "original": "https://a.allegroimg.com/original/11f77e/143116ff42ab8c8de26bc3d855b2/RASHGUARD-MESKI-KOMPRESYJNY-KROTKI-REKAW-NA-TRENING-MMA-SILOWNIE-ROWER-BIEG-Marka-Gym-Compression"
+   },
+   {
+    "base": "allegro:11d61c/0f531035421c95a80cccb1ec22f1/RASHGUARD-MESKI-KOMPRESYJNY-KROTKI-REKAW-NA-TRENING-MMA-SILOWNIE-ROWER-BIEG-Kolekcja-Rashguard-na-silownie-rower-do-biegania",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Rashguard z krótkim rękawem Gym Compression Dark Graphite, na modelu",
+    "original": "https://a.allegroimg.com/original/11d61c/0f531035421c95a80cccb1ec22f1/RASHGUARD-MESKI-KOMPRESYJNY-KROTKI-REKAW-NA-TRENING-MMA-SILOWNIE-ROWER-BIEG-Kolekcja-Rashguard-na-silownie-rower-do-biegania"
+   },
+   {
+    "base": "allegro:11cd0c/f482ac014eca956d514f391efc74/RASHGUARD-MESKI-KOMPRESYJNY-KROTKI-REKAW-NA-TRENING-MMA-SILOWNIE-ROWER-BIEG-Rozmiar-3XL",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Rashguard z krótkim rękawem Gym Compression Dark Graphite, na modelu",
+    "original": "https://a.allegroimg.com/original/11cd0c/f482ac014eca956d514f391efc74/RASHGUARD-MESKI-KOMPRESYJNY-KROTKI-REKAW-NA-TRENING-MMA-SILOWNIE-ROWER-BIEG-Rozmiar-3XL"
+   }
+  ],
+  "allegroOffer": "19183822341"
+ },
+ {
+  "id": 9010,
+  "name": "Rashguard z długim rękawem Gym Compression Dark Graphite",
+  "slug": "rashguard-z-dlugim-rekawem-gym-compression-dark-graphite",
+  "sku": "",
+  "price": 138.74,
+  "regularPrice": 138.74,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-kompresyjna",
+   "odziez-meska",
+   "rashguardy-dlugi-rekaw"
+  ],
+  "sizes": [
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "short": "Rashguard z długim rękawem Dark Graphite: termoaktywny, szybkoschnący materiał, kompresyjny krój i taśma Slip-Stop w pasie.",
+  "descHtml": "<p>Dark Graphite to rashguard z długim rękawem dla osób, które trenują przez cały rok. Termoaktywny materiał odprowadza wilgoć, a długi rękaw daje dodatkową ochronę w chłodniejsze dni.</p>\n<ul>\n<li>Termoaktywna, oddychająca tkanina</li>\n<li>Kompresyjny, dopasowany krój</li>\n<li>Rozciągliwość 10–20%</li>\n<li>Silikonowa taśma Slip-Stop w pasie</li>\n<li>Polska marka Gym Compression</li>\n</ul>\n<p><strong>Funkcjonalność odzieży termoaktywnej</strong></p>\n<p>Materiał to mieszanka 92% poliestru i 8% spandexu, która daje rozciągliwość od 10 do 20%. Termoaktywna tkanina odprowadza wilgoć i szybko schnie, a kompresyjny krój wspiera mięśnie podczas wysiłku.</p>\n<p><strong>Taśma Slip-Stop</strong></p>\n<p>W pasie jest silikonowa taśma Slip-Stop, dzięki której koszulka nie podwija się i nie przesuwa podczas intensywnego treningu.</p>\n<p><strong>Do czego się sprawdzi</strong></p>\n<p>Siłownia, bieganie, sporty walki, crossfit, fitness i rower, także jako warstwa pod bluzę.</p>\n",
+  "setItems": [],
+  "spec": [
+   "Skład: 92% poliester, 8% spandex",
+   "Rozciągliwość: 10–20%",
+   "Krój: dopasowany, kompresyjny",
+   "Technologia: termoaktywna, szybkoschnąca",
+   "Pas: silikonowa taśma Slip-Stop",
+   "Kolor: czarno szary (Dark Graphite)"
+  ],
+  "faq": [
+   {
+    "q": "Czy rashguard nadaje się do intensywnych treningów?",
+    "a": "Tak, został zaprojektowany do wymagających ćwiczeń, sportów walki i crossfitu."
+   },
+   {
+    "q": "Czy materiał szybko schnie?",
+    "a": "Tak, tkanina jest szybkoschnąca."
+   },
+   {
+    "q": "Czy koszulka podwija się podczas treningu?",
+    "a": "Silikonowa taśma Slip-Stop w pasie utrzymuje materiał przy ciele."
+   },
+   {
+    "q": "Czy nadaje się na rower?",
+    "a": "Tak, sprawdza się również podczas jazdy na rowerze."
+   }
+  ],
+  "seoTitle": "Rashguard z długim rękawem Gym Compression Dark Graphite | Gym Compression",
+  "seoDesc": "Rashguard z długim rękawem Gym Compression Dark Graphite. Termoaktywny, kompresyjny, z taśmą Slip-Stop. Rozmiary M do 3XL.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro:1185a9/910461f34058a6a04b94860097ee/KOSZULKA-TRENINGOWA-MESKA-DLUGI-REKAW-RASHGUARD-CZARNO-SZARA-NA-SILOWNIE",
+    "w": 1280,
+    "h": 1280,
+    "alt": "Rashguard z długim rękawem Gym Compression Dark Graphite, na białym tle",
+    "original": "https://a.allegroimg.com/original/1185a9/910461f34058a6a04b94860097ee/KOSZULKA-TRENINGOWA-MESKA-DLUGI-REKAW-RASHGUARD-CZARNO-SZARA-NA-SILOWNIE"
+   },
+   {
+    "base": "allegro:11cbc8/88d546e349cc9f871a47d77df9fa/KOSZULKA-TRENINGOWA-MESKA-DLUGI-REKAW-RASHGUARD-CZARNO-SZARA-NA-SILOWNIE-Stan-opakowania-oryginalne",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Rashguard z długim rękawem Gym Compression Dark Graphite, w sali treningowej",
+    "original": "https://a.allegroimg.com/original/11cbc8/88d546e349cc9f871a47d77df9fa/KOSZULKA-TRENINGOWA-MESKA-DLUGI-REKAW-RASHGUARD-CZARNO-SZARA-NA-SILOWNIE-Stan-opakowania-oryginalne"
+   },
+   {
+    "base": "allegro:110e31/61302c464ac58057cfc310ae885c/KOSZULKA-TRENINGOWA-MESKA-DLUGI-REKAW-RASHGUARD-CZARNO-SZARA-NA-SILOWNIE-Kod-producenta-Koszulka-treningowa-bieg-fitness-sport-rower",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Rashguard z długim rękawem Gym Compression Dark Graphite, na modelu",
+    "original": "https://a.allegroimg.com/original/110e31/61302c464ac58057cfc310ae885c/KOSZULKA-TRENINGOWA-MESKA-DLUGI-REKAW-RASHGUARD-CZARNO-SZARA-NA-SILOWNIE-Kod-producenta-Koszulka-treningowa-bieg-fitness-sport-rower"
+   },
+   {
+    "base": "allegro:119fcf/93a2ea6044d3a48c1643b49a0e37/KOSZULKA-TRENINGOWA-MESKA-DLUGI-REKAW-RASHGUARD-CZARNO-SZARA-NA-SILOWNIE-Marka-Gym-Compression",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Rashguard z długim rękawem Gym Compression Dark Graphite, na modelu",
+    "original": "https://a.allegroimg.com/original/119fcf/93a2ea6044d3a48c1643b49a0e37/KOSZULKA-TRENINGOWA-MESKA-DLUGI-REKAW-RASHGUARD-CZARNO-SZARA-NA-SILOWNIE-Marka-Gym-Compression"
+   },
+   {
+    "base": "allegro:11eb5b/669a8e094a21a3fd32b71e92d746/KOSZULKA-TRENINGOWA-MESKA-DLUGI-REKAW-RASHGUARD-CZARNO-SZARA-NA-SILOWNIE-Kolekcja-Dres-na-silownie-rower-do-biegania",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Rashguard z długim rękawem Gym Compression Dark Graphite, na modelu",
+    "original": "https://a.allegroimg.com/original/11eb5b/669a8e094a21a3fd32b71e92d746/KOSZULKA-TRENINGOWA-MESKA-DLUGI-REKAW-RASHGUARD-CZARNO-SZARA-NA-SILOWNIE-Kolekcja-Dres-na-silownie-rower-do-biegania"
+   },
+   {
+    "base": "allegro:118105/6290a65a48cb9c14833e1c3a1a54/KOSZULKA-TRENINGOWA-MESKA-DLUGI-REKAW-RASHGUARD-CZARNO-SZARA-NA-SILOWNIE-Rozmiar-XXL",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Rashguard z długim rękawem Gym Compression Dark Graphite, na modelu",
+    "original": "https://a.allegroimg.com/original/118105/6290a65a48cb9c14833e1c3a1a54/KOSZULKA-TRENINGOWA-MESKA-DLUGI-REKAW-RASHGUARD-CZARNO-SZARA-NA-SILOWNIE-Rozmiar-XXL"
+   }
+  ],
+  "allegroOffer": "19183646522"
+ },
+ {
+  "id": 9011,
+  "name": "Bluza Gym Compression Dark Graphite",
+  "slug": "bluza-gym-compression-dark-graphite",
+  "sku": "",
+  "price": 149.84,
+  "regularPrice": 149.84,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "bluzy",
+   "odziez-kompresyjna",
+   "odziez-meska"
+  ],
+  "sizes": [
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "short": "Rozpinana bluza z kapturem Dark Graphite: termoaktywny materiał i kompresyjny krój, który nie ogranicza ruchów.",
+  "descHtml": "<p>Bluza Dark Graphite łączy nowoczesny wygląd z funkcjonalnością. Rozpinana bluza z kapturem sprawdzi się na rozgrzewce, w drodze na trening i podczas biegania w chłodniejsze dni.</p>\n<ul>\n<li>Kaptur i zamek na całej długości</li>\n<li>Termoaktywny materiał odprowadzający wilgoć</li>\n<li>Kompresyjny krój</li>\n<li>Rozciągliwość 10–20%</li>\n<li>Polska marka Gym Compression</li>\n</ul>\n<p><strong>Funkcjonalność odzieży termoaktywnej</strong></p>\n<p>Materiał to mieszanka 92% poliestru i 8% spandexu, która daje rozciągliwość od 10 do 20%. Termoaktywna tkanina odprowadza wilgoć i szybko schnie, a kompresyjny krój wspiera mięśnie podczas wysiłku.</p>\n<p><strong>Do czego się sprawdzi</strong></p>\n<p>Bieganie, siłownia, sporty walki, crossfit, fitness, rower i trening na dworze.</p>\n",
+  "setItems": [],
+  "spec": [
+   "Skład: 92% poliester, 8% spandex",
+   "Rozciągliwość: 10–20%",
+   "Krój: dopasowany, kompresyjny",
+   "Technologia: termoaktywna, szybkoschnąca",
+   "Liczba elementów: 1 (bluza)",
+   "Kolor: czarno szary (Dark Graphite)"
+  ],
+  "faq": [
+   {
+    "q": "Czy bluza nadaje się na trening na dworze?",
+    "a": "Tak, kaptur i dopasowany krój chronią przed chłodem, a materiał odprowadza wilgoć."
+   },
+   {
+    "q": "Czy materiał jest elastyczny?",
+    "a": "Tak, rozciągliwość wynosi od 10 do 20%."
+   },
+   {
+    "q": "Jak dobrać rozmiar?",
+    "a": "Porównaj swój wzrost i wagę z tabelą rozmiarów albo skorzystaj z kalkulatora rozmiaru na stronie produktu."
+   }
+  ],
+  "seoTitle": "Bluza Gym Compression Dark Graphite | Gym Compression",
+  "seoDesc": "Rozpinana bluza z kapturem Gym Compression Dark Graphite. Termoaktywna, kompresyjna, rozmiary M do 3XL.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro:11161a/8b33e9d54e26aebfb8b91e75e086/BLUZA-NA-SILOWNIE-Z-KAPTUREM-ROZPINANA-CZARNA-DO-BIEGANIA-NA-SILOWNIE-ROWER",
+    "w": 1280,
+    "h": 1280,
+    "alt": "Bluza Gym Compression Dark Graphite, na białym tle",
+    "original": "https://a.allegroimg.com/original/11161a/8b33e9d54e26aebfb8b91e75e086/BLUZA-NA-SILOWNIE-Z-KAPTUREM-ROZPINANA-CZARNA-DO-BIEGANIA-NA-SILOWNIE-ROWER"
+   },
+   {
+    "base": "allegro:11191f/314360b24c82b2797d3408dc6918/BLUZA-NA-SILOWNIE-Z-KAPTUREM-ROZPINANA-CZARNA-DO-BIEGANIA-NA-SILOWNIE-ROWER-Stan-opakowania-oryginalne",
+    "w": 1024,
+    "h": 1536,
+    "alt": "Bluza Gym Compression Dark Graphite, w sali treningowej",
+    "original": "https://a.allegroimg.com/original/11191f/314360b24c82b2797d3408dc6918/BLUZA-NA-SILOWNIE-Z-KAPTUREM-ROZPINANA-CZARNA-DO-BIEGANIA-NA-SILOWNIE-ROWER-Stan-opakowania-oryginalne"
+   },
+   {
+    "base": "allegro:113842/e9052e4f47db8089fc0512b5bd86/BLUZA-NA-SILOWNIE-Z-KAPTUREM-ROZPINANA-CZARNA-DO-BIEGANIA-NA-SILOWNIE-ROWER-Kod-producenta-Bluza-treningowa-do-biegania-na-silownie",
+    "w": 2048,
+    "h": 2560,
+    "alt": "Bluza Gym Compression Dark Graphite, na modelu",
+    "original": "https://a.allegroimg.com/original/113842/e9052e4f47db8089fc0512b5bd86/BLUZA-NA-SILOWNIE-Z-KAPTUREM-ROZPINANA-CZARNA-DO-BIEGANIA-NA-SILOWNIE-ROWER-Kod-producenta-Bluza-treningowa-do-biegania-na-silownie"
+   },
+   {
+    "base": "allegro:112660/1ba9d83448cda6ec617fa74638bb/BLUZA-NA-SILOWNIE-Z-KAPTUREM-ROZPINANA-CZARNA-DO-BIEGANIA-NA-SILOWNIE-ROWER-Marka-Gym-Compression",
+    "w": 2048,
+    "h": 2560,
+    "alt": "Bluza Gym Compression Dark Graphite, na modelu",
+    "original": "https://a.allegroimg.com/original/112660/1ba9d83448cda6ec617fa74638bb/BLUZA-NA-SILOWNIE-Z-KAPTUREM-ROZPINANA-CZARNA-DO-BIEGANIA-NA-SILOWNIE-ROWER-Marka-Gym-Compression"
+   },
+   {
+    "base": "allegro:119ec6/e167bd1944f1935b360f1f29fdde/BLUZA-NA-SILOWNIE-Z-KAPTUREM-ROZPINANA-CZARNA-DO-BIEGANIA-NA-SILOWNIE-ROWER-Kolekcja-Dres-na-silownie-fitness-do-biegania",
+    "w": 2048,
+    "h": 2560,
+    "alt": "Bluza Gym Compression Dark Graphite, na modelu",
+    "original": "https://a.allegroimg.com/original/119ec6/e167bd1944f1935b360f1f29fdde/BLUZA-NA-SILOWNIE-Z-KAPTUREM-ROZPINANA-CZARNA-DO-BIEGANIA-NA-SILOWNIE-ROWER-Kolekcja-Dres-na-silownie-fitness-do-biegania"
+   },
+   {
+    "base": "allegro:114268/e1e67f564ba0a98ba53fea3e6847/BLUZA-NA-SILOWNIE-Z-KAPTUREM-ROZPINANA-CZARNA-DO-BIEGANIA-NA-SILOWNIE-ROWER-Rozmiar-3XL",
+    "w": 2048,
+    "h": 2560,
+    "alt": "Bluza Gym Compression Dark Graphite, na modelu",
+    "original": "https://a.allegroimg.com/original/114268/e1e67f564ba0a98ba53fea3e6847/BLUZA-NA-SILOWNIE-Z-KAPTUREM-ROZPINANA-CZARNA-DO-BIEGANIA-NA-SILOWNIE-ROWER-Rozmiar-3XL"
+   }
+  ],
+  "allegroOffer": "19181364197"
+ },
+ {
+  "id": 9012,
+  "name": "3w1 Gym Compression Dark Graphite",
+  "slug": "3w1-gym-compression-dark-graphite",
+  "sku": "",
+  "price": 214.99,
+  "regularPrice": 214.99,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-kompresyjna",
+   "odziez-meska",
+   "zestawy-kompresyjne-meskie-3w1",
+   "zestawy-kompresyjne-meskie"
+  ],
+  "sizes": [
+   "M"
+  ],
+  "short": "Zestaw 3w1 Dark Graphite: rashguard z długim rękawem, legginsy kompresyjne i spodenki. Termoaktywny materiał i kompresyjny krój.",
+  "descHtml": "<p>Zestaw Dark Graphite 3w1 to komplet do biegania, na siłownię i na rower. Rashguard z długim rękawem, legginsy i spodenki można nosić razem albo osobno.</p>\n<ul>\n<li>Trzy elementy w zestawie</li>\n<li>Kompresyjny krój wspierający mięśnie</li>\n<li>Oddychający, termoaktywny materiał</li>\n<li>Rozciągliwość 10–20%</li>\n<li>Polska marka Gym Compression</li>\n</ul>\n<p><strong>Funkcjonalność odzieży termoaktywnej</strong></p>\n<p>Materiał to mieszanka 92% poliestru i 8% spandexu, która daje rozciągliwość od 10 do 20%. Termoaktywna tkanina odprowadza wilgoć i szybko schnie, a kompresyjny krój wspiera mięśnie podczas wysiłku.</p>\n<p><strong>Do czego się sprawdzi</strong></p>\n<p>Trening na siłowni, bieganie, fitness, sporty walki, crossfit i rower.</p>\n",
+  "setItems": [
+   "rashguard z długim rękawem",
+   "legginsy kompresyjne",
+   "spodenki sportowe"
+  ],
+  "spec": [
+   "Skład: 92% poliester, 8% spandex",
+   "Rozciągliwość: 10–20%",
+   "Krój: dopasowany, kompresyjny",
+   "Technologia: termoaktywna, szybkoschnąca",
+   "Liczba elementów: 3 (rashguard, legginsy, spodenki)",
+   "Kolor: czarno szary (Dark Graphite)"
+  ],
+  "faq": [
+   {
+    "q": "Czy zestaw nadaje się na zimę i lato?",
+    "a": "Tak, elementy można łączyć w zależności od pogody i rodzaju treningu."
+   },
+   {
+    "q": "Czy materiał dobrze dopasowuje się do sylwetki?",
+    "a": "Tak, elastyczność 10–20% sprawia, że ubrania dobrze przylegają do ciała."
+   },
+   {
+    "q": "Czy materiał szybko wysycha po praniu?",
+    "a": "Tak, poliester ze spandexem schnie znacznie szybciej niż bawełna."
+   },
+   {
+    "q": "Jak dobrać rozmiar?",
+    "a": "Porównaj swój wzrost i wagę z tabelą rozmiarów albo skorzystaj z kalkulatora rozmiaru na stronie produktu."
+   }
+  ],
+  "seoTitle": "3w1 Gym Compression Dark Graphite | Gym Compression",
+  "seoDesc": "Zestaw kompresyjny 3w1 Gym Compression Dark Graphite: rashguard z długim rękawem, legginsy i spodenki.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro:11294c/ed5e0ee14297953010931270d770/KOMPLET-KOMPRESYJNY-MESKI-RASHGUARD-DLUGI-LEGGINSY-SZORTY-NA-SILOWNIE-BIEG",
+    "w": 1280,
+    "h": 1280,
+    "alt": "3w1 Gym Compression Dark Graphite, zestaw na białym tle",
+    "original": "https://a.allegroimg.com/original/11294c/ed5e0ee14297953010931270d770/KOMPLET-KOMPRESYJNY-MESKI-RASHGUARD-DLUGI-LEGGINSY-SZORTY-NA-SILOWNIE-BIEG"
+   },
+   {
+    "base": "allegro:11cbc8/88d546e349cc9f871a47d77df9fa/KOMPLET-KOMPRESYJNY-MESKI-RASHGUARD-DLUGI-LEGGINSY-SZORTY-NA-SILOWNIE-BIEG-Stan-opakowania-oryginalne",
+    "w": 1706,
+    "h": 2560,
+    "alt": "3w1 Gym Compression Dark Graphite, w sali treningowej",
+    "original": "https://a.allegroimg.com/original/11cbc8/88d546e349cc9f871a47d77df9fa/KOMPLET-KOMPRESYJNY-MESKI-RASHGUARD-DLUGI-LEGGINSY-SZORTY-NA-SILOWNIE-BIEG-Stan-opakowania-oryginalne"
+   },
+   {
+    "base": "allegro:116092/360583714abcba48ac010f7b71a3/KOMPLET-KOMPRESYJNY-MESKI-RASHGUARD-DLUGI-LEGGINSY-SZORTY-NA-SILOWNIE-BIEG-Kod-producenta-Odziez-treningowa-na-rower-fitness-silownie",
+    "w": 1706,
+    "h": 2560,
+    "alt": "3w1 Gym Compression Dark Graphite, element zestawu",
+    "original": "https://a.allegroimg.com/original/116092/360583714abcba48ac010f7b71a3/KOMPLET-KOMPRESYJNY-MESKI-RASHGUARD-DLUGI-LEGGINSY-SZORTY-NA-SILOWNIE-BIEG-Kod-producenta-Odziez-treningowa-na-rower-fitness-silownie"
+   },
+   {
+    "base": "allegro:11f884/74a669db4aa8bb5cf11ca7efd8da/KOMPLET-KOMPRESYJNY-MESKI-RASHGUARD-DLUGI-LEGGINSY-SZORTY-NA-SILOWNIE-BIEG-Marka-Gym-Compression",
+    "w": 1706,
+    "h": 2560,
+    "alt": "3w1 Gym Compression Dark Graphite, element zestawu",
+    "original": "https://a.allegroimg.com/original/11f884/74a669db4aa8bb5cf11ca7efd8da/KOMPLET-KOMPRESYJNY-MESKI-RASHGUARD-DLUGI-LEGGINSY-SZORTY-NA-SILOWNIE-BIEG-Marka-Gym-Compression"
+   },
+   {
+    "base": "allegro:11c5bb/ed92158f4cacb3cf2168e8a6cfa3/KOMPLET-KOMPRESYJNY-MESKI-RASHGUARD-DLUGI-LEGGINSY-SZORTY-NA-SILOWNIE-BIEG-Kolekcja-Dres-na-rower-do-biegania-fitness-sport",
+    "w": 1706,
+    "h": 2560,
+    "alt": "3w1 Gym Compression Dark Graphite, element zestawu",
+    "original": "https://a.allegroimg.com/original/11c5bb/ed92158f4cacb3cf2168e8a6cfa3/KOMPLET-KOMPRESYJNY-MESKI-RASHGUARD-DLUGI-LEGGINSY-SZORTY-NA-SILOWNIE-BIEG-Kolekcja-Dres-na-rower-do-biegania-fitness-sport"
+   },
+   {
+    "base": "allegro:110e31/61302c464ac58057cfc310ae885c/KOMPLET-KOMPRESYJNY-MESKI-RASHGUARD-DLUGI-LEGGINSY-SZORTY-NA-SILOWNIE-BIEG-Rozmiar-M",
+    "w": 1706,
+    "h": 2560,
+    "alt": "3w1 Gym Compression Dark Graphite, element zestawu",
+    "original": "https://a.allegroimg.com/original/110e31/61302c464ac58057cfc310ae885c/KOMPLET-KOMPRESYJNY-MESKI-RASHGUARD-DLUGI-LEGGINSY-SZORTY-NA-SILOWNIE-BIEG-Rozmiar-M"
+   }
+  ],
+  "allegroOffer": "19184093729"
+ },
+ {
+  "id": 9013,
+  "name": "3w1 Gym Compression Olive Black",
+  "slug": "3w1-gym-compression-olive-black",
+  "sku": "",
+  "price": 214.99,
+  "regularPrice": 214.99,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-kompresyjna",
+   "odziez-meska",
+   "zestawy-kompresyjne-meskie-3w1",
+   "zestawy-kompresyjne-meskie"
+  ],
+  "sizes": [
+   "M",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "short": "Zestaw 3w1 Olive Black: czarno oliwkowy rashguard z długim rękawem, legginsy kompresyjne i spodenki.",
+  "descHtml": "<p>Zestaw Olive Black 3w1 to komplet w czarno oliwkowej kolorystyce. Rashguard z długim rękawem, legginsy i spodenki można nosić razem albo osobno.</p>\n<ul>\n<li>Trzy elementy w zestawie</li>\n<li>Kompresyjny krój wspierający mięśnie</li>\n<li>Oddychający, termoaktywny materiał</li>\n<li>Rozciągliwość 10–20%</li>\n<li>Polska marka Gym Compression</li>\n</ul>\n<p><strong>Funkcjonalność odzieży termoaktywnej</strong></p>\n<p>Materiał to mieszanka 92% poliestru i 8% spandexu, która daje rozciągliwość od 10 do 20%. Termoaktywna tkanina odprowadza wilgoć i szybko schnie, a kompresyjny krój wspiera mięśnie podczas wysiłku.</p>\n<p><strong>Do czego się sprawdzi</strong></p>\n<p>Trening na siłowni, bieganie, fitness, sporty walki, crossfit i rower.</p>\n",
+  "setItems": [
+   "rashguard z długim rękawem",
+   "legginsy kompresyjne",
+   "spodenki sportowe"
+  ],
+  "spec": [
+   "Skład: 92% poliester, 8% spandex",
+   "Rozciągliwość: 10–20%",
+   "Krój: dopasowany, kompresyjny",
+   "Technologia: termoaktywna, szybkoschnąca",
+   "Liczba elementów: 3 (rashguard, legginsy, spodenki)",
+   "Kolor: czarno oliwkowy (Olive Black)"
+  ],
+  "faq": [
+   {
+    "q": "Czy zestaw nadaje się na zimę i lato?",
+    "a": "Tak, elementy można łączyć w zależności od pogody i rodzaju treningu."
+   },
+   {
+    "q": "Czy materiał dobrze dopasowuje się do sylwetki?",
+    "a": "Tak, elastyczność 10–20% sprawia, że ubrania dobrze przylegają do ciała."
+   },
+   {
+    "q": "Czy materiał szybko wysycha po praniu?",
+    "a": "Tak, poliester ze spandexem schnie znacznie szybciej niż bawełna."
+   },
+   {
+    "q": "Jak dobrać rozmiar?",
+    "a": "Porównaj swój wzrost i wagę z tabelą rozmiarów albo skorzystaj z kalkulatora rozmiaru na stronie produktu."
+   }
+  ],
+  "seoTitle": "3w1 Gym Compression Olive Black | Gym Compression",
+  "seoDesc": "Zestaw kompresyjny 3w1 Gym Compression Olive Black: rashguard z długim rękawem, legginsy i spodenki.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro:11bf4f/bf5183864485b326e729e39d5953/KOMPLET-FITNESS-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-ROWER-SPORTOWY",
+    "w": 1280,
+    "h": 1280,
+    "alt": "3w1 Gym Compression Olive Black, zestaw na białym tle",
+    "original": "https://a.allegroimg.com/original/11bf4f/bf5183864485b326e729e39d5953/KOMPLET-FITNESS-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-ROWER-SPORTOWY"
+   },
+   {
+    "base": "allegro:11ed13/e264a07c48b9a5aab33b6c9908ad/KOMPLET-FITNESS-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-ROWER-SPORTOWY-Stan-opakowania-oryginalne",
+    "w": 960,
+    "h": 1200,
+    "alt": "3w1 Gym Compression Olive Black, w sali treningowej",
+    "original": "https://a.allegroimg.com/original/11ed13/e264a07c48b9a5aab33b6c9908ad/KOMPLET-FITNESS-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-ROWER-SPORTOWY-Stan-opakowania-oryginalne"
+   },
+   {
+    "base": "allegro:11dc42/ba03f33a404f90478e6c696f8392/KOMPLET-FITNESS-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-ROWER-SPORTOWY-Kod-producenta-MMA-fitness-trening-kompresyjny-do-biegania",
+    "w": 960,
+    "h": 1200,
+    "alt": "3w1 Gym Compression Olive Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/11dc42/ba03f33a404f90478e6c696f8392/KOMPLET-FITNESS-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-ROWER-SPORTOWY-Kod-producenta-MMA-fitness-trening-kompresyjny-do-biegania"
+   },
+   {
+    "base": "allegro:112936/aa304d0f4dd093772ff046f858ce/KOMPLET-FITNESS-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-ROWER-SPORTOWY-Marka-Gym-Compression",
+    "w": 960,
+    "h": 1200,
+    "alt": "3w1 Gym Compression Olive Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/112936/aa304d0f4dd093772ff046f858ce/KOMPLET-FITNESS-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-ROWER-SPORTOWY-Marka-Gym-Compression"
+   },
+   {
+    "base": "allegro:110d94/512245804bb3855018654db8fb35/KOMPLET-FITNESS-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-ROWER-SPORTOWY-Kolekcja-Komplet-do-cwiczen-czarno-oliwkowy-sport",
+    "w": 1706,
+    "h": 2560,
+    "alt": "3w1 Gym Compression Olive Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/110d94/512245804bb3855018654db8fb35/KOMPLET-FITNESS-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-ROWER-SPORTOWY-Kolekcja-Komplet-do-cwiczen-czarno-oliwkowy-sport"
+   },
+   {
+    "base": "allegro:1129e0/4e431fd9431dbfbbdee4af11cab8/KOMPLET-FITNESS-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-ROWER-SPORTOWY-Rozmiar-3XL",
+    "w": 1706,
+    "h": 2560,
+    "alt": "3w1 Gym Compression Olive Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/1129e0/4e431fd9431dbfbbdee4af11cab8/KOMPLET-FITNESS-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-ROWER-SPORTOWY-Rozmiar-3XL"
+   }
+  ],
+  "allegroOffer": "19152934895"
+ },
+ {
+  "id": 9014,
+  "name": "2w1 Gym Compression Olive Black",
+  "slug": "2w1-gym-compression-olive-black",
+  "sku": "",
+  "price": 208.94,
+  "regularPrice": 208.94,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-kompresyjna",
+   "odziez-meska",
+   "zestawy-kompresyjne-meskie-2w1",
+   "zestawy-kompresyjne-meskie"
+  ],
+  "sizes": [
+   "M",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "short": "Zestaw 2w1 Olive Black: czarno oliwkowa koszulka z krótkim rękawem i spodenki z legginsami.",
+  "descHtml": "<p>Zestaw Olive Black 2w1 to lekki komplet na cieplejsze dni: czarno oliwkowa koszulka kompresyjna z krótkim rękawem i spodenki z wbudowanymi legginsami.</p>\n<ul>\n<li>Dwa elementy w zestawie</li>\n<li>Kompresyjny krój wspierający mięśnie</li>\n<li>Oddychający, termoaktywny materiał</li>\n<li>Rozciągliwość 10–20%</li>\n<li>Polska marka Gym Compression</li>\n</ul>\n<p><strong>Funkcjonalność odzieży termoaktywnej</strong></p>\n<p>Materiał to mieszanka 92% poliestru i 8% spandexu, która daje rozciągliwość od 10 do 20%. Termoaktywna tkanina odprowadza wilgoć i szybko schnie, a kompresyjny krój wspiera mięśnie podczas wysiłku.</p>\n<p><strong>Do czego się sprawdzi</strong></p>\n<p>Bieganie, siłownia, fitness, sporty walki, crossfit i rower.</p>\n",
+  "setItems": [
+   "koszulka kompresyjna z krótkim rękawem",
+   "spodenki z legginsami"
+  ],
+  "spec": [
+   "Skład: 92% poliester, 8% spandex",
+   "Rozciągliwość: 10–20%",
+   "Krój: dopasowany, kompresyjny",
+   "Technologia: termoaktywna, szybkoschnąca",
+   "Liczba elementów: 2 (koszulka, spodenki z legginsami)",
+   "Kolor: czarno oliwkowy (Olive Black)"
+  ],
+  "faq": [
+   {
+    "q": "Czy zestaw nadaje się na zimę i lato?",
+    "a": "Tak, elementy można łączyć w zależności od pogody i rodzaju treningu."
+   },
+   {
+    "q": "Czy materiał dobrze dopasowuje się do sylwetki?",
+    "a": "Tak, elastyczność 10–20% sprawia, że ubrania dobrze przylegają do ciała."
+   },
+   {
+    "q": "Czy materiał szybko wysycha po praniu?",
+    "a": "Tak, poliester ze spandexem schnie znacznie szybciej niż bawełna."
+   },
+   {
+    "q": "Jak dobrać rozmiar?",
+    "a": "Porównaj swój wzrost i wagę z tabelą rozmiarów albo skorzystaj z kalkulatora rozmiaru na stronie produktu."
+   }
+  ],
+  "seoTitle": "2w1 Gym Compression Olive Black | Gym Compression",
+  "seoDesc": "Zestaw kompresyjny 2w1 Gym Compression Olive Black: koszulka z krótkim rękawem i spodenki z legginsami.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro:114aa5/df80d198471c99a7a1f8d4e36fbf/ZESTAW-MESKI-DO-BIEGANIA-KOSZULKA-I-SPODENKI-KOMPLET-CZARNO-OLIWKOWY-SPORT",
+    "w": 1280,
+    "h": 1280,
+    "alt": "2w1 Gym Compression Olive Black, zestaw na białym tle",
+    "original": "https://a.allegroimg.com/original/114aa5/df80d198471c99a7a1f8d4e36fbf/ZESTAW-MESKI-DO-BIEGANIA-KOSZULKA-I-SPODENKI-KOMPLET-CZARNO-OLIWKOWY-SPORT"
+   },
+   {
+    "base": "allegro:11626c/1d430dd04c46be0825aa3a5e5fb9/ZESTAW-MESKI-DO-BIEGANIA-KOSZULKA-I-SPODENKI-KOMPLET-CZARNO-OLIWKOWY-SPORT-Stan-opakowania-oryginalne",
+    "w": 1152,
+    "h": 1440,
+    "alt": "2w1 Gym Compression Olive Black, w sali treningowej",
+    "original": "https://a.allegroimg.com/original/11626c/1d430dd04c46be0825aa3a5e5fb9/ZESTAW-MESKI-DO-BIEGANIA-KOSZULKA-I-SPODENKI-KOMPLET-CZARNO-OLIWKOWY-SPORT-Stan-opakowania-oryginalne"
+   },
+   {
+    "base": "allegro:115091/4a0f766a4d2e9bff2d1559f064df/ZESTAW-MESKI-DO-BIEGANIA-KOSZULKA-I-SPODENKI-KOMPLET-CZARNO-OLIWKOWY-SPORT-Kod-producenta-Dres-fitness-trening-kompresyjny-do-biegania",
+    "w": 960,
+    "h": 1440,
+    "alt": "2w1 Gym Compression Olive Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/115091/4a0f766a4d2e9bff2d1559f064df/ZESTAW-MESKI-DO-BIEGANIA-KOSZULKA-I-SPODENKI-KOMPLET-CZARNO-OLIWKOWY-SPORT-Kod-producenta-Dres-fitness-trening-kompresyjny-do-biegania"
+   },
+   {
+    "base": "allegro:113605/e218bf924020bfcbd78fdcbbfc48/ZESTAW-MESKI-DO-BIEGANIA-KOSZULKA-I-SPODENKI-KOMPLET-CZARNO-OLIWKOWY-SPORT-Marka-Gym-Compression",
+    "w": 1706,
+    "h": 2560,
+    "alt": "2w1 Gym Compression Olive Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/113605/e218bf924020bfcbd78fdcbbfc48/ZESTAW-MESKI-DO-BIEGANIA-KOSZULKA-I-SPODENKI-KOMPLET-CZARNO-OLIWKOWY-SPORT-Marka-Gym-Compression"
+   },
+   {
+    "base": "allegro:110c1f/ecdddb8c411bbc3bbd0749be0131/ZESTAW-MESKI-DO-BIEGANIA-KOSZULKA-I-SPODENKI-KOMPLET-CZARNO-OLIWKOWY-SPORT-Kolekcja-Komplet-do-cwiczen-biegania-na-rower",
+    "w": 1706,
+    "h": 2560,
+    "alt": "2w1 Gym Compression Olive Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/110c1f/ecdddb8c411bbc3bbd0749be0131/ZESTAW-MESKI-DO-BIEGANIA-KOSZULKA-I-SPODENKI-KOMPLET-CZARNO-OLIWKOWY-SPORT-Kolekcja-Komplet-do-cwiczen-biegania-na-rower"
+   },
+   {
+    "base": "allegro:11d999/4ed77897416ba2cbca04ed180aa2/ZESTAW-MESKI-DO-BIEGANIA-KOSZULKA-I-SPODENKI-KOMPLET-CZARNO-OLIWKOWY-SPORT-Rozmiar-3XL",
+    "w": 1706,
+    "h": 2560,
+    "alt": "2w1 Gym Compression Olive Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/11d999/4ed77897416ba2cbca04ed180aa2/ZESTAW-MESKI-DO-BIEGANIA-KOSZULKA-I-SPODENKI-KOMPLET-CZARNO-OLIWKOWY-SPORT-Rozmiar-3XL"
+   }
+  ],
+  "allegroOffer": "19157336438"
+ },
+ {
+  "id": 9015,
+  "name": "4w1 Gym Compression Olive Black",
+  "slug": "4w1-gym-compression-olive-black",
+  "sku": "",
+  "price": 319.99,
+  "regularPrice": 319.99,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-kompresyjna",
+   "odziez-meska",
+   "zestawy-kompresyjne-meskie-4w1",
+   "zestawy-kompresyjne-meskie"
+  ],
+  "sizes": [
+   "M",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "short": "Zestaw 4w1 Olive Black: czarno oliwkowa bluza z kapturem, koszulka z krótkim rękawem, legginsy kompresyjne i spodenki.",
+  "descHtml": "<p>Zestaw Olive Black 4w1 to komplet na cały rok w czarno oliwkowej kolorystyce. Bluza z kapturem, koszulka, legginsy i spodenki pozwalają ubrać się na trening w hali i na dworze.</p>\n<ul>\n<li>Cztery elementy w zestawie</li>\n<li>Kompresyjny krój wspierający mięśnie</li>\n<li>Oddychający, termoaktywny materiał</li>\n<li>Rozciągliwość 10–20%</li>\n<li>Polska marka Gym Compression</li>\n</ul>\n<p><strong>Funkcjonalność odzieży termoaktywnej</strong></p>\n<p>Materiał to mieszanka 92% poliestru i 8% spandexu, która daje rozciągliwość od 10 do 20%. Termoaktywna tkanina odprowadza wilgoć i szybko schnie, a kompresyjny krój wspiera mięśnie podczas wysiłku.</p>\n<p><strong>Do czego się sprawdzi</strong></p>\n<p>Trening na siłowni, bieganie, fitness, sporty walki, crossfit i rower.</p>\n",
+  "setItems": [
+   "bluza sportowa z kapturem",
+   "koszulka kompresyjna z krótkim rękawem",
+   "legginsy kompresyjne",
+   "spodenki sportowe"
+  ],
+  "spec": [
+   "Skład: 92% poliester, 8% spandex",
+   "Rozciągliwość: 10–20%",
+   "Krój: dopasowany, kompresyjny",
+   "Technologia: termoaktywna, szybkoschnąca",
+   "Liczba elementów: 4 (bluza, koszulka, legginsy, spodenki)",
+   "Kolor: czarno oliwkowy (Olive Black)"
+  ],
+  "faq": [
+   {
+    "q": "Czy zestaw nadaje się na zimę i lato?",
+    "a": "Tak, elementy można łączyć w zależności od pogody i rodzaju treningu."
+   },
+   {
+    "q": "Czy materiał dobrze dopasowuje się do sylwetki?",
+    "a": "Tak, elastyczność 10–20% sprawia, że ubrania dobrze przylegają do ciała."
+   },
+   {
+    "q": "Czy materiał szybko wysycha po praniu?",
+    "a": "Tak, poliester ze spandexem schnie znacznie szybciej niż bawełna."
+   },
+   {
+    "q": "Jak dobrać rozmiar?",
+    "a": "Porównaj swój wzrost i wagę z tabelą rozmiarów albo skorzystaj z kalkulatora rozmiaru na stronie produktu."
+   }
+  ],
+  "seoTitle": "4w1 Gym Compression Olive Black | Gym Compression",
+  "seoDesc": "Zestaw kompresyjny 4w1 Gym Compression Olive Black: bluza z kapturem, koszulka, legginsy i spodenki.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro:112cd2/b4d61bff454f88c2679a38b59516/KOMPLET-SPORTOWY-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-DO-BIEGANIA",
+    "w": 1280,
+    "h": 1280,
+    "alt": "4w1 Gym Compression Olive Black, zestaw na białym tle",
+    "original": "https://a.allegroimg.com/original/112cd2/b4d61bff454f88c2679a38b59516/KOMPLET-SPORTOWY-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-DO-BIEGANIA"
+   },
+   {
+    "base": "allegro:11f788/af735d9d467fb93f22c20988b479/KOMPLET-SPORTOWY-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-DO-BIEGANIA-Stan-opakowania-oryginalne",
+    "w": 960,
+    "h": 1200,
+    "alt": "4w1 Gym Compression Olive Black, w sali treningowej",
+    "original": "https://a.allegroimg.com/original/11f788/af735d9d467fb93f22c20988b479/KOMPLET-SPORTOWY-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-DO-BIEGANIA-Stan-opakowania-oryginalne"
+   },
+   {
+    "base": "allegro:111925/aa2ef7f44b0db7967bc39185dad8/KOMPLET-SPORTOWY-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-DO-BIEGANIA-Kod-producenta-Zestaw-na-crosfit-rower-fitness-do-biegania",
+    "w": 960,
+    "h": 1200,
+    "alt": "4w1 Gym Compression Olive Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/111925/aa2ef7f44b0db7967bc39185dad8/KOMPLET-SPORTOWY-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-DO-BIEGANIA-Kod-producenta-Zestaw-na-crosfit-rower-fitness-do-biegania"
+   },
+   {
+    "base": "allegro:11dc42/ba03f33a404f90478e6c696f8392/KOMPLET-SPORTOWY-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-DO-BIEGANIA-Marka-Gym-Compression",
+    "w": 960,
+    "h": 1200,
+    "alt": "4w1 Gym Compression Olive Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/11dc42/ba03f33a404f90478e6c696f8392/KOMPLET-SPORTOWY-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-DO-BIEGANIA-Marka-Gym-Compression"
+   },
+   {
+    "base": "allegro:112936/aa304d0f4dd093772ff046f858ce/KOMPLET-SPORTOWY-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-DO-BIEGANIA-Kolekcja-Rashguard-na-Silownie-do-Cwiczen-Meski",
+    "w": 960,
+    "h": 1200,
+    "alt": "4w1 Gym Compression Olive Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/112936/aa304d0f4dd093772ff046f858ce/KOMPLET-SPORTOWY-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-DO-BIEGANIA-Kolekcja-Rashguard-na-Silownie-do-Cwiczen-Meski"
+   },
+   {
+    "base": "allegro:1143b5/691ee39e4963ae7109641b59f8ae/KOMPLET-SPORTOWY-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-DO-BIEGANIA-Rozmiar-3XL",
+    "w": 1706,
+    "h": 2560,
+    "alt": "4w1 Gym Compression Olive Black, element zestawu",
+    "original": "https://a.allegroimg.com/original/1143b5/691ee39e4963ae7109641b59f8ae/KOMPLET-SPORTOWY-MESKI-CZARNO-OLIWKOWY-NA-SILOWNIE-FITNESS-DO-BIEGANIA-Rozmiar-3XL"
+   }
+  ],
+  "allegroOffer": "19153539665"
+ },
+ {
+  "id": 9016,
+  "name": "Spodenki rowerowe Gym Compression",
+  "slug": "spodenki-rowerowe-gym-compression",
+  "sku": "",
+  "price": 149.99,
+  "regularPrice": 149.99,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-kompresyjna",
+   "odziez-meska",
+   "spodenki"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "short": "Męskie spodenki z wbudowanymi krótkimi legginsami kompresyjnymi. Elastyczne, oddychające i szybkoschnące, na rower, bieganie i siłownię.",
+  "descHtml": "<p>Spodenki rowerowe Gym Compression to szorty z wbudowanymi krótkimi legginsami kompresyjnymi. Legginsy dopasowują się do nóg, a luźniejsze spodenki na wierzchu dają swobodę ruchów na rowerze i podczas biegania.</p>\n<ul>\n<li>Szorty z wbudowanymi krótkimi legginsami kompresyjnymi</li>\n<li>Elastyczny materiał dający swobodę ruchów</li>\n<li>Oddychająca, termoaktywna tkanina</li>\n<li>Szybkoschnący materiał</li>\n<li>Polska marka Gym Compression</li>\n</ul>\n<p><strong>Funkcjonalność odzieży termoaktywnej</strong></p>\n<p>Materiał to mieszanka 92% poliestru i 8% spandexu, która daje rozciągliwość od 10 do 20%. Termoaktywna tkanina odprowadza wilgoć i szybko schnie, a kompresyjny krój wspiera mięśnie podczas wysiłku.</p>\n<p><strong>Do czego się sprawdzi</strong></p>\n<p>Jazda na rowerze, bieganie, siłownia, fitness i sporty walki.</p>\n",
+  "setItems": [],
+  "spec": [
+   "Skład: 92% poliester, 8% spandex",
+   "Krój: dopasowany, kompresyjny",
+   "Technologia: termoaktywna, szybkoschnąca",
+   "Zawartość: spodenki z wbudowanymi legginsami",
+   "Kolor: czarny"
+  ],
+  "faq": [
+   {
+    "q": "Czy legginsy są wszyte na stałe?",
+    "a": "Tak, legginsy są wbudowane w spodenki."
+   },
+   {
+    "q": "Czy materiał szybko schnie?",
+    "a": "Tak, tkanina jest szybkoschnąca i termoaktywna."
+   },
+   {
+    "q": "Jak dobrać rozmiar?",
+    "a": "Porównaj swój wzrost i wagę z tabelą rozmiarów albo skorzystaj z kalkulatora rozmiaru na stronie produktu."
+   }
+  ],
+  "seoTitle": "Spodenki rowerowe Gym Compression | Gym Compression",
+  "seoDesc": "Męskie spodenki rowerowe Gym Compression z wbudowanymi legginsami kompresyjnymi. Rozmiary S do 3XL.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro:118661/319360304ad9961a440c8868d05f/SZORTY-MESKIE-SPORTOWE-Z-KROTKIMI-LEGGINSAMI-DO-CWICZEN-NA-ROWER",
+    "w": 1280,
+    "h": 1280,
+    "alt": "Spodenki rowerowe Gym Compression, na białym tle",
+    "original": "https://a.allegroimg.com/original/118661/319360304ad9961a440c8868d05f/SZORTY-MESKIE-SPORTOWE-Z-KROTKIMI-LEGGINSAMI-DO-CWICZEN-NA-ROWER"
+   },
+   {
+    "base": "allegro:11701a/91208868491186f47d407fd78e12/SZORTY-MESKIE-SPORTOWE-Z-KROTKIMI-LEGGINSAMI-DO-CWICZEN-NA-ROWER-Stan-opakowania-oryginalne",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki rowerowe Gym Compression, w sali treningowej",
+    "original": "https://a.allegroimg.com/original/11701a/91208868491186f47d407fd78e12/SZORTY-MESKIE-SPORTOWE-Z-KROTKIMI-LEGGINSAMI-DO-CWICZEN-NA-ROWER-Stan-opakowania-oryginalne"
+   },
+   {
+    "base": "allegro:110517/7e15caa341c7999f169673431204/SZORTY-MESKIE-SPORTOWE-Z-KROTKIMI-LEGGINSAMI-DO-CWICZEN-NA-ROWER-Kod-producenta-Spodenki-treningowe-na-rower-do-biegania",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki rowerowe Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/110517/7e15caa341c7999f169673431204/SZORTY-MESKIE-SPORTOWE-Z-KROTKIMI-LEGGINSAMI-DO-CWICZEN-NA-ROWER-Kod-producenta-Spodenki-treningowe-na-rower-do-biegania"
+   },
+   {
+    "base": "allegro:11e9cb/fab97726435c882247461910756c/SZORTY-MESKIE-SPORTOWE-Z-KROTKIMI-LEGGINSAMI-DO-CWICZEN-NA-ROWER-Marka-Gym-Compression",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki rowerowe Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/11e9cb/fab97726435c882247461910756c/SZORTY-MESKIE-SPORTOWE-Z-KROTKIMI-LEGGINSAMI-DO-CWICZEN-NA-ROWER-Marka-Gym-Compression"
+   },
+   {
+    "base": "allegro:111321/071147b74a1a8ea75abeb071f185/SZORTY-MESKIE-SPORTOWE-Z-KROTKIMI-LEGGINSAMI-DO-CWICZEN-NA-ROWER-Model-Spodenki-treningowe-na-rower-do-biegania-sport",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki rowerowe Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/111321/071147b74a1a8ea75abeb071f185/SZORTY-MESKIE-SPORTOWE-Z-KROTKIMI-LEGGINSAMI-DO-CWICZEN-NA-ROWER-Model-Spodenki-treningowe-na-rower-do-biegania-sport"
+   },
+   {
+    "base": "allegro:112547/20e108644e08bf85f944a2b593e0/SZORTY-MESKIE-SPORTOWE-Z-KROTKIMI-LEGGINSAMI-DO-CWICZEN-NA-ROWER-Rozmiar-XXL",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki rowerowe Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/112547/20e108644e08bf85f944a2b593e0/SZORTY-MESKIE-SPORTOWE-Z-KROTKIMI-LEGGINSAMI-DO-CWICZEN-NA-ROWER-Rozmiar-XXL"
+   }
+  ],
+  "allegroOffer": "19084760431"
+ },
+ {
+  "id": 9017,
+  "name": "Spodenki z wzorzystymi legginsami Gym Compression",
+  "slug": "spodenki-z-wzorzystymi-legginsami-gym-compression",
+  "sku": "",
+  "price": 149.99,
+  "regularPrice": 149.99,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-kompresyjna",
+   "odziez-meska",
+   "spodenki"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "short": "Czarne spodenki z wbudowanymi legginsami kompresyjnymi w szary wzór. Termoaktywne, elastyczne i szybkoschnące.",
+  "descHtml": "<p>Spodenki Gym Compression z wbudowanymi legginsami we wzór łączą luźne szorty na wierzchu z dopasowanymi legginsami kompresyjnymi pod spodem.</p>\n<ul>\n<li>Szorty z wbudowanymi legginsami kompresyjnymi we wzór</li>\n<li>Rozciągliwość 10–20%</li>\n<li>Oddychająca, termoaktywna tkanina</li>\n<li>Szybkoschnący materiał</li>\n<li>Polska marka Gym Compression</li>\n</ul>\n<p><strong>Funkcjonalność odzieży termoaktywnej</strong></p>\n<p>Materiał to mieszanka 92% poliestru i 8% spandexu, która daje rozciągliwość od 10 do 20%. Termoaktywna tkanina odprowadza wilgoć i szybko schnie, a kompresyjny krój wspiera mięśnie podczas wysiłku.</p>\n<p><strong>Do czego się sprawdzi</strong></p>\n<p>Siłownia, bieganie, fitness, crossfit i sporty walki.</p>\n",
+  "setItems": [],
+  "spec": [
+   "Skład: 92% poliester, 8% spandex",
+   "Rozciągliwość: 10–20%",
+   "Krój: dopasowany, kompresyjny",
+   "Technologia: termoaktywna, szybkoschnąca",
+   "Zawartość: szorty z legginsami",
+   "Kolor: czarny, legginsy we wzór"
+  ],
+  "faq": [
+   {
+    "q": "Czy legginsy są wszyte na stałe?",
+    "a": "Tak, legginsy są wbudowane w spodenki."
+   },
+   {
+    "q": "Czy materiał szybko schnie?",
+    "a": "Tak, tkanina jest szybkoschnąca i termoaktywna."
+   },
+   {
+    "q": "Jak dobrać rozmiar?",
+    "a": "Porównaj swój wzrost i wagę z tabelą rozmiarów albo skorzystaj z kalkulatora rozmiaru na stronie produktu."
+   }
+  ],
+  "seoTitle": "Spodenki z wzorzystymi legginsami Gym Compression | Gym Compression",
+  "seoDesc": "Męskie spodenki Gym Compression z wbudowanymi legginsami we wzór. Termoaktywne, rozmiary S do 3XL.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro:11b524/630a1b0f4c7a97f30c0eb82ae458/SPODENKI-MESKIE-KOMPRESYJNE-TRENINGOWE-NA-SILOWNIE-DO-BIEGANIA-Z-LEGGINSAMI",
+    "w": 1280,
+    "h": 1280,
+    "alt": "Spodenki z wzorzystymi legginsami Gym Compression, na białym tle",
+    "original": "https://a.allegroimg.com/original/11b524/630a1b0f4c7a97f30c0eb82ae458/SPODENKI-MESKIE-KOMPRESYJNE-TRENINGOWE-NA-SILOWNIE-DO-BIEGANIA-Z-LEGGINSAMI"
+   },
+   {
+    "base": "allegro:11112c/865c9669450c9e4221faf3b5ecac/SPODENKI-MESKIE-KOMPRESYJNE-TRENINGOWE-NA-SILOWNIE-DO-BIEGANIA-Z-LEGGINSAMI-Stan-opakowania-oryginalne",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki z wzorzystymi legginsami Gym Compression, w sali treningowej",
+    "original": "https://a.allegroimg.com/original/11112c/865c9669450c9e4221faf3b5ecac/SPODENKI-MESKIE-KOMPRESYJNE-TRENINGOWE-NA-SILOWNIE-DO-BIEGANIA-Z-LEGGINSAMI-Stan-opakowania-oryginalne"
+   },
+   {
+    "base": "allegro:11ce9f/8c36e09b4ed78ff86290e0d20900/SPODENKI-MESKIE-KOMPRESYJNE-TRENINGOWE-NA-SILOWNIE-DO-BIEGANIA-Z-LEGGINSAMI-Kod-producenta-Spodenki-sport-fitness-silownia-sportowy-styl",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki z wzorzystymi legginsami Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/11ce9f/8c36e09b4ed78ff86290e0d20900/SPODENKI-MESKIE-KOMPRESYJNE-TRENINGOWE-NA-SILOWNIE-DO-BIEGANIA-Z-LEGGINSAMI-Kod-producenta-Spodenki-sport-fitness-silownia-sportowy-styl"
+   },
+   {
+    "base": "allegro:117ff1/ddd15bf641838f11085cf3565d80/SPODENKI-MESKIE-KOMPRESYJNE-TRENINGOWE-NA-SILOWNIE-DO-BIEGANIA-Z-LEGGINSAMI-Marka-Gym-Compression",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki z wzorzystymi legginsami Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/117ff1/ddd15bf641838f11085cf3565d80/SPODENKI-MESKIE-KOMPRESYJNE-TRENINGOWE-NA-SILOWNIE-DO-BIEGANIA-Z-LEGGINSAMI-Marka-Gym-Compression"
+   },
+   {
+    "base": "allegro:11255f/264e0c5b4cb8b8f5b030ae8de7ff/SPODENKI-MESKIE-KOMPRESYJNE-TRENINGOWE-NA-SILOWNIE-DO-BIEGANIA-Z-LEGGINSAMI-Kolekcja-Spodenki-treningowe-termiczne-fitness",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki z wzorzystymi legginsami Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/11255f/264e0c5b4cb8b8f5b030ae8de7ff/SPODENKI-MESKIE-KOMPRESYJNE-TRENINGOWE-NA-SILOWNIE-DO-BIEGANIA-Z-LEGGINSAMI-Kolekcja-Spodenki-treningowe-termiczne-fitness"
+   },
+   {
+    "base": "allegro:117c10/ec5d432045fbbddd1da390d32059/SPODENKI-MESKIE-KOMPRESYJNE-TRENINGOWE-NA-SILOWNIE-DO-BIEGANIA-Z-LEGGINSAMI-Rozmiar-M",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki z wzorzystymi legginsami Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/117c10/ec5d432045fbbddd1da390d32059/SPODENKI-MESKIE-KOMPRESYJNE-TRENINGOWE-NA-SILOWNIE-DO-BIEGANIA-Z-LEGGINSAMI-Rozmiar-M"
+   }
+  ],
+  "allegroOffer": "19054882621"
+ },
+ {
+  "id": 9018,
+  "name": "Spodenki siatkowe z legginsami Gym Compression",
+  "slug": "spodenki-siatkowe-z-legginsami-gym-compression",
+  "sku": "",
+  "price": 149.99,
+  "regularPrice": 149.99,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-kompresyjna",
+   "odziez-meska",
+   "spodenki"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "short": "Czarne spodenki z wbudowanymi legginsami kompresyjnymi i kieszonką na telefon. Termoaktywne, elastyczne i szybkoschnące.",
+  "descHtml": "<p>Spodenki siatkowe Gym Compression to szorty z wbudowanymi czarnymi legginsami kompresyjnymi. W legginsach jest kieszonka, w której zmieścisz telefon podczas biegania.</p>\n<ul>\n<li>Szorty z wbudowanymi legginsami kompresyjnymi</li>\n<li>Kieszonka na telefon w legginsach</li>\n<li>Rozciągliwość 10–20%</li>\n<li>Oddychająca, termoaktywna tkanina</li>\n<li>Polska marka Gym Compression</li>\n</ul>\n<p><strong>Funkcjonalność odzieży termoaktywnej</strong></p>\n<p>Materiał to mieszanka 92% poliestru i 8% spandexu, która daje rozciągliwość od 10 do 20%. Termoaktywna tkanina odprowadza wilgoć i szybko schnie, a kompresyjny krój wspiera mięśnie podczas wysiłku.</p>\n<p><strong>Do czego się sprawdzi</strong></p>\n<p>Bieganie, siłownia, fitness, crossfit i sporty walki.</p>\n",
+  "setItems": [],
+  "spec": [
+   "Skład: 92% poliester, 8% spandex",
+   "Rozciągliwość: 10–20%",
+   "Krój: dopasowany, kompresyjny",
+   "Technologia: termoaktywna, szybkoschnąca",
+   "Zawartość: szorty z legginsami",
+   "Kolor: czarny"
+  ],
+  "faq": [
+   {
+    "q": "Czy legginsy są wszyte na stałe?",
+    "a": "Tak, legginsy są wbudowane w spodenki."
+   },
+   {
+    "q": "Czy materiał szybko schnie?",
+    "a": "Tak, tkanina jest szybkoschnąca i termoaktywna."
+   },
+   {
+    "q": "Jak dobrać rozmiar?",
+    "a": "Porównaj swój wzrost i wagę z tabelą rozmiarów albo skorzystaj z kalkulatora rozmiaru na stronie produktu."
+   }
+  ],
+  "seoTitle": "Spodenki siatkowe z legginsami Gym Compression | Gym Compression",
+  "seoDesc": "Męskie spodenki siatkowe Gym Compression z legginsami kompresyjnymi i kieszonką na telefon. Rozmiary S do 3XL.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro:11aadc/9c831cee460b8ee43a318e1a2e92/SPODENKI-MESKIE-KOMPRESYJNE-SIATKOWE-TRENINGOWE-NA-SILOWNIE-CZARNE-FITNESS",
+    "w": 1280,
+    "h": 1280,
+    "alt": "Spodenki siatkowe z legginsami Gym Compression, na białym tle",
+    "original": "https://a.allegroimg.com/original/11aadc/9c831cee460b8ee43a318e1a2e92/SPODENKI-MESKIE-KOMPRESYJNE-SIATKOWE-TRENINGOWE-NA-SILOWNIE-CZARNE-FITNESS"
+   },
+   {
+    "base": "allegro:11a130/eb7fb0234004a126f5e261cd6192/SPODENKI-MESKIE-KOMPRESYJNE-SIATKOWE-TRENINGOWE-NA-SILOWNIE-CZARNE-FITNESS-Stan-opakowania-oryginalne",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki siatkowe z legginsami Gym Compression, w sali treningowej",
+    "original": "https://a.allegroimg.com/original/11a130/eb7fb0234004a126f5e261cd6192/SPODENKI-MESKIE-KOMPRESYJNE-SIATKOWE-TRENINGOWE-NA-SILOWNIE-CZARNE-FITNESS-Stan-opakowania-oryginalne"
+   },
+   {
+    "base": "allegro:118da4/044b79eb4ed7a6224a570554f396/SPODENKI-MESKIE-KOMPRESYJNE-SIATKOWE-TRENINGOWE-NA-SILOWNIE-CZARNE-FITNESS-Kod-producenta-Spodenki-bieg-fitness-silownia-sportowy-styl",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki siatkowe z legginsami Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/118da4/044b79eb4ed7a6224a570554f396/SPODENKI-MESKIE-KOMPRESYJNE-SIATKOWE-TRENINGOWE-NA-SILOWNIE-CZARNE-FITNESS-Kod-producenta-Spodenki-bieg-fitness-silownia-sportowy-styl"
+   },
+   {
+    "base": "allegro:110232/f920e2a64436ba2f5e61f52f653b/SPODENKI-MESKIE-KOMPRESYJNE-SIATKOWE-TRENINGOWE-NA-SILOWNIE-CZARNE-FITNESS-Marka-Gym-Compression",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki siatkowe z legginsami Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/110232/f920e2a64436ba2f5e61f52f653b/SPODENKI-MESKIE-KOMPRESYJNE-SIATKOWE-TRENINGOWE-NA-SILOWNIE-CZARNE-FITNESS-Marka-Gym-Compression"
+   },
+   {
+    "base": "allegro:114ec6/92088da5472f9eddcb5cd33bb006/SPODENKI-MESKIE-KOMPRESYJNE-SIATKOWE-TRENINGOWE-NA-SILOWNIE-CZARNE-FITNESS-Kolekcja-Spodenki-treningowe-termiczne-fitness",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki siatkowe z legginsami Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/114ec6/92088da5472f9eddcb5cd33bb006/SPODENKI-MESKIE-KOMPRESYJNE-SIATKOWE-TRENINGOWE-NA-SILOWNIE-CZARNE-FITNESS-Kolekcja-Spodenki-treningowe-termiczne-fitness"
+   },
+   {
+    "base": "allegro:111b53/b00360cb451e8bd2f424b527d9d0/SPODENKI-MESKIE-KOMPRESYJNE-SIATKOWE-TRENINGOWE-NA-SILOWNIE-CZARNE-FITNESS-Rozmiar-S",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Spodenki siatkowe z legginsami Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/111b53/b00360cb451e8bd2f424b527d9d0/SPODENKI-MESKIE-KOMPRESYJNE-SIATKOWE-TRENINGOWE-NA-SILOWNIE-CZARNE-FITNESS-Rozmiar-S"
+   }
+  ],
+  "allegroOffer": "19062629120"
+ },
+ {
+  "id": 9019,
+  "name": "Szorty treningowe Gym Compression",
+  "slug": "szorty-treningowe-gym-compression",
+  "sku": "",
+  "price": 89.99,
+  "regularPrice": 89.99,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-kompresyjna",
+   "odziez-meska",
+   "spodenki"
+  ],
+  "sizes": [
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "3XL"
+  ],
+  "short": "Czarne męskie szorty treningowe bez legginsów. Lekkie, oddychające i szybkoschnące, na siłownię, bieganie i na co dzień.",
+  "descHtml": "<p>Szorty treningowe Gym Compression to klasyczne spodenki bez wbudowanych legginsów. Lekki, szybkoschnący materiał sprawdza się na siłowni, podczas biegania i na co dzień.</p>\n<ul>\n<li>Klasyczne szorty bez legginsów</li>\n<li>Elastyczny materiał, rozciągliwość 3–5%</li>\n<li>Oddychająca, termoaktywna tkanina</li>\n<li>Szybkoschnący materiał</li>\n<li>Polska marka Gym Compression</li>\n</ul>\n<p><strong>Funkcjonalność odzieży termoaktywnej</strong></p>\n<p>Materiał to mieszanka 92% poliestru i 8% spandexu, która daje rozciągliwość od 10 do 20%. Termoaktywna tkanina odprowadza wilgoć i szybko schnie, a kompresyjny krój wspiera mięśnie podczas wysiłku.</p>\n<p><strong>Do czego się sprawdzi</strong></p>\n<p>Siłownia, bieganie, fitness, sporty walki i codzienna aktywność.</p>\n",
+  "setItems": [],
+  "spec": [
+   "Skład: 92% poliester, 8% spandex",
+   "Rozciągliwość: 3–5%",
+   "Krój: dopasowany",
+   "Technologia: termoaktywna, szybkoschnąca",
+   "Zawartość: szorty",
+   "Kolor: czarny"
+  ],
+  "faq": [
+   {
+    "q": "Czy szorty mają legginsy?",
+    "a": "Nie, to klasyczne szorty bez legginsów."
+   },
+   {
+    "q": "Czy materiał szybko schnie?",
+    "a": "Tak, tkanina jest szybkoschnąca."
+   },
+   {
+    "q": "Jak dobrać rozmiar?",
+    "a": "Porównaj swój wzrost i wagę z tabelą rozmiarów albo skorzystaj z kalkulatora rozmiaru na stronie produktu."
+   }
+  ],
+  "seoTitle": "Szorty treningowe Gym Compression | Gym Compression",
+  "seoDesc": "Męskie szorty treningowe Gym Compression bez legginsów. Lekkie i szybkoschnące, rozmiary M do 3XL.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro:11c88f/f7f5f6be46b0b5507b55124e6869/SZORTY-TRENINGOWE-MESKIE-SPORTOWE-CZARNE-DO-CWICZEN-NA-SILOWNIE-FITNESS-GYM",
+    "w": 1280,
+    "h": 1280,
+    "alt": "Szorty treningowe Gym Compression, na białym tle",
+    "original": "https://a.allegroimg.com/original/11c88f/f7f5f6be46b0b5507b55124e6869/SZORTY-TRENINGOWE-MESKIE-SPORTOWE-CZARNE-DO-CWICZEN-NA-SILOWNIE-FITNESS-GYM"
+   },
+   {
+    "base": "allegro:1181ce/aed3af7f4e59a8ff160ec4916f40/SZORTY-TRENINGOWE-MESKIE-SPORTOWE-CZARNE-DO-CWICZEN-NA-SILOWNIE-FITNESS-GYM-Stan-opakowania-oryginalne",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Szorty treningowe Gym Compression, w sali treningowej",
+    "original": "https://a.allegroimg.com/original/1181ce/aed3af7f4e59a8ff160ec4916f40/SZORTY-TRENINGOWE-MESKIE-SPORTOWE-CZARNE-DO-CWICZEN-NA-SILOWNIE-FITNESS-GYM-Stan-opakowania-oryginalne"
+   },
+   {
+    "base": "allegro:11098f/b87d30ee4165a1fc2feab528b6e3/SZORTY-TRENINGOWE-MESKIE-SPORTOWE-CZARNE-DO-CWICZEN-NA-SILOWNIE-FITNESS-GYM-Kod-producenta-Spodenki-sport-fitness-silownia-trening-styl",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Szorty treningowe Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/11098f/b87d30ee4165a1fc2feab528b6e3/SZORTY-TRENINGOWE-MESKIE-SPORTOWE-CZARNE-DO-CWICZEN-NA-SILOWNIE-FITNESS-GYM-Kod-producenta-Spodenki-sport-fitness-silownia-trening-styl"
+   },
+   {
+    "base": "allegro:118cf1/658197b24915bc8bdb4f6a8d47f2/SZORTY-TRENINGOWE-MESKIE-SPORTOWE-CZARNE-DO-CWICZEN-NA-SILOWNIE-FITNESS-GYM-Marka-Gym-Compression",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Szorty treningowe Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/118cf1/658197b24915bc8bdb4f6a8d47f2/SZORTY-TRENINGOWE-MESKIE-SPORTOWE-CZARNE-DO-CWICZEN-NA-SILOWNIE-FITNESS-GYM-Marka-Gym-Compression"
+   },
+   {
+    "base": "allegro:112007/4fe8f42444c7897be2949a848efd/SZORTY-TRENINGOWE-MESKIE-SPORTOWE-CZARNE-DO-CWICZEN-NA-SILOWNIE-FITNESS-GYM-Kolekcja-Spodenki-na-silownie-do-biegania-fitness",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Szorty treningowe Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/112007/4fe8f42444c7897be2949a848efd/SZORTY-TRENINGOWE-MESKIE-SPORTOWE-CZARNE-DO-CWICZEN-NA-SILOWNIE-FITNESS-GYM-Kolekcja-Spodenki-na-silownie-do-biegania-fitness"
+   },
+   {
+    "base": "allegro:110663/ab69316e4fb0a7d4f47db8830655/SZORTY-TRENINGOWE-MESKIE-SPORTOWE-CZARNE-DO-CWICZEN-NA-SILOWNIE-FITNESS-GYM-Rozmiar-3XL",
+    "w": 1706,
+    "h": 2560,
+    "alt": "Szorty treningowe Gym Compression, na modelu",
+    "original": "https://a.allegroimg.com/original/110663/ab69316e4fb0a7d4f47db8830655/SZORTY-TRENINGOWE-MESKIE-SPORTOWE-CZARNE-DO-CWICZEN-NA-SILOWNIE-FITNESS-GYM-Rozmiar-3XL"
+   }
+  ],
+  "allegroOffer": "19058827058"
  }
 ]

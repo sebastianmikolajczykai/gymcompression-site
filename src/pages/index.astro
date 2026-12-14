@@ -62,17 +62,18 @@ const slides = [
 // 13.12.2026 (Sebastian): najpierw bieganie, rower, outdoor, fitness (na komputerze cały pierwszy widok),
 // potem piłka, walki, joga, trening funkcjonalny i dzieci na końcu.
 // 14.12.2026 (Sebastian): kafelek Sporty zimowe usunięty.
+// 14.12.2026 (Sebastian): każdy kafelek prowadzi do własnej strony sport/<zastosowanie> z innym doborem i kolejnością (catalog.ts, useCollections).
 // Dziecko na końcu (Sebastian). Fitness i siłownia to jedna kategoria. Zestawy dla zastosowań sportowych, joga do damskich.
 // Zdjęcia: public/img/uz/<img>-320/640.webp (?v=N omija roczny cache /img/*, zwiększ po podmianie plików) (scripts/zastosowania/make-category-images.py), źródła w scripts/zastosowania/ZRODLA.md.
 const uses: { img: string; label: string; path: string }[] = [
-  { img: 'bieganie', label: 'Bieganie', path: 'zestawy-kompresyjne' },
-  { img: 'rower', label: 'Rower', path: 'zestawy-kompresyjne' },
-  { img: 'outdoor', label: 'Outdoor i góry', path: 'zestawy-kompresyjne' },
-  { img: 'fitness', label: 'Fitness i siłownia', path: 'zestawy-kompresyjne' },
-  { img: 'pilka', label: 'Piłka nożna', path: 'zestawy-kompresyjne' },
-  { img: 'walki', label: 'Sporty walki', path: 'rashguardy' },
-  { img: 'joga', label: 'Joga i stretching', path: 'odziez-kompresyjna-damska' },
-  { img: 'trening', label: 'Trening funkcjonalny', path: 'zestawy-kompresyjne' },
+  { img: 'bieganie', label: 'Bieganie', path: 'sport/bieganie' },
+  { img: 'rower', label: 'Rower', path: 'sport/rower' },
+  { img: 'outdoor', label: 'Outdoor i góry', path: 'sport/outdoor' },
+  { img: 'fitness', label: 'Fitness i siłownia', path: 'sport/fitness' },
+  { img: 'pilka', label: 'Piłka nożna', path: 'sport/pilka-nozna' },
+  { img: 'walki', label: 'Sporty walki', path: 'sport/sporty-walki' },
+  { img: 'joga', label: 'Joga i stretching', path: 'sport/joga' },
+  { img: 'trening', label: 'Trening funkcjonalny', path: 'sport/trening-funkcjonalny' },
   { img: 'dzieci', label: 'Dla dzieci', path: 'odziez-kompresyjna-dziecieca' },
 ];
 // 12.12.2026 (Sebastian): na górze bez zdjęć płci; kategorie tekstem z rozwijaną listą (menu w nagłówku, na telefonie MobileCats).

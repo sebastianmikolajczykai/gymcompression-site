@@ -36,7 +36,11 @@ const activeNav = root;
 const kinds = [...new Set(items.map((p) => kind(p)))];
 // Boczna lista kategorii jak na sport2000.pl: rodzeństwo albo podkategorie bieżącej kategorii.
 const sideParent = children.length ? c : parent;
-const side = sideParent ? [sideParent, ...collections.filter((x) => x.parent === sideParent.path)] : [c];
+// Na stronach według zastosowania boczna lista to pozostałe sporty.
+const side = c.ids ? collections.filter((x) => x.ids) : sideParent ? [sideParent, ...collections.filter((x) => x.parent === sideParent.path)] : [c];
+const sideAll = !c.ids && side.length > 1;
+// Strony według zastosowania mają własną kolejność produktów: domyślne sortowanie „Polecane”.
+const sortOpts = [...(c.ids ? [['rec', 'Polecane']] : []), ['new', 'Najnowsze'], ['asc', 'Cena: od najniższej'], ['desc', 'Cena: od najwyższej']];
 ---
 <Base title={title} description={description} path={c.path} noindex={c.noindex} activeNav={activeNav}
   jsonld={[breadcrumbLd(ldCrumbs), itemListLd(items.map((p) => ({ url: abs(lp(L, productPath(p))), name: pname(L, p.name) })))]}>
@@ -49,9 +53,9 @@ const side = sideParent ? [sideParent, ...collections.filter((x) => x.parent ===
   <div class="wrap plp" data-plp>
     <div class="fbar" data-fbar>
       <details class="dd" data-dd>
-        <summary><span>{t(L, 'Sortuj')}: <b data-sort-label>{t(L, 'Najnowsze')}</b></span></summary>
+        <summary><span>{t(L, 'Sortuj')}: <b data-sort-label>{t(L, sortOpts[0][1])}</b></span></summary>
         <div class="dd__pop">
-          {[['new', 'Najnowsze'], ['asc', 'Cena: od najniższej'], ['desc', 'Cena: od najwyższej']].map(([v, l], i) => <label class="opt"><input type="radio" name="sort" value={v} data-sort checked={i === 0} /><span>{t(L, l)}</span></label>)}
+          {sortOpts.map(([v, l], i) => <label class="opt"><input type="radio" name="sort" value={v} data-sort checked={i === 0} /><span>{t(L, l)}</span></label>)}
         </div>
       </details>
       <details class="dd" data-dd>
@@ -79,14 +83,14 @@ const side = sideParent ? [sideParent, ...collections.filter((x) => x.parent ===
     <div class="plp__body">
       <nav class="side" aria-label={t(L, 'Podkategorie')}>
         <ul>
-          {side.map((x, i) => <li><a class:list={[{ 'is-parent': i === 0 && side.length > 1 }]} href={href(x.path)} aria-current={x.path === c.path ? 'page' : undefined}>{i === 0 && side.length > 1 ? t(L, 'Wszystkie') : t(L, x.name)} <span>{inCollection(x).length}</span></a></li>)}
+          {side.map((x, i) => <li><a class:list={[{ 'is-parent': i === 0 && sideAll }]} href={href(x.path)} aria-current={x.path === c.path ? 'page' : undefined}>{i === 0 && sideAll ? t(L, 'Wszystkie') : t(L, x.name)} <span>{inCollection(x).length}</span></a></li>)}
         </ul>
       </nav>
       <div class="plp__main">
         {c.path.startsWith('zestawy-kompresyjne') && <div class="plp__compare"><SetCompare /></div>}
         <h2 class="sr-only">{t(L, 'Produkty w kategorii')}</h2>
         <div class="grid plp__grid" data-grid>
-          {items.map((p, i) => <div data-item data-price={p.price} data-id={p.id} data-line={line(p)} data-kind={kind(p)} data-sizes={p.sizes.join(' ')}><ProductCard p={p} eager={i < 3} sizes="(max-width: 760px) calc(50vw - 36px), (max-width: 1280px) 30vw, 22vw" /></div>)}
+          {items.map((p, i) => <div data-item data-ord={i} data-price={p.price} data-id={p.id} data-line={line(p)} data-kind={kind(p)} data-sizes={p.sizes.join(' ')}><ProductCard p={p} eager={i < 3} sizes="(max-width: 760px) calc(50vw - 36px), (max-width: 1280px) 30vw, 22vw" /></div>)}
         </div>
         <p class="empty" data-empty hidden>{t(L, 'Brak produktów w wybranym rozmiarze.')} <button type="button" class="linkbtn" data-reset2>{t(L, 'Wyczyść filtr')}</button></p>
       </div>
@@ -195,7 +199,7 @@ const side = sideParent ? [sideParent, ...collections.filter((x) => x.parent ===
       var sv = (sorts.find(function (r) { return r.checked; }) || sorts[0]);
       var v = sv.value;
       root.querySelector('[data-sort-label]').textContent = sv.nextElementSibling.textContent;
-      items.slice().sort(function (a, b) { return v === 'asc' ? a.dataset.price - b.dataset.price : v === 'desc' ? b.dataset.price - a.dataset.price : b.dataset.id - a.dataset.id; }).forEach(function (el) { grid.appendChild(el); });
+      items.slice().sort(function (a, b) { return v === 'asc' ? a.dataset.price - b.dataset.price : v === 'desc' ? b.dataset.price - a.dataset.price : v === 'rec' ? a.dataset.ord - b.dataset.ord : b.dataset.id - a.dataset.id; }).forEach(function (el) { grid.appendChild(el); });
       badge('size', ws.length); badge('kind', wk.length); badge('line', wl.length);
       root.querySelector('[data-count]').textContent = n;
       root.querySelector('[data-empty]').hidden = n > 0;
