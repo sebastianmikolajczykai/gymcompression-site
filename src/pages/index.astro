@@ -63,7 +63,7 @@ const slides = [
 // potem piłka, walki, joga, trening funkcjonalny i dzieci na końcu.
 // 14.12.2026 (Sebastian): kafelek Sporty zimowe usunięty.
 // Dziecko na końcu (Sebastian). Fitness i siłownia to jedna kategoria. Zestawy dla zastosowań sportowych, joga do damskich.
-// Zdjęcia: public/img/uz/<img>-320/640.webp (scripts/zastosowania/make-category-images.py), źródła w scripts/zastosowania/ZRODLA.md.
+// Zdjęcia: public/img/uz/<img>-320/640.webp (?v=N omija roczny cache /img/*, zwiększ po podmianie plików) (scripts/zastosowania/make-category-images.py), źródła w scripts/zastosowania/ZRODLA.md.
 const uses: { img: string; label: string; path: string }[] = [
   { img: 'bieganie', label: 'Bieganie', path: 'zestawy-kompresyjne' },
   { img: 'rower', label: 'Rower', path: 'zestawy-kompresyjne' },
@@ -137,7 +137,7 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
       <nav class="rail__track uses" aria-label={t(L, 'Wybierz według sportu')}>
         {uses.map((u, i) => (
           <a class="use" href={href(u.path)}>
-            <img src={`/img/uz/${u.img}-320.webp`} srcset={`/img/uz/${u.img}-320.webp 320w, /img/uz/${u.img}-640.webp 640w`} sizes="(max-width: 760px) 60vw, 24vw" width="320" height="400" alt="" loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
+            <img src={`/img/uz/${u.img}-320.webp?v=2`} srcset={`/img/uz/${u.img}-320.webp?v=2 320w, /img/uz/${u.img}-640.webp?v=2 640w`} sizes="(max-width: 760px) 60vw, 24vw" width="320" height="400" alt="" loading={i < 5 ? 'eager' : 'lazy'} decoding="async" />
             <span class="use__label">{t(L, u.label)}</span>
           </a>
         ))}

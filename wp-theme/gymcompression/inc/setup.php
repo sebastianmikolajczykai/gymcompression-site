@@ -88,6 +88,18 @@ add_action( 'template_redirect', function () {
 		return;
 	}
 	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ); // phpcs:ignore
+	// Błędne linki we wpisach bloga obecnego sklepu (dają 404, test 14.12.2026). To samo mapowanie co w prototypie (src/lib/shop.ts).
+	$fix = array(
+		'przewodnik-po-odziezie-do-mma' => function () { return home_url( '/najlepsza-odziez-do-mma-co-wybrac/' ); },
+		'rashguardy-dlugi-rekaw'        => function () { $t = get_term_by( 'slug', 'rashguardy-dlugi-rekaw', 'product_cat' ); return $t ? get_term_link( $t ) : ''; },
+	);
+	if ( isset( $fix[ $path ] ) ) {
+		$url = $fix[ $path ]();
+		if ( $url && ! is_wp_error( $url ) ) {
+			wp_safe_redirect( $url, 301 );
+			exit;
+		}
+	}
 	$map  = array( 'cart' => 'cart', 'checkout' => 'checkout', 'my-account' => 'myaccount', 'shop' => 'shop' );
 	foreach ( $map as $old => $key ) {
 		if ( $path === $old || str_starts_with( $path, $old . '/' ) ) {
