@@ -1351,5 +1351,563 @@
    "alt": "Wymiary ubrań w zestawie dziecięcym 5w1 Spartan, rozmiary S–XL",
    "original": "https://a.allegroimg.com/original/110a6f/794e5a0547c8af09e18e7cdfb998"
   }
+ },
+ {
+  "id": 9003,
+  "name": "2w1 Spartan dziecięcy",
+  "slug": "2w1-spartan-dzieciecy",
+  "sku": "5906857295826",
+  "price": 149.54,
+  "regularPrice": 149.54,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-dziecieca"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "short": "Dziecięcy komplet sportowy 2w1 na WF, trening piłkarski i bieganie: koszulka z krótkim rękawem oraz szorty. Elementy można nosić razem lub osobno.",
+  "descHtml": "<p>Dziecięcy zestaw sportowy 2w1 z linii Spartan to komplet na lekcje WF, treningi piłkarskie, bieganie i zajęcia sportowe. W zestawie są koszulka z krótkim rękawem oraz szorty, czyli dwa elementy do tworzenia różnych strojów treningowych.</p>\n<p>Elementy można nosić razem lub osobno i dopasować strój do pogody oraz rodzaju zajęć.</p>\n<ul>\n<li>Dwa elementy w zestawie</li>\n<li>Koszulka z krótkim rękawem</li>\n<li>Szorty</li>\n<li>Oddychający, szybkoschnący materiał</li>\n<li>Polska marka Gym Compression, edycja Spartan</li>\n</ul>\n<p><strong>Dopasowanie kompresyjne, wygoda podczas ruchu</strong></p>\n<p>Kompresyjne elementy zestawu przylegają do sylwetki, a elastyczny materiał pozwala swobodnie biegać, skakać i ćwiczyć. To odzież treningowa dla dzieci, które aktywnie spędzają czas na boisku, w hali i na świeżym powietrzu.</p>\n<p><strong>Koszulka z krótkim rękawem</strong></p>\n<p>Lekka koszulka na WF, trening piłkarski i aktywną zabawę. Łączy się z szortami lub legginsami.</p>\n<p><strong>Szorty</strong></p>\n<p>Lekkie spodenki sportowe do noszenia samodzielnie lub na legginsy.</p>\n<p><strong>Jak dobrać rozmiar dla dziecka?</strong></p>\n<p>Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Podane zakresy uwzględniają zapas na wzrost. Zestaw nie musi od razu mocno opinać ciała, materiał jest elastyczny. Tabela rozmiarów i wymiary ubrań są niżej na stronie.</p>",
+  "setItems": [
+   "koszulka z krótkim rękawem (rashguard)",
+   "szorty"
+  ],
+  "spec": [
+   "Zawartość zestawu: rashguard z krótkim rękawem + szorty",
+   "Skład materiału: 92% poliester, 8% spandex",
+   "Właściwości: szybkoschnące, oddychające, elastyczne",
+   "Krój: dopasowany, kompresyjny",
+   "Płeć: unisex",
+   "Wiek dziecka: od 7 lat (rozmiar S)",
+   "Kolor: czarny",
+   "Linia: Spartan"
+  ],
+  "faq": [
+   {
+    "q": "Jak dobrać rozmiar dla dziecka?",
+    "a": "Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. S: 132–140 cm i 25–30 kg, M: 140–146 cm i 30–35 kg, L: 146–152 cm i 35–40 kg, XL: 152–164 cm i ok. 40–45 kg. Zakresy uwzględniają zapas na wzrost."
+   },
+   {
+    "q": "Do jakich sportów nadaje się zestaw?",
+    "a": "Na lekcje WF, treningi piłkarskie, bieganie, zajęcia sportowe i aktywną zabawę na dworze."
+   },
+   {
+    "q": "Czy zestaw jest kompresyjny?",
+    "a": "Koszulka ma dopasowany, kompresyjny krój, a elastyczny materiał nie ogranicza ruchów."
+   },
+   {
+    "q": "Jak prać zestaw?",
+    "a": "Zalecamy pranie w niskiej temperaturze, bez płynów zmiękczających. Szczegóły są na metce."
+   }
+  ],
+  "seoTitle": "Zestaw kompresyjny dziecięcy 2w1 Spartan | Gym Compression",
+  "seoDesc": "Dziecięcy zestaw sportowy 2w1 Spartan: koszulka z krótkim rękawem oraz szorty na WF, piłkę nożną i bieganie. Rozmiary S, M, L i XL dla dzieci 132 do 164 cm.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro-2w1-spartan-dzieciecy-1",
+    "w": 1280,
+    "h": 1280,
+    "alt": "Zestaw kompresyjny dziecięcy 2w1 Spartan, zestaw: koszulka z krótkim rękawem oraz szorty"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-10",
+    "w": 1019,
+    "h": 1543,
+    "alt": "Zestaw kompresyjny dziecięcy 2w1 Spartan, koszulka z krótkim rękawem",
+    "original": "https://a.allegroimg.com/original/1128f0/691d109e4bb1b75d70bd70f72bec"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-12",
+    "w": 1018,
+    "h": 1545,
+    "alt": "Zestaw kompresyjny dziecięcy 2w1 Spartan, szorty",
+    "original": "https://a.allegroimg.com/original/110dcb/6fc19f844e3993de89b73c57d891"
+   }
+  ],
+  "allegroOffer": "19177127183",
+  "kids": true,
+  "sizeImage": {
+   "base": "allegro-5w1-spartan-dzieciecy-wymiary",
+   "w": 1066,
+   "h": 1600,
+   "alt": "Wymiary ubrań w zestawach dziecięcych Spartan, rozmiary S, M, L i XL",
+   "original": "https://a.allegroimg.com/original/110a6f/794e5a0547c8af09e18e7cdfb998"
+  }
+ },
+ {
+  "id": 9004,
+  "name": "3w1 Spartan dziecięcy z krótkim rękawem",
+  "slug": "3w1-spartan-dzieciecy-krotki-rekaw",
+  "sku": "5906857295901",
+  "price": 199.99,
+  "regularPrice": 199.99,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-dziecieca"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "short": "Dziecięcy komplet sportowy 3w1 na WF, trening piłkarski i bieganie: koszulka z krótkim rękawem, legginsy kompresyjne oraz szorty. Elementy można nosić razem lub osobno.",
+  "descHtml": "<p>Dziecięcy zestaw sportowy 3w1 z linii Spartan to komplet na lekcje WF, treningi piłkarskie, bieganie i zajęcia sportowe. W zestawie są koszulka z krótkim rękawem, legginsy kompresyjne oraz szorty, czyli trzy elementy do tworzenia różnych strojów treningowych.</p>\n<p>Elementy można nosić razem lub osobno i dopasować strój do pogody oraz rodzaju zajęć.</p>\n<ul>\n<li>Trzy elementy w zestawie</li>\n<li>Koszulka z krótkim rękawem</li>\n<li>Legginsy kompresyjne</li>\n<li>Szorty</li>\n<li>Oddychający, szybkoschnący materiał</li>\n<li>Polska marka Gym Compression, edycja Spartan</li>\n</ul>\n<p><strong>Dopasowanie kompresyjne, wygoda podczas ruchu</strong></p>\n<p>Kompresyjne elementy zestawu przylegają do sylwetki, a elastyczny materiał pozwala swobodnie biegać, skakać i ćwiczyć. To odzież treningowa dla dzieci, które aktywnie spędzają czas na boisku, w hali i na świeżym powietrzu.</p>\n<p><strong>Koszulka z krótkim rękawem</strong></p>\n<p>Lekka koszulka na WF, trening piłkarski i aktywną zabawę. Łączy się z szortami lub legginsami.</p>\n<p><strong>Legginsy kompresyjne</strong></p>\n<p>Dopasowany krój przylega do sylwetki, a elastyczny materiał daje swobodę ruchów. Legginsy można nosić samodzielnie lub pod szortami.</p>\n<p><strong>Szorty</strong></p>\n<p>Lekkie spodenki sportowe do noszenia samodzielnie lub na legginsy.</p>\n<p><strong>Jak dobrać rozmiar dla dziecka?</strong></p>\n<p>Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Podane zakresy uwzględniają zapas na wzrost. Zestaw nie musi od razu mocno opinać ciała, materiał jest elastyczny. Tabela rozmiarów i wymiary ubrań są niżej na stronie.</p>",
+  "setItems": [
+   "koszulka z krótkim rękawem (rashguard)",
+   "legginsy kompresyjne",
+   "szorty"
+  ],
+  "spec": [
+   "Zawartość zestawu: rashguard z krótkim rękawem + legginsy + szorty",
+   "Skład materiału: 92% poliester, 8% spandex",
+   "Właściwości: szybkoschnące, oddychające, elastyczne",
+   "Krój: dopasowany, kompresyjny",
+   "Płeć: unisex",
+   "Wiek dziecka: od 7 lat (rozmiar S)",
+   "Kolor: czarny",
+   "Linia: Spartan"
+  ],
+  "faq": [
+   {
+    "q": "Jak dobrać rozmiar dla dziecka?",
+    "a": "Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. S: 132–140 cm i 25–30 kg, M: 140–146 cm i 30–35 kg, L: 146–152 cm i 35–40 kg, XL: 152–164 cm i ok. 40–45 kg. Zakresy uwzględniają zapas na wzrost."
+   },
+   {
+    "q": "Do jakich sportów nadaje się zestaw?",
+    "a": "Na lekcje WF, treningi piłkarskie, bieganie, zajęcia sportowe i aktywną zabawę na dworze."
+   },
+   {
+    "q": "Czy zestaw jest kompresyjny?",
+    "a": "Tak, koszulka i legginsy mają dopasowany, kompresyjny krój, a elastyczny materiał nie ogranicza ruchów."
+   },
+   {
+    "q": "Jak prać zestaw?",
+    "a": "Zalecamy pranie w niskiej temperaturze, bez płynów zmiękczających. Szczegóły są na metce."
+   }
+  ],
+  "seoTitle": "Zestaw kompresyjny dziecięcy 3w1 Spartan z krótkim rękawem | Gym Compression",
+  "seoDesc": "Dziecięcy zestaw sportowy 3w1 Spartan: koszulka z krótkim rękawem, legginsy kompresyjne oraz szorty na WF, piłkę nożną i bieganie. Rozmiary S, M, L i XL dla dzieci 132 do 164 cm.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro-3w1-spartan-dzieciecy-krotki-rekaw-1",
+    "w": 1280,
+    "h": 1280,
+    "alt": "Zestaw kompresyjny dziecięcy 3w1 Spartan z krótkim rękawem, zestaw: koszulka z krótkim rękawem, legginsy kompresyjne oraz szorty"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-7",
+    "w": 1066,
+    "h": 1600,
+    "alt": "Zestaw kompresyjny dziecięcy 3w1 Spartan, koszulka, szorty i legginsy na modelu",
+    "original": "https://a.allegroimg.com/original/113d69/e623c6984183b361481ac4f5c881"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-10",
+    "w": 1019,
+    "h": 1543,
+    "alt": "Zestaw kompresyjny dziecięcy 3w1 Spartan, koszulka z krótkim rękawem",
+    "original": "https://a.allegroimg.com/original/1128f0/691d109e4bb1b75d70bd70f72bec"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-11",
+    "w": 1018,
+    "h": 1545,
+    "alt": "Zestaw kompresyjny dziecięcy 3w1 Spartan, legginsy kompresyjne",
+    "original": "https://a.allegroimg.com/original/1123d5/596120a045049108e9884ae6c9e5"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-12",
+    "w": 1018,
+    "h": 1545,
+    "alt": "Zestaw kompresyjny dziecięcy 3w1 Spartan, szorty",
+    "original": "https://a.allegroimg.com/original/110dcb/6fc19f844e3993de89b73c57d891"
+   }
+  ],
+  "allegroOffer": "19177764259",
+  "kids": true,
+  "sizeImage": {
+   "base": "allegro-5w1-spartan-dzieciecy-wymiary",
+   "w": 1066,
+   "h": 1600,
+   "alt": "Wymiary ubrań w zestawach dziecięcych Spartan, rozmiary S, M, L i XL",
+   "original": "https://a.allegroimg.com/original/110a6f/794e5a0547c8af09e18e7cdfb998"
+  }
+ },
+ {
+  "id": 9005,
+  "name": "3w1 Spartan dziecięcy z długim rękawem",
+  "slug": "3w1-spartan-dzieciecy-dlugi-rekaw",
+  "sku": "5906857295864",
+  "price": 199.99,
+  "regularPrice": 199.99,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-dziecieca"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "short": "Dziecięcy komplet sportowy 3w1 na WF, trening piłkarski i bieganie: koszulka z długim rękawem, legginsy kompresyjne oraz szorty. Elementy można nosić razem lub osobno.",
+  "descHtml": "<p>Dziecięcy zestaw sportowy 3w1 z linii Spartan to komplet na lekcje WF, treningi piłkarskie, bieganie i zajęcia sportowe. W zestawie są koszulka z długim rękawem, legginsy kompresyjne oraz szorty, czyli trzy elementy do tworzenia różnych strojów treningowych.</p>\n<p>Elementy można nosić razem lub osobno i dopasować strój do pogody oraz rodzaju zajęć.</p>\n<ul>\n<li>Trzy elementy w zestawie</li>\n<li>Koszulka z długim rękawem</li>\n<li>Legginsy kompresyjne</li>\n<li>Szorty</li>\n<li>Oddychający, szybkoschnący materiał</li>\n<li>Polska marka Gym Compression, edycja Spartan</li>\n</ul>\n<p><strong>Dopasowanie kompresyjne, wygoda podczas ruchu</strong></p>\n<p>Kompresyjne elementy zestawu przylegają do sylwetki, a elastyczny materiał pozwala swobodnie biegać, skakać i ćwiczyć. To odzież treningowa dla dzieci, które aktywnie spędzają czas na boisku, w hali i na świeżym powietrzu.</p>\n<p><strong>Koszulka z długim rękawem</strong></p>\n<p>Oddychający i szybkoschnący materiał pomaga odprowadzać wilgoć, a długie rękawy osłaniają ramiona w chłodniejsze dni. Można ją nosić samodzielnie lub pod bluzą.</p>\n<p><strong>Legginsy kompresyjne</strong></p>\n<p>Dopasowany krój przylega do sylwetki, a elastyczny materiał daje swobodę ruchów. Legginsy można nosić samodzielnie lub pod szortami.</p>\n<p><strong>Szorty</strong></p>\n<p>Lekkie spodenki sportowe do noszenia samodzielnie lub na legginsy.</p>\n<p><strong>Jak dobrać rozmiar dla dziecka?</strong></p>\n<p>Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Podane zakresy uwzględniają zapas na wzrost. Zestaw nie musi od razu mocno opinać ciała, materiał jest elastyczny. Tabela rozmiarów i wymiary ubrań są niżej na stronie.</p>",
+  "setItems": [
+   "koszulka z długim rękawem (rashguard)",
+   "legginsy kompresyjne",
+   "szorty"
+  ],
+  "spec": [
+   "Zawartość zestawu: rashguard z długim rękawem + legginsy + szorty",
+   "Skład materiału: 92% poliester, 8% spandex",
+   "Właściwości: szybkoschnące, oddychające, elastyczne",
+   "Krój: dopasowany, kompresyjny",
+   "Płeć: unisex",
+   "Wiek dziecka: od 7 lat (rozmiar S)",
+   "Kolor: czarny",
+   "Linia: Spartan"
+  ],
+  "faq": [
+   {
+    "q": "Jak dobrać rozmiar dla dziecka?",
+    "a": "Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. S: 132–140 cm i 25–30 kg, M: 140–146 cm i 30–35 kg, L: 146–152 cm i 35–40 kg, XL: 152–164 cm i ok. 40–45 kg. Zakresy uwzględniają zapas na wzrost."
+   },
+   {
+    "q": "Do jakich sportów nadaje się zestaw?",
+    "a": "Na lekcje WF, treningi piłkarskie, bieganie, zajęcia sportowe i aktywną zabawę na dworze."
+   },
+   {
+    "q": "Czy zestaw jest kompresyjny?",
+    "a": "Tak, koszulka i legginsy mają dopasowany, kompresyjny krój, a elastyczny materiał nie ogranicza ruchów."
+   },
+   {
+    "q": "Jak prać zestaw?",
+    "a": "Zalecamy pranie w niskiej temperaturze, bez płynów zmiękczających. Szczegóły są na metce."
+   }
+  ],
+  "seoTitle": "Zestaw kompresyjny dziecięcy 3w1 Spartan z długim rękawem | Gym Compression",
+  "seoDesc": "Dziecięcy zestaw sportowy 3w1 Spartan: koszulka z długim rękawem, legginsy kompresyjne oraz szorty na WF, piłkę nożną i bieganie. Rozmiary S, M, L i XL dla dzieci 132 do 164 cm.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro-3w1-spartan-dzieciecy-dlugi-rekaw-1",
+    "w": 1280,
+    "h": 1280,
+    "alt": "Zestaw kompresyjny dziecięcy 3w1 Spartan z długim rękawem, zestaw: koszulka z długim rękawem, legginsy kompresyjne oraz szorty"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-5",
+    "w": 1066,
+    "h": 1600,
+    "alt": "Zestaw kompresyjny dziecięcy 3w1 Spartan, longsleeve i legginsy na modelu",
+    "original": "https://a.allegroimg.com/original/1106af/1ffa41204c2e9d7d7e7a03003c8d"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-8",
+    "w": 1066,
+    "h": 1600,
+    "alt": "Zestaw kompresyjny dziecięcy 3w1 Spartan, longsleeve i szorty na modelu",
+    "original": "https://a.allegroimg.com/original/11cfed/1c770aaf4293917acc2353d0a30b"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-14",
+    "w": 1019,
+    "h": 1544,
+    "alt": "Zestaw kompresyjny dziecięcy 3w1 Spartan, koszulka z długim rękawem",
+    "original": "https://a.allegroimg.com/original/11e5d1/16b517124f96890bce209a8c2440"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-11",
+    "w": 1018,
+    "h": 1545,
+    "alt": "Zestaw kompresyjny dziecięcy 3w1 Spartan, legginsy kompresyjne",
+    "original": "https://a.allegroimg.com/original/1123d5/596120a045049108e9884ae6c9e5"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-12",
+    "w": 1018,
+    "h": 1545,
+    "alt": "Zestaw kompresyjny dziecięcy 3w1 Spartan, szorty",
+    "original": "https://a.allegroimg.com/original/110dcb/6fc19f844e3993de89b73c57d891"
+   }
+  ],
+  "allegroOffer": "19177440043",
+  "kids": true,
+  "sizeImage": {
+   "base": "allegro-5w1-spartan-dzieciecy-wymiary",
+   "w": 1066,
+   "h": 1600,
+   "alt": "Wymiary ubrań w zestawach dziecięcych Spartan, rozmiary S, M, L i XL",
+   "original": "https://a.allegroimg.com/original/110a6f/794e5a0547c8af09e18e7cdfb998"
+  }
+ },
+ {
+  "id": 9006,
+  "name": "4w1 Spartan dziecięcy z krótkim rękawem",
+  "slug": "4w1-spartan-dzieciecy-krotki-rekaw",
+  "sku": "5906857295789",
+  "price": 252.99,
+  "regularPrice": 252.99,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-dziecieca"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "short": "Dziecięcy komplet sportowy 4w1 na WF, trening piłkarski i bieganie: bluza z kapturem, koszulka z krótkim rękawem, legginsy kompresyjne oraz szorty. Elementy można nosić razem lub osobno.",
+  "descHtml": "<p>Dziecięcy zestaw sportowy 4w1 z linii Spartan to komplet na lekcje WF, treningi piłkarskie, bieganie i zajęcia sportowe. W zestawie są bluza z kapturem, koszulka z krótkim rękawem, legginsy kompresyjne oraz szorty, czyli cztery elementy do tworzenia różnych strojów treningowych.</p>\n<p>Elementy można nosić razem lub osobno i dopasować strój do pogody oraz rodzaju zajęć.</p>\n<ul>\n<li>Cztery elementy w zestawie</li>\n<li>Bluza z kapturem</li>\n<li>Koszulka z krótkim rękawem</li>\n<li>Legginsy kompresyjne</li>\n<li>Szorty</li>\n<li>Oddychający, szybkoschnący materiał</li>\n<li>Polska marka Gym Compression, edycja Spartan</li>\n</ul>\n<p><strong>Dopasowanie kompresyjne, wygoda podczas ruchu</strong></p>\n<p>Kompresyjne elementy zestawu przylegają do sylwetki, a elastyczny materiał pozwala swobodnie biegać, skakać i ćwiczyć. To odzież treningowa dla dzieci, które aktywnie spędzają czas na boisku, w hali i na świeżym powietrzu.</p>\n<p><strong>Bluza z kapturem</strong></p>\n<p>Czarna bluza sportowa na zamek to dodatkowa warstwa w chłodniejsze dni. Kaptur osłania głowę, a bluzę można założyć na koszulkę w drodze na trening i podczas zabawy na dworze.</p>\n<p><strong>Koszulka z krótkim rękawem</strong></p>\n<p>Lekka koszulka na WF, trening piłkarski i aktywną zabawę. Łączy się z szortami lub legginsami.</p>\n<p><strong>Legginsy kompresyjne</strong></p>\n<p>Dopasowany krój przylega do sylwetki, a elastyczny materiał daje swobodę ruchów. Legginsy można nosić samodzielnie lub pod szortami.</p>\n<p><strong>Szorty</strong></p>\n<p>Lekkie spodenki sportowe do noszenia samodzielnie lub na legginsy.</p>\n<p><strong>Jak dobrać rozmiar dla dziecka?</strong></p>\n<p>Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Podane zakresy uwzględniają zapas na wzrost. Zestaw nie musi od razu mocno opinać ciała, materiał jest elastyczny. Tabela rozmiarów i wymiary ubrań są niżej na stronie.</p>",
+  "setItems": [
+   "bluza z kapturem",
+   "koszulka z krótkim rękawem (rashguard)",
+   "legginsy kompresyjne",
+   "szorty"
+  ],
+  "spec": [
+   "Zawartość zestawu: bluza z kapturem + rashguard z krótkim rękawem + legginsy + szorty",
+   "Skład materiału: 92% poliester, 8% spandex",
+   "Właściwości: szybkoschnące, oddychające, elastyczne",
+   "Krój: dopasowany, kompresyjny",
+   "Płeć: unisex",
+   "Wiek dziecka: od 7 lat (rozmiar S)",
+   "Kolor: czarny",
+   "Linia: Spartan"
+  ],
+  "faq": [
+   {
+    "q": "Jak dobrać rozmiar dla dziecka?",
+    "a": "Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. S: 132–140 cm i 25–30 kg, M: 140–146 cm i 30–35 kg, L: 146–152 cm i 35–40 kg, XL: 152–164 cm i ok. 40–45 kg. Zakresy uwzględniają zapas na wzrost."
+   },
+   {
+    "q": "Do jakich sportów nadaje się zestaw?",
+    "a": "Na lekcje WF, treningi piłkarskie, bieganie, zajęcia sportowe i aktywną zabawę na dworze."
+   },
+   {
+    "q": "Czy zestaw jest kompresyjny?",
+    "a": "Tak, koszulka i legginsy mają dopasowany, kompresyjny krój, a elastyczny materiał nie ogranicza ruchów."
+   },
+   {
+    "q": "Jak prać zestaw?",
+    "a": "Zalecamy pranie w niskiej temperaturze, bez płynów zmiękczających. Szczegóły są na metce."
+   }
+  ],
+  "seoTitle": "Zestaw kompresyjny dziecięcy 4w1 Spartan z krótkim rękawem | Gym Compression",
+  "seoDesc": "Dziecięcy zestaw sportowy 4w1 Spartan: bluza z kapturem, koszulka z krótkim rękawem, legginsy kompresyjne oraz szorty na WF, piłkę nożną i bieganie. Rozmiary S, M, L i XL dla dzieci 132 do 164 cm.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro-4w1-spartan-dzieciecy-krotki-rekaw-1",
+    "w": 1280,
+    "h": 1280,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan z krótkim rękawem, zestaw: bluza z kapturem, koszulka z krótkim rękawem, legginsy kompresyjne oraz szorty"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-3",
+    "w": 1066,
+    "h": 1600,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, bluza z kapturem na modelu",
+    "original": "https://a.allegroimg.com/original/1128c9/2cc7154a4738987d79d1c1a5a92a"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-4",
+    "w": 1066,
+    "h": 1600,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, bluza rozpięta na modelu",
+    "original": "https://a.allegroimg.com/original/11f5a3/950cb4f8472b9a9568c441dbfb02"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-7",
+    "w": 1066,
+    "h": 1600,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, koszulka, szorty i legginsy na modelu",
+    "original": "https://a.allegroimg.com/original/113d69/e623c6984183b361481ac4f5c881"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-13",
+    "w": 1018,
+    "h": 1544,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, bluza z kapturem",
+    "original": "https://a.allegroimg.com/original/11a3fc/31910e4f435db8b10103cb289db8"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-10",
+    "w": 1019,
+    "h": 1543,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, koszulka z krótkim rękawem",
+    "original": "https://a.allegroimg.com/original/1128f0/691d109e4bb1b75d70bd70f72bec"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-11",
+    "w": 1018,
+    "h": 1545,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, legginsy kompresyjne",
+    "original": "https://a.allegroimg.com/original/1123d5/596120a045049108e9884ae6c9e5"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-12",
+    "w": 1018,
+    "h": 1545,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, szorty",
+    "original": "https://a.allegroimg.com/original/110dcb/6fc19f844e3993de89b73c57d891"
+   }
+  ],
+  "allegroOffer": "19174329919",
+  "kids": true,
+  "sizeImage": {
+   "base": "allegro-5w1-spartan-dzieciecy-wymiary",
+   "w": 1066,
+   "h": 1600,
+   "alt": "Wymiary ubrań w zestawach dziecięcych Spartan, rozmiary S, M, L i XL",
+   "original": "https://a.allegroimg.com/original/110a6f/794e5a0547c8af09e18e7cdfb998"
+  }
+ },
+ {
+  "id": 9007,
+  "name": "4w1 Spartan dziecięcy z długim rękawem",
+  "slug": "4w1-spartan-dzieciecy-dlugi-rekaw",
+  "sku": "5906857295741",
+  "price": 252.99,
+  "regularPrice": 252.99,
+  "onSale": false,
+  "inStock": true,
+  "stockText": "",
+  "categories": [
+   "odziez-dziecieca"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "short": "Dziecięcy komplet sportowy 4w1 na WF, trening piłkarski i bieganie: bluza z kapturem, koszulka z długim rękawem, legginsy kompresyjne oraz szorty. Elementy można nosić razem lub osobno.",
+  "descHtml": "<p>Dziecięcy zestaw sportowy 4w1 z linii Spartan to komplet na lekcje WF, treningi piłkarskie, bieganie i zajęcia sportowe. W zestawie są bluza z kapturem, koszulka z długim rękawem, legginsy kompresyjne oraz szorty, czyli cztery elementy do tworzenia różnych strojów treningowych.</p>\n<p>Elementy można nosić razem lub osobno i dopasować strój do pogody oraz rodzaju zajęć.</p>\n<ul>\n<li>Cztery elementy w zestawie</li>\n<li>Bluza z kapturem</li>\n<li>Koszulka z długim rękawem</li>\n<li>Legginsy kompresyjne</li>\n<li>Szorty</li>\n<li>Oddychający, szybkoschnący materiał</li>\n<li>Polska marka Gym Compression, edycja Spartan</li>\n</ul>\n<p><strong>Dopasowanie kompresyjne, wygoda podczas ruchu</strong></p>\n<p>Kompresyjne elementy zestawu przylegają do sylwetki, a elastyczny materiał pozwala swobodnie biegać, skakać i ćwiczyć. To odzież treningowa dla dzieci, które aktywnie spędzają czas na boisku, w hali i na świeżym powietrzu.</p>\n<p><strong>Bluza z kapturem</strong></p>\n<p>Czarna bluza sportowa na zamek to dodatkowa warstwa w chłodniejsze dni. Kaptur osłania głowę, a bluzę można założyć na koszulkę w drodze na trening i podczas zabawy na dworze.</p>\n<p><strong>Koszulka z długim rękawem</strong></p>\n<p>Oddychający i szybkoschnący materiał pomaga odprowadzać wilgoć, a długie rękawy osłaniają ramiona w chłodniejsze dni. Można ją nosić samodzielnie lub pod bluzą.</p>\n<p><strong>Legginsy kompresyjne</strong></p>\n<p>Dopasowany krój przylega do sylwetki, a elastyczny materiał daje swobodę ruchów. Legginsy można nosić samodzielnie lub pod szortami.</p>\n<p><strong>Szorty</strong></p>\n<p>Lekkie spodenki sportowe do noszenia samodzielnie lub na legginsy.</p>\n<p><strong>Jak dobrać rozmiar dla dziecka?</strong></p>\n<p>Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Podane zakresy uwzględniają zapas na wzrost. Zestaw nie musi od razu mocno opinać ciała, materiał jest elastyczny. Tabela rozmiarów i wymiary ubrań są niżej na stronie.</p>",
+  "setItems": [
+   "bluza z kapturem",
+   "koszulka z długim rękawem (rashguard)",
+   "legginsy kompresyjne",
+   "szorty"
+  ],
+  "spec": [
+   "Zawartość zestawu: bluza z kapturem + rashguard z długim rękawem + legginsy + szorty",
+   "Skład materiału: 92% poliester, 8% spandex",
+   "Właściwości: szybkoschnące, oddychające, elastyczne",
+   "Krój: dopasowany, kompresyjny",
+   "Płeć: unisex",
+   "Wiek dziecka: od 7 lat (rozmiar S)",
+   "Kolor: czarny",
+   "Linia: Spartan"
+  ],
+  "faq": [
+   {
+    "q": "Jak dobrać rozmiar dla dziecka?",
+    "a": "Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. S: 132–140 cm i 25–30 kg, M: 140–146 cm i 30–35 kg, L: 146–152 cm i 35–40 kg, XL: 152–164 cm i ok. 40–45 kg. Zakresy uwzględniają zapas na wzrost."
+   },
+   {
+    "q": "Do jakich sportów nadaje się zestaw?",
+    "a": "Na lekcje WF, treningi piłkarskie, bieganie, zajęcia sportowe i aktywną zabawę na dworze."
+   },
+   {
+    "q": "Czy zestaw jest kompresyjny?",
+    "a": "Tak, koszulka i legginsy mają dopasowany, kompresyjny krój, a elastyczny materiał nie ogranicza ruchów."
+   },
+   {
+    "q": "Jak prać zestaw?",
+    "a": "Zalecamy pranie w niskiej temperaturze, bez płynów zmiękczających. Szczegóły są na metce."
+   }
+  ],
+  "seoTitle": "Zestaw kompresyjny dziecięcy 4w1 Spartan z długim rękawem | Gym Compression",
+  "seoDesc": "Dziecięcy zestaw sportowy 4w1 Spartan: bluza z kapturem, koszulka z długim rękawem, legginsy kompresyjne oraz szorty na WF, piłkę nożną i bieganie. Rozmiary S, M, L i XL dla dzieci 132 do 164 cm.",
+  "oldUrl": "",
+  "images": [
+   {
+    "base": "allegro-4w1-spartan-dzieciecy-dlugi-rekaw-1",
+    "w": 1280,
+    "h": 1280,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan z długim rękawem, zestaw: bluza z kapturem, koszulka z długim rękawem, legginsy kompresyjne oraz szorty"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-3",
+    "w": 1066,
+    "h": 1600,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, bluza z kapturem na modelu",
+    "original": "https://a.allegroimg.com/original/1128c9/2cc7154a4738987d79d1c1a5a92a"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-4",
+    "w": 1066,
+    "h": 1600,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, bluza rozpięta na modelu",
+    "original": "https://a.allegroimg.com/original/11f5a3/950cb4f8472b9a9568c441dbfb02"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-5",
+    "w": 1066,
+    "h": 1600,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, longsleeve i legginsy na modelu",
+    "original": "https://a.allegroimg.com/original/1106af/1ffa41204c2e9d7d7e7a03003c8d"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-8",
+    "w": 1066,
+    "h": 1600,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, longsleeve i szorty na modelu",
+    "original": "https://a.allegroimg.com/original/11cfed/1c770aaf4293917acc2353d0a30b"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-13",
+    "w": 1018,
+    "h": 1544,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, bluza z kapturem",
+    "original": "https://a.allegroimg.com/original/11a3fc/31910e4f435db8b10103cb289db8"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-14",
+    "w": 1019,
+    "h": 1544,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, koszulka z długim rękawem",
+    "original": "https://a.allegroimg.com/original/11e5d1/16b517124f96890bce209a8c2440"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-11",
+    "w": 1018,
+    "h": 1545,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, legginsy kompresyjne",
+    "original": "https://a.allegroimg.com/original/1123d5/596120a045049108e9884ae6c9e5"
+   },
+   {
+    "base": "allegro-5w1-spartan-dzieciecy-12",
+    "w": 1018,
+    "h": 1545,
+    "alt": "Zestaw kompresyjny dziecięcy 4w1 Spartan, szorty",
+    "original": "https://a.allegroimg.com/original/110dcb/6fc19f844e3993de89b73c57d891"
+   }
+  ],
+  "allegroOffer": "19174160851",
+  "kids": true,
+  "sizeImage": {
+   "base": "allegro-5w1-spartan-dzieciecy-wymiary",
+   "w": 1066,
+   "h": 1600,
+   "alt": "Wymiary ubrań w zestawach dziecięcych Spartan, rozmiary S, M, L i XL",
+   "original": "https://a.allegroimg.com/original/110a6f/794e5a0547c8af09e18e7cdfb998"
+  }
  }
 ]
