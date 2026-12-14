@@ -10,7 +10,7 @@ SRC = sys.argv[1]
 # nazwa -> położenie kadru 4:5 (0 = od lewej/góry, 1 = od prawej/dołu), jak w makiecie
 NAMES = {
   'bieganie': .5, 'rower': .5, 'outdoor': .5, 'fitness': .5, 'trening': .5,
-  'walki': .5, 'pilka': .5, 'zima': .5, 'joga': .44, 'dzieci': .5,
+  'walki': .5, 'pilka': .5, 'joga': .44, 'dzieci': .5,
 }
 OUT = ['public/img/uz', 'wp-theme/gymcompression/assets/img/uz']
 
