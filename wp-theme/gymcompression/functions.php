@@ -20,6 +20,7 @@ require GC_DIR . '/inc/setup.php';
 require GC_DIR . '/inc/shop.php';
 require GC_DIR . '/inc/newsletter.php';
 require GC_DIR . '/inc/favorites.php';
+require GC_DIR . '/inc/size-advisor.php';
 
 /* ---------- Style, fonty, skrypty ---------- */
 add_action( 'wp_enqueue_scripts', function () {

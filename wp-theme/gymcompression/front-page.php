@@ -12,8 +12,9 @@ $gc_img = GC_URI . '/assets/img/';
 
 // 13.12.2026 Sebastian wybrał 8 slajdów, kolejność zmieniona 13.12 wieczorem (jak w prototypie). Slajd dziecięcy tylko przy kategorii dziecięcej
 // i włączonym filtrze gc_show_kids_tile (zgoda Daniela na zdjęcie dzieci do potwierdzenia). Slajdy bez adresu są pomijane.
+// 14.12.2026: slajd Spartan ze zdjęciem zestawu Spartan Grey & Camo (wcześniej był tu zestaw Gym Compression Obsidian Black).
 $gc_slides = array(
-	array( 'img' => $gc_up . '2025/11/gymcompression-zestaw-meski-5w1-obsidian-black-koszulka-2.webp', 'bg' => 'spartan', 'eyebrow' => 'Edycja Spartan', 'title' => 'Kompresja na ciężki trening', 'cta' => 'Zobacz Spartan', 'url' => gc_search_url( 'Spartan' ) ),
+	array( 'img' => $gc_up . '2026/04/spartan-grey-and-camo-spodenki-2.webp', 'bg' => 'spartan', 'eyebrow' => 'Edycja Spartan', 'title' => 'Kompresja na ciężki trening', 'cta' => 'Zobacz Spartan', 'url' => gc_search_url( 'Spartan' ) ),
 	array( 'img' => $gc_up . '2025/10/gymcompression-zestaw-meski-4w1-eclipse-grey-legginsy.webp', 'h' => 2160, 'bg' => 'outdoor', 'eyebrow' => 'Outdoor', 'title' => 'Trening na świeżym powietrzu', 'cta' => 'Zobacz zestawy', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
 	array( 'img' => $gc_img . 'codzien-slajd.webp', 'h' => 2161, 'bg' => 'codzien', 'eyebrow' => 'Damskie Noir Fit', 'title' => 'Na trening i na co dzień', 'cta' => 'Zobacz damskie', 'url' => gc_cat_url( 'odziez-damska' ) ),
 	array( 'img' => $gc_up . '2026/04/spartan-blue-and-black-koszulka2.webp', 'bg' => 'sporty-walki', 'eyebrow' => 'Sporty walki i MMA', 'title' => 'Rashguardy na sparing i trening', 'cta' => 'Zobacz rashguardy', 'url' => gc_cat_url( 'rashguardy-dlugi-rekaw' ) ),

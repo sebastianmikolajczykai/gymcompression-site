@@ -16,3 +16,5 @@ Makieta wyboru: zdjecia-kategorii-2026-12-11 (wersja 6). Kafelki: public/img/uz/
 
 Unsplash License pozwala na darmowe użycie komercyjne bez obowiązku podpisu; podpis autora zostawiamy tutaj.
 Zdjęcia AI nie przedstawiają prawdziwych osób ani produktów Gym Compression (czarne zestawy bez logo).
+
+14.12.2026 (wybór Sebastiana, wariant A): na kafelkach Bieganie, Rower, Fitness i siłownia, Trening funkcjonalny i Dla dzieci nałożono znak S Gym Compression (plik IMG_7637 z grupy Telegram) w miejscach, gdzie prawdziwe produkty GC mają nadruk. To nakładka na zdjęcie, nie zdjęcie prawdziwego produktu. Skrypt: scripts/zastosowania/add-logo.py (uruchamiać po make-category-images.py).

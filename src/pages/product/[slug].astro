@@ -91,12 +91,13 @@ const womenPart = p0.setItems.length ? 'set' : /legginsy/i.test(p0.name) ? 'bott
         {bullets.length > 0 && <ul class="buy__bul">{bullets.map((b) => <li>{b}</li>)}</ul>}
 
         <form class="buy__form" novalidate data-buy data-id={p.id} data-name={p.name} data-price={p.price} data-img={imgSrc(p.images[0].base, 480)} data-url={href(path)}>
-          <button type="button" class="sizebtn" data-open-sa aria-expanded="false">
+          <button type="button" class="sizebtn" data-open-sa aria-expanded="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8"/><path d="M6 8v3M9.5 8v4M13 8v3M16.5 8v4"/></svg>
             <span>{p0.kids ? t(L, 'Jak dobrać rozmiar dla dziecka?') : t(L, 'Dobierz rozmiar')}</span>
             <svg class="sizebtn__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
           </button>
-          <div class="sa-box" data-sa-box hidden>
+          {/* 14.12.2026 (Gorilla S.H.O.P w grupie Telegram, zatwierdził Sebastian): dobór rozmiaru otwarty od razu po wejściu w produkt. Przycisk nadal go zwija. */}
+          <div class="sa-box" data-sa-box>
             {p0.kids ? (
               <>
                 <KidsSizeAdvisor id={`pdp-${p.id}`} available={p.sizes} />
