@@ -116,7 +116,7 @@ function gc_asset_list() {
 	}
 	$f['assets/img/damskie-slajd.webp']     = 'img/p/allegro-3w1-gym-compression-noir-fit-bluza-top-legginsy-2-960.webp';
 	// Kafelki kategorii według zastosowania (te same pliki co public/img/uz w prototypie).
-	foreach ( array( 'bieganie', 'rower', 'outdoor', 'fitness', 'trening', 'walki', 'pilka', 'zima', 'joga', 'dzieci' ) as $n ) {
+	foreach ( array( 'bieganie', 'rower', 'outdoor', 'fitness', 'trening', 'walki', 'pilka', 'joga', 'dzieci' ) as $n ) {
 		foreach ( array( 320, 640 ) as $w ) {
 			$f[ 'assets/img/uz/' . $n . '-' . $w . '.webp' ] = 'img/uz/' . $n . '-' . $w . '.webp';
 		}

@@ -11,7 +11,6 @@ Makieta wyboru: zdjecia-kategorii-2026-12-11 (wersja 6). Kafelki: public/img/uz/
 | Trening funkcjonalny | https://unsplash.com/photos/DkmjO-TLBLo | TSquared Lab | Unsplash License; biały top przerobiony na czarny |
 | Sporty walki | AI, Canva | wygenerowane | zgodnie z warunkami Canva |
 | Piłka nożna | AI, Canva | wygenerowane | zgodnie z warunkami Canva |
-| Sporty zimowe | https://unsplash.com/photos/pmfJcN7RGiw | Maarten Duineveld | Unsplash License |
 | Joga i stretching | https://unsplash.com/photos/M6Kd4rIqXDI | Thomas Yohei | Unsplash License |
 | Dla dzieci | AI, Canva (dziecko w biegu, osoba nie istnieje) | wygenerowane | zgodnie z warunkami Canva |
 

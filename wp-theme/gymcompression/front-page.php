@@ -28,7 +28,8 @@ $gc_slides = array_values( array_filter( $gc_slides, fn( $s ) => $s['url'] ) );
 // Kategorie według zastosowania na górze strony (wzór sport2000.pl, ustalenia z Danielem 7.12.2026).
 // Zdjęcia wybrane przez Sebastiana 11.12.2026: assets/img/uz/<img>-320/640.webp, źródła w scripts/zastosowania/ZRODLA.md repozytorium.
 // Sportowe zastosowania prowadzą do zestawów, dopóki w sklepie nie ma tagów zastosowań. Dziecko na końcu.
-// 13.12.2026 (Sebastian): bieganie, rower, outdoor, fitness (na komputerze pierwszy widok), potem piłka, walki, zima, joga, trening.
+// 13.12.2026 (Sebastian): bieganie, rower, outdoor, fitness (na komputerze pierwszy widok), potem piłka, walki, joga, trening.
+// 14.12.2026 (Sebastian): kafelek Sporty zimowe usunięty.
 // Kafelek dla dzieci pokazuje się tylko, gdy w sklepie jest kategoria dziecięca I włączony jest filtr gc_show_kids_tile
 // (zgoda Daniela na zdjęcie dziecka do potwierdzenia): add_filter( 'gc_show_kids_tile', '__return_true' );
 $gc_sets_url = gc_cat_url( 'zestawy-kompresyjne-meskie' );
@@ -39,7 +40,6 @@ $gc_uses     = array(
 	array( 'img' => 'fitness', 'label' => 'Fitness i siłownia', 'url' => $gc_sets_url ),
 	array( 'img' => 'pilka', 'label' => 'Piłka nożna', 'url' => $gc_sets_url ),
 	array( 'img' => 'walki', 'label' => 'Sporty walki', 'url' => gc_cat_url( 'rashguardy-dlugi-rekaw' ) ),
-	array( 'img' => 'zima', 'label' => 'Sporty zimowe', 'url' => $gc_sets_url ),
 	array( 'img' => 'joga', 'label' => 'Joga i stretching', 'url' => gc_cat_url( 'odziez-damska' ) ),
 	array( 'img' => 'trening', 'label' => 'Trening funkcjonalny', 'url' => $gc_sets_url ),
 	array( 'img' => 'dzieci', 'label' => 'Dla dzieci', 'url' => apply_filters( 'gc_show_kids_tile', false ) ? gc_kids_url() : '' ),
