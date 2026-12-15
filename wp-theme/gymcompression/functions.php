@@ -82,17 +82,17 @@ add_action( 'wp_head', function () {
 	echo '<meta name="color-scheme" content="only light">' . "\n";
 }, 1 );
 
-/* Favicon: pełne logo GYM COMPRESSION. Główne źródło to Ikona witryny w WordPressie (Wygląd > Dostosuj > Tożsamość witryny),
-   ustawiona na to samo logo. Gdy ikona witryny nie jest ustawiona, motyw podaje własny zestaw z assets/img/icons. */
+/* Favicon: znak S marki. Główne źródło to Ikona witryny w WordPressie (Wygląd > Dostosuj > Tożsamość witryny),
+   ustawiona na ten sam znak. Gdy ikona witryny nie jest ustawiona, motyw podaje własny zestaw z assets/img/icons. */
 add_action( 'wp_head', function () {
 	if ( function_exists( 'has_site_icon' ) && has_site_icon() ) {
 		return;
 	}
 	$u = GC_URI . '/assets/img/icons/';
-	echo '<link rel="icon" href="' . esc_url( $u . 'favicon.ico?v=3' ) . '" sizes="48x48">' . "\n";
-	echo '<link rel="icon" type="image/png" href="' . esc_url( $u . 'favicon-32.png?v=3' ) . '" sizes="32x32">' . "\n";
-	echo '<link rel="icon" type="image/png" href="' . esc_url( $u . 'icon-192.png?v=3' ) . '" sizes="192x192">' . "\n";
-	echo '<link rel="apple-touch-icon" href="' . esc_url( $u . 'apple-touch-icon.png?v=3' ) . '" sizes="180x180">' . "\n";
+	echo '<link rel="icon" href="' . esc_url( $u . 'favicon.ico?v=4' ) . '" sizes="48x48">' . "\n";
+	echo '<link rel="icon" type="image/png" href="' . esc_url( $u . 'favicon-32.png?v=4' ) . '" sizes="32x32">' . "\n";
+	echo '<link rel="icon" type="image/png" href="' . esc_url( $u . 'icon-192.png?v=4' ) . '" sizes="192x192">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( $u . 'apple-touch-icon.png?v=4' ) . '" sizes="180x180">' . "\n";
 }, 2 );
 
 /* ---------- Układ Astry: bez paska bocznego, pełna szerokość, własny nagłówek i stopka ---------- */
