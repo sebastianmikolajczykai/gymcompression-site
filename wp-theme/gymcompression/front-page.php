@@ -162,7 +162,7 @@ $gc_best_url = gc_cat_url( 'zestawy-kompresyjne-meskie-2w1' );
 		<button class="rail__btn rail__btn--prev" type="button" aria-label="Poprzednie kategorie" disabled><?php echo gc_icon( 'prev' ); // phpcs:ignore ?></button>
 		<nav class="rail__track uses" aria-label="Wybierz według sportu">
 			<?php foreach ( $gc_uses as $i => $u ) : ?>
-				<a class="use" href="<?php echo esc_url( $u['url'] ); ?>"><img src="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp?v=2' ); ?>" srcset="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp?v=2' ); ?> 320w, <?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-640.webp?v=2' ); ?> 640w" sizes="(max-width: 760px) 60vw, 24vw" width="320" height="400" alt="" loading="<?php echo $i < 5 ? 'eager' : 'lazy'; ?>" decoding="async"><span class="use__label"><?php echo esc_html( $u['label'] ); ?></span></a>
+				<a class="use" href="<?php echo esc_url( $u['url'] ); ?>"><img src="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp?v=2' ); ?>" srcset="<?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-320.webp?v=2' ); ?> 320w, <?php echo esc_url( $gc_img . 'uz/' . $u['img'] . '-640.webp?v=2' ); ?> 640w" sizes="(max-width: 760px) 50vw, 24vw" width="320" height="400" alt="" loading="<?php echo $i < 5 ? 'eager' : 'lazy'; ?>" decoding="async"><span class="use__label"><?php echo esc_html( $u['label'] ); ?></span></a>
 			<?php endforeach; ?>
 		</nav>
 		<button class="rail__btn rail__btn--next" type="button" aria-label="Następne kategorie"><?php echo gc_icon( 'next' ); // phpcs:ignore ?></button>

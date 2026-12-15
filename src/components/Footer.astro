@@ -13,10 +13,10 @@ const year = new Date().getFullYear();
 const tel = company.phone.replace(/[^\d+]/g, '');
 ---
 <ul class="wrap perks" aria-label={t(L, 'Zakupy w Gym Compression')}>
-  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4.2l3.3 3.4V16h-7.5z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><strong>{t(L, 'Darmowa dostawa')}</strong><span>{t(L, 'do Paczkomatu InPost i punktu DPD')}</span></li>
-  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><strong>{t(L, 'Wysyłka tego samego dnia')}</strong><span>{t(L, 'InPost do 13:30, DPD do 15:30')}</span></li>
-  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg><strong>{t(L, 'Łatwe zwroty')}</strong><span><a href={href('refund_returns')}>{t(L, '14 dni na zwrot')}</a></span></li>
-  <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><strong>{t(L, 'Bezpieczne płatności')}</strong><span>{t(L, 'online przez Przelewy24')}</span></li>
+  <li><a class="perks__i" href={href('wysylka-i-dostawa')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4.2l3.3 3.4V16h-7.5z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><strong>{t(L, 'Darmowa dostawa')}</strong><span>{t(L, 'do Paczkomatu InPost i punktu DPD')}</span></a></li>
+  <li><a class="perks__i" href={href('wysylka-i-dostawa')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><strong>{t(L, 'Wysyłka tego samego dnia')}</strong><span>{t(L, 'InPost do 13:30, DPD do 15:30')}</span></a></li>
+  <li><a class="perks__i" href={href('refund_returns')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg><strong>{t(L, 'Łatwe zwroty')}</strong><span>{t(L, '14 dni na zwrot')}</span></a></li>
+  <li><a class="perks__i" href={`${href('regulamin')}#:~:text=Przelewy24`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><strong>{t(L, 'Bezpieczne płatności')}</strong><span>{t(L, 'online przez Przelewy24')}</span></a></li>
 </ul>
 <footer class="ftr">
   <div class="wrap">

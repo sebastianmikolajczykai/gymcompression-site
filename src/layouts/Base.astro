@@ -154,8 +154,10 @@ const org = {
         var tr = r.querySelector('.rail__track'), pv = r.querySelector('.rail__btn--prev'), nx = r.querySelector('.rail__btn--next');
         if (!tr || !pv || !nx) return;
         function upd() { pv.disabled = tr.scrollLeft < 4; nx.disabled = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4; }
-        pv.addEventListener('click', function () { tr.scrollBy({ left: -tr.clientWidth, behavior: 'smooth' }); });
-        nx.addEventListener('click', function () { tr.scrollBy({ left: tr.clientWidth, behavior: 'smooth' }); });
+        // Krok = widoczna szerokość bez marginesów wewnętrznych + odstęp, więc po kliknięciu zawsze widać pełne kafelki (telefon: dokładnie dwa)
+        function step() { var cs = getComputedStyle(tr); return tr.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0) + (parseFloat(cs.columnGap) || 0); }
+        pv.addEventListener('click', function () { tr.scrollBy({ left: -step(), behavior: 'smooth' }); });
+        nx.addEventListener('click', function () { tr.scrollBy({ left: step(), behavior: 'smooth' }); });
         tr.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); upd();
       });
       // Menu mobilne: szuflada z zakładkami (Menu, Pomoc, Ustawienia) i podmenu na drugim ekranie

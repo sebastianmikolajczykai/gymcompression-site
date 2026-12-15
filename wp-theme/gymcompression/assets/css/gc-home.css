@@ -101,7 +101,7 @@
 
   /* Kafelki kategorii: zdjęcie, podpis wersalikami z czerwoną kreską */
   /* Kategorie według zastosowania wzorem sport2000: duże zdjęcia 4:5 z podpisem na dole, 5 w rzędzie na komputerze,
-     jeden rząd przewijany strzałkami (5 widocznych) albo palcem na telefonie (2 i kawałek trzeciego) */
+     jeden rząd przewijany strzałkami (5 widocznych) albo palcem na telefonie (dokładnie 2 pełne) */
   .uses-wrap { padding-top: var(--s-5); }
   .uses.rail__track { grid-auto-columns: calc((100% - 3 * var(--s-3)) / 4); gap: var(--s-3); }
   .uses-rail .rail__btn { top: calc(50% - 1.5rem); }
@@ -138,8 +138,8 @@
   .slide__copy .btn-pill { pointer-events: auto; }
   @media (max-width: 760px) {
     .uses-wrap { padding-top: var(--s-3); }
-    /* Jak sport2000.pl na telefonie: duży kafelek (ok. 1,6 widoczne), strzałka dalej */
-    .uses.rail__track { grid-auto-columns: 60%; gap: var(--s-2); }
+    /* 15.12.2026 (Sebastian): dokładnie dwa pełne kafelki na ekranie, strzałka przesuwa o kolejne dwa */
+    .uses.rail__track { grid-auto-columns: calc((100% - var(--s-2)) / 2); gap: var(--s-2); margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
     .uses-rail .rail__btn { display: grid; width: 2.5rem; height: 2.5rem; top: calc(50% - 1.25rem); }
     .uses-rail .rail__btn[disabled] { display: none; }
     .use__label { left: .6rem; right: .4rem; bottom: .65rem; gap: .3rem; font-size: clamp(.85rem, 3.6vw, 1.05rem); }
