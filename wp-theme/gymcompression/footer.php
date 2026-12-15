@@ -37,16 +37,26 @@ $gc_list = function ( $rows ) {
 	}
 };
 $gc_ret = gc_page_url( 'refund_returns' );
+$gc_ship = gc_page_url( 'wysylka-i-dostawa' );
+$gc_reg = gc_page_url( 'regulamin' );
+// Cały kafelek korzyści jest linkiem (gdy strony nie ma, zostaje zwykły tekst). Płatności: regulamin, przewinięty do Przelewy24.
+$gc_perk = function ( $url, $inner ) {
+	if ( $url ) {
+		echo '<a class="perks__i" href="' . esc_url( $url ) . '">' . $inner . '</a>';
+	} else {
+		echo '<div class="perks__i">' . $inner . '</div>';
+	}
+};
 ?>
 	<?php astra_content_bottom(); ?>
 	</div><!-- .ast-container -->
 </div><!-- #content -->
 <?php astra_content_after(); ?>
 <ul class="wrap perks" aria-label="Zakupy w Gym Compression">
-	<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4.2l3.3 3.4V16h-7.5z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><strong>Darmowa dostawa</strong><span>do Paczkomatu InPost i punktu DPD</span></li>
-	<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><strong>Wysyłka tego samego dnia</strong><span>InPost do 13:30, DPD do 15:30</span></li>
-	<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg><strong>Łatwe zwroty</strong><span><?php if ( $gc_ret ) : ?><a href="<?php echo esc_url( $gc_ret ); ?>">14 dni na zwrot</a><?php else : ?>14 dni na zwrot<?php endif; ?></span></li>
-	<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><strong>Bezpieczne płatności</strong><span>online przez Przelewy24</span></li>
+	<li><?php $gc_perk( $gc_ship, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4.2l3.3 3.4V16h-7.5z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><strong>Darmowa dostawa</strong><span>do Paczkomatu InPost i punktu DPD</span>' ); ?></li>
+	<li><?php $gc_perk( $gc_ship, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><strong>Wysyłka tego samego dnia</strong><span>InPost do 13:30, DPD do 15:30</span>' ); ?></li>
+	<li><?php $gc_perk( $gc_ret, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg><strong>Łatwe zwroty</strong><span>14 dni na zwrot</span>' ); ?></li>
+	<li><?php $gc_perk( ( $gc_reg ? $gc_reg . '#:~:text=Przelewy24' : '' ), '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><strong>Bezpieczne płatności</strong><span>online przez Przelewy24</span>' ); ?></li>
 </ul>
 <footer class="ftr">
 	<div class="wrap">
