@@ -25,6 +25,11 @@ add_filter( 'woocommerce_add_to_cart_fragments', function ( $f ) {
 } );
 
 /* ---------- Lista produktów ---------- */
+// Sortowanie: tylko domyślne i po cenie w obie strony (Sebastian 16.12.2026).
+// „relevance” zostaje w wynikach wyszukiwania. Strony /sport/* mają własną kolejność i nie używają tej listy.
+add_filter( 'woocommerce_catalog_orderby', function ( $o ) {
+	return array_intersect_key( $o, array_flip( array( 'relevance', 'menu_order', 'price', 'price-desc' ) ) );
+}, 999 );
 add_filter( 'loop_shop_columns', fn() => 4, 999 );
 add_filter( 'loop_shop_per_page', fn() => 24, 999 );
 add_filter( 'woocommerce_output_related_products_args', function ( $a ) {

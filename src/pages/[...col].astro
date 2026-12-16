@@ -39,8 +39,9 @@ const sideParent = children.length ? c : parent;
 // Na stronach według zastosowania boczna lista to pozostałe sporty.
 const side = c.ids ? collections.filter((x) => x.ids) : sideParent ? [sideParent, ...collections.filter((x) => x.parent === sideParent.path)] : [c];
 const sideAll = !c.ids && side.length > 1;
-// Strony według zastosowania mają własną kolejność produktów: domyślne sortowanie „Polecane”.
-const sortOpts = [...(c.ids ? [['rec', 'Polecane']] : []), ['new', 'Najnowsze'], ['asc', 'Cena: od najniższej'], ['desc', 'Cena: od najwyższej']];
+// Sortowanie jak w sklepie: domyślne i po cenie w obie strony (Sebastian 16.12.2026).
+// Domyślne to na stronach według zastosowania własna kolejność („rec”), na pozostałych od najnowszych („new”).
+const sortOpts = [[c.ids ? 'rec' : 'new', 'Domyślne sortowanie'], ['asc', 'Cena: od najniższej'], ['desc', 'Cena: od najwyższej']];
 ---
 <Base title={title} description={description} path={c.path} noindex={c.noindex} activeNav={activeNav}
   jsonld={[breadcrumbLd(ldCrumbs), itemListLd(items.map((p) => ({ url: abs(lp(L, productPath(p))), name: pname(L, p.name) })))]}>
