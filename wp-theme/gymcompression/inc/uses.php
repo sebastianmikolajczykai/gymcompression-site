@@ -103,6 +103,14 @@ add_action( 'template_redirect', function () {
 		status_header( 404 );
 	}
 } );
+// All in One SEO traktuje /sport/<zastosowanie>/ jak stronę bloga (zły tytuł, rel="next" na nieistniejącą stronę 2).
+// Na tych stronach wyłączamy jego wyjście; tytuł, opis i canonical ustawia motyw poniżej.
+add_filter( 'aioseo_disable', function ( $d ) {
+	return gc_current_use() ? true : $d;
+} );
+add_filter( 'aioseo_disable_title_rewrites', function ( $d ) {
+	return gc_current_use() ? true : $d;
+} );
 add_filter( 'pre_get_document_title', function ( $t ) {
 	$u = gc_current_use();
 	return $u ? gc_uses()[ $u ]['h1'] . ' | ' . get_bloginfo( 'name' ) : $t;

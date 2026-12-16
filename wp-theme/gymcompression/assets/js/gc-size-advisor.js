@@ -19,6 +19,7 @@
 		byTable: 'Według tabeli: {s}.',
 		why: 'Odzież kompresyjna ma ściśle przylegać, dlatego zwykle polecamy rozmiar o jeden mniejszy niż w tabeli. Jeśli wolisz luźniejszy krój, wybierz rozmiar z tabeli.',
 		same: 'To najmniejszy rozmiar w tabeli, więc rekomendacja jest taka sama.',
+		sameNa: 'Mniejszego rozmiaru nie ma w tym produkcie, więc polecamy rozmiar z tabeli.',
 		recK: 'Rozmiar dla dziecka',
 		sameK: 'Wzrost i waga wskazują ten sam rozmiar.',
 		diffK: 'Według wzrostu: {a}, według wagi: {b}. Polecamy większy, bo dziecko rośnie, a materiał jest elastyczny.',
@@ -90,7 +91,7 @@
 			var pool = avail.length ? avail : d.table.map( function ( r ) { return r.size; } );
 			var rec = lower && pool.indexOf( lower ) > -1 ? lower : size;
 			var row = d.table.filter( function ( r ) { return r.size === size; } )[ 0 ];
-			var text = esc( MSG.forx.replace( '{h}', h ).replace( '{w}', w ) + ' ' + ( rec === size ? MSG.same : MSG.why ) ) +
+			var text = esc( MSG.forx.replace( '{h}', h ).replace( '{w}', w ) + ' ' + ( rec === size ? ( lower ? MSG.sameNa : MSG.same ) : MSG.why ) ) +
 				'<span class="sa__tbl">' + esc( MSG.byTable.replace( '{s}', size ) ) + '</span>' + ( row ? esc( MSG.range.replace( '{s}', size ).replace( '{h}', row.height ).replace( '{c}', row.chest ) ) : '' );
 			show( rec, MSG.rec, text );
 		}

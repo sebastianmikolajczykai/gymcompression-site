@@ -65,7 +65,7 @@ function gc_nav() {
 	$sets[] = array( 'label' => 'Edycja Spartan', 'url' => gc_search_url( 'Spartan' ) );
 
 	$items = array(
-		array( 'label' => 'Nowości', 'url' => add_query_arg( 'orderby', 'date', gc_shop_url() ) ),
+		array( 'label' => 'Nowości', 'url' => gc_search_url( 'Spartan' ) ), // jak „Zobacz wszystko” w sekcji Nowości; bez ?orderby=date (16.12.2026)
 		array(
 			'label' => 'Męskie',
 			'url'   => gc_cat_url( 'odziez-meska' ),
