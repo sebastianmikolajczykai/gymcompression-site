@@ -115,6 +115,45 @@
 		document.querySelectorAll( '.cart-btn' ).forEach( function ( b ) { b.classList.remove( 'is-bump' ); void b.offsetWidth; b.classList.add( 'is-bump' ); } );
 		open();
 	}
+	/* ---------- Statystyki: dodanie do koszyka (16.12.2026) ----------
+	 * Przy zwykłym dodaniu WooCommerce przeładowuje stronę i dopiero tam Site Kit (GA4) oraz PixelYourSite (Meta)
+	 * zapisują to zdarzenie. Formularz idzie w tle, więc wysyłamy je sami, po udanym dodaniu:
+	 * GA4 add_to_cart z danymi, które WooCommerce wpisał w odpowiedź strony (wcdata.add_to_cart, format Site Kit),
+	 * Meta AddToCart tylko gdy piksel jest już załadowany, czyli po zgodzie na marketing. Bez zgody nic nie idzie. */
+	function track( doc, form, qty, cart ) {
+		try {
+			var sk = window._googlesitekit, wc = sk && sk.wcdata, a = null;
+			if ( doc && sk && typeof sk.gtagEvent === 'function' && wc && wc.eventsToTrack && wc.eventsToTrack.indexOf( 'add_to_cart' ) > -1 ) {
+				doc.querySelectorAll( 'script' ).forEach( function ( s ) {
+					var m = ! a && s.textContent.match( /wcdata\.add_to_cart\s*=\s*(\{[\s\S]*?\});/ );
+					if ( m ) { try { a = JSON.parse( m[ 1 ] ); } catch ( x ) {} }
+				} );
+			}
+			if ( a ) {
+				var unit = Math.pow( 10, null != wc.currencyMinorUnit ? wc.currencyMinorUnit : 2 ), price = parseInt( a.price, 10 ) / unit, n = a.quantity || qty;
+				var item = { item_id: a.id, item_name: a.name, price: price, quantity: n };
+				if ( a.variation ) item.item_variant = a.variation;
+				( a.categories || [] ).forEach( function ( c, i ) { item[ i ? 'item_category' + ( i + 1 ) : 'item_category' ] = c.name; } );
+				sk.gtagEvent( 'add_to_cart', { value: Math.round( price * n * 100 ) / 100, currency: wc.currency || 'PLN', items: [ item ], googlesitekit_event_provider: 'woocommerce' } );
+			}
+		} catch ( x ) {}
+		try {
+			if ( typeof window.fbq !== 'function' ) return;
+			var pid = Number( ( form.querySelector( 'input[name=variation_id]' ) || {} ).value || 0 ) || Number( ( form.querySelector( '[name=add-to-cart]' ) || {} ).value || 0 );
+			var it = null;
+			( cart.items || [] ).forEach( function ( i ) { if ( i.id === pid ) it = i; } );
+			if ( ! it ) return;
+			var minor = Math.pow( 10, it.prices && null != it.prices.currency_minor_unit ? it.prices.currency_minor_unit : 2 );
+			var nm = document.createElement( 'div' ); nm.innerHTML = it.name;
+			var id = String( pid );
+			var eid = window.crypto && crypto.randomUUID ? crypto.randomUUID() : 'gc-' + Date.now() + '-' + Math.random().toString( 36 ).slice( 2 );
+			window.fbq( 'track', 'AddToCart', {
+				content_ids: [ id ], content_type: 'product', content_name: nm.textContent.trim(),
+				contents: [ { id: id, quantity: qty } ],
+				value: Math.round( Number( it.prices.price ) / minor * qty * 100 ) / 100, currency: ( it.prices && it.prices.currency_code ) || 'PLN',
+			}, { eventID: eid } );
+		} catch ( x ) {}
+	}
 	function showErr( msgs ) {
 		box.classList.add( 'is-err' );
 		$( '[data-added-err]' ).textContent = msgs.join( ' ' ) || D.fail;
@@ -145,9 +184,9 @@
 		// Błąd sieci przed odpowiedzią: zwykła wysyłka formularza. Po odpowiedzi już nigdy nie wysyłamy drugi raz (bez podwójnego dodania).
 		sent.then( function ( r ) { return r.text(); }, function () { plain(); return null; } ).then( function ( html ) {
 			if ( null === html ) return;
-			var errs = [];
+			var errs = [], doc = null;
 			try {
-				var doc = new DOMParser().parseFromString( html, 'text/html' );
+				doc = new DOMParser().parseFromString( html, 'text/html' );
 				doc.querySelectorAll( '.woocommerce-error a, .wc-block-components-notice-banner.is-error a' ).forEach( function ( a ) { a.remove(); } ); // link „Zobacz koszyk” z komunikatu: przycisk jest w panelu
 				doc.querySelectorAll( '.woocommerce-error, .wc-block-components-notice-banner.is-error' ).forEach( function ( box ) {
 					var li = box.querySelectorAll( 'li' );
@@ -161,6 +200,7 @@
 			] ).then( function ( res ) {
 				done();
 				try { showOk( form, qty, res[ 0 ] || {} ); } catch ( x ) { open(); }
+				track( doc, form, qty, res[ 0 ] || {} );
 				// Zdarzenie jak przy zwykłym dodaniu AJAX WooCommerce: odświeża mini koszyk i daje znać wtyczkom (np. statystykom).
 				if ( window.jQuery && res[ 1 ] && res[ 1 ].fragments ) {
 					window.jQuery( document.body ).trigger( 'added_to_cart', [ res[ 1 ].fragments, res[ 1 ].cart_hash, window.jQuery( btn ) ] );
