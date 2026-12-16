@@ -97,6 +97,13 @@
 .gc.single-product .related > h2, .gc.single-product .upsells > h2 { font-size: var(--t-xl); margin: var(--s-6) 0 var(--s-4); }
 @media (max-width: 760px) { .gc.single-product .product_title { font-size: 1.6rem; } }
 
+/* Galeria bez „skoku” strony (16.12.2026): wtyczka Product Gallery Slider ukrywa zdjęcia (display:none w slick.css),
+ * dopóki jej skrypt nie wystartuje, a potem galeria wskakuje i spycha nazwę, cenę i przycisk o ok. 400 px (CLS 0,42 na telefonie).
+ * Do startu pokazujemy pierwsze zdjęcie i rezerwujemy miejsce na pasek miniatur (4 w rzędzie). Po starcie działa jak dotąd. */
+.wpgs-for:not(.slick-initialized) { display: block; }
+.wpgs-for:not(.slick-initialized) > *:not(:first-child) { display: none; }
+.wpgs-nav:not(.slick-initialized) { display: block; aspect-ratio: 4 / 1; overflow: hidden; visibility: hidden; }
+
 /* ---------- Koszyk i kasa (bloki WooCommerce) ---------- */
 /* Pasek darmowej dostawy kurierem: tekst, pasek postępu, dopisek o Paczkomacie. Ten sam wygląd w prototypie (FreeShipBar.astro). */
 .gc .gc-free { display: grid; gap: .5rem; margin: 0 0 var(--s-4); padding: .85rem 1rem; border: 1px solid var(--line); background: var(--chalk); font-size: var(--t-sm); color: var(--ink); }

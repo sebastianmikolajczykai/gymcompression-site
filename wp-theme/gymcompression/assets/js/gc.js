@@ -111,3 +111,37 @@
     document.addEventListener('click', function (e) { if (!form.contains(e.target)) hide(); });
   });
 })();
+
+/* Kasa: błędny kod rabatowy nie blokuje zamówienia po cichu (16.12.2026).
+   W kasie blokowej WooCommerce nieistniejący kod zostaje w polu jako błąd i przycisk „Kupuję i płacę” nic nie robi, bez komunikatu.
+   Przy pierwszym kliknięciu usuwamy błędny kod i nad przyciskiem piszemy, co się stało. Drugie kliknięcie składa zamówienie bez rabatu.
+   Poprawny kod działa jak dotąd. */
+(function () {
+  'use strict';
+  if (!document.querySelector('.wp-block-woocommerce-checkout, .wc-block-checkout')) return;
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.wc-block-components-checkout-place-order-button');
+    if (!btn) return;
+    var d = window.wp && window.wp.data;
+    if (!d || !d.select || !d.dispatch) return;
+    var v = d.select('wc/store/validation');
+    if (!v || !v.getValidationError || !v.getValidationError('coupon')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    d.dispatch('wc/store/validation').clearValidationError('coupon');
+    var inp = document.querySelector('.wc-block-components-totals-coupon__input input');
+    if (inp) {
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set.call(inp, '');
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    var host = btn.parentNode;
+    if (host && !host.querySelector('.gc-coupon-note')) {
+      var p = document.createElement('p');
+      p.className = 'gc-coupon-note';
+      p.setAttribute('role', 'alert');
+      p.textContent = 'Wpisany kod rabatowy jest nieprawidłowy, więc go usunęliśmy. Kliknij jeszcze raz, aby złożyć zamówienie bez rabatu.';
+      p.style.cssText = 'margin:0 0 .75em;font-size:.9em;color:#b3261e';
+      host.insertBefore(p, btn);
+    }
+  }, true);
+})();
