@@ -48,12 +48,12 @@ const IMG = (base: string) => ({ base, w: 1440, h: 1800 });
 // „Zestawy na trening w terenie” zastąpione przez „Trening na świeżym powietrzu” i „Bluza z kapturem na poranny bieg”, dodane „Na trening i na co dzień”.
 // 14.12.2026: slajd Spartan pokazywał zestaw Gym Compression Obsidian Black (uwaga Gorilla S.H.O.P w grupie Telegram), teraz 5w1 Spartan Grey & Camo.
 const slides = [
-  { img: IMG('2026-04-spartan-grey-and-camo-spodenki-2'), wide: 'spartan', mpos: 'center 25%', eyebrow: 'Edycja Spartan', title: 'Kompresja na ciężki trening', cta: 'Zobacz Spartan', path: 'zestawy-kompresyjne/spartan' },
+  { img: IMG('2026-04-spartan-grey-and-camo-spodenki-2'), wide: 'spartan', mpos: 'center 25%', eyebrow: 'Nowości', title: 'Kompresja na ciężki trening', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
   { img: { base: '2025-10-gymcompression-zestaw-meski-4w1-eclipse-grey-legginsy', w: 1440, h: 2160 }, wide: 'outdoor', mpos: 'center 30%', eyebrow: 'Outdoor', title: 'Trening na świeżym powietrzu', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
   { img: { base: 'allegro-3w1-gym-compression-noir-fit-bluza-koszulka-legginsy-4', w: 1440, h: 2161 }, wide: 'codzien', mpos: 'center 30%', eyebrow: 'Damskie Noir Fit', title: 'Na trening i na co dzień', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
   { img: IMG('hero-sporty-walki-hq'), hq: true, wide: 'sporty-walki', mpos: 'center 45%', eyebrow: 'Sporty walki i MMA', title: 'Rashguardy na sparing i trening', cta: 'Zobacz rashguardy', path: 'rashguardy' },
   { img: IMG('hero-damski-zestaw-caly'), wide: 'damskie', mpos: 'center 30%', eyebrow: 'Damskie', title: 'Kompresja dla kobiet', cta: 'Zobacz damskie', path: 'odziez-kompresyjna-damska' },
-  { img: { base: 'allegro-5w1-spartan-dzieciecy-9', w: 1066, h: 1600 }, wide: 'dzieci', mpos: 'center 20%', eyebrow: 'Dla dzieci', title: 'Zestaw 5w1 Spartan dla dzieci', cta: 'Zobacz dziecięce', path: 'odziez-kompresyjna-dziecieca' },
+  { img: { base: 'allegro-5w1-spartan-dzieciecy-9', w: 1066, h: 1600 }, wide: 'dzieci', mpos: 'center 20%', eyebrow: 'Dla dzieci', title: 'Zestaw 5w1 dla dzieci', cta: 'Zobacz dziecięce', path: 'odziez-kompresyjna-dziecieca' },
   { img: IMG('hero-zestaw-meski-caly'), wide: 'zestawy', mpos: 'center 30%', eyebrow: 'Zestawy od 2w1 do 7w1', title: 'Cały strój treningowy w jednym zestawie', cta: 'Zobacz zestawy', path: 'zestawy-kompresyjne' },
   { img: IMG('2025-11-gymcompression-zestaw-meski-5w1-obsidian-black-legginsy-2'), wide: 'bieg', mpos: 'center 30%', eyebrow: 'Bieganie', title: 'Bluza z kapturem na poranny bieg', cta: 'Zobacz bluzy', path: 'bluzy-kompresyjne' },
 ];
@@ -80,13 +80,12 @@ const uses: { img: string; label: string; path: string }[] = [
 // 12.12.2026 (Sebastian): pod banerem dwie marki zamiast pasku 2w1 do 7w1.
 // 13.12.2026 (Sebastian): same logotypy, bez ramek i podpisów. Spartan nie ma pliku logo, więc napis fontem nagłówków.
 const brands = [
-  { name: 'Gym Compression', path: 'zestawy-kompresyjne/gym-compression', logo: '/img/logo-black-white-bg.png' },
-  { name: 'Spartan', path: 'zestawy-kompresyjne/spartan', logo: '' },
+  { name: 'Gym Compression', path: 'sklep', logo: '/img/logo-black-white-bg.png' },
 ].map((b) => ({ ...b, col: byPath(b.path)! }));
 const setItems = inCollection(byPath('zestawy-kompresyjne')!).filter((p) => p.inStock).slice(0, 12);
 // Nowości: zestawy Spartan, od największych (5w1, 4w1, 3w1, 2w1). Wybór Sebastiana 12.12.2026.
 const setSize = (p: { name: string }) => Number(p.name.match(/^(\d)w1/)?.[1] || 0);
-const newestRail = inCollection(byPath('zestawy-kompresyjne/spartan')!).filter((p) => p.inStock && setSize(p) > 0).sort((a, b) => setSize(b) - setSize(a)).slice(0, 12);
+const newestRail = inCollection(byPath('zestawy-kompresyjne')!).filter((p) => /spartan/i.test(p.name) && p.inStock && setSize(p) > 0).sort((a, b) => setSize(b) - setSize(a)).slice(0, 12);
 // Bestsellery: zestawy 2w1 (wskazanie Sebastiana 12.12.2026, nie dane sprzedaży; do potwierdzenia z Danielem).
 const bestRail = inCollection(byPath('zestawy-kompresyjne/2w1')!).filter((p) => p.inStock).slice(0, 12);
 const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk' ? n.replace('w', ' в ') : n);
@@ -149,7 +148,7 @@ const setName = (n: string) => (L === 'en' ? n.replace('w', '-in-') : L === 'uk'
 
   <section class="section" aria-labelledby="new-h">
     <div class="wrap">
-      <div class="section__head"><h2 id="new-h">{t(L, 'Nowości')}</h2><a class="link-u" href={href('zestawy-kompresyjne/spartan')}>{t(L, 'Zobacz wszystko')}</a></div>
+      <div class="section__head"><h2 id="new-h">{t(L, 'Nowości')}</h2><a class="link-u" href={href('zestawy-kompresyjne')}>{t(L, 'Zobacz wszystko')}</a></div>
       <Rail items={newestRail} label={t(L, 'Nowości')} />
     </div>
   </section>

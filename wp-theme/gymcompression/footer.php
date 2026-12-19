@@ -9,7 +9,6 @@ $gc_shop = array(
 	array( 'Odzież damska', gc_cat_url( 'odziez-damska' ) ),
 	array( 'Odzież dziecięca', gc_kids_url() ),
 	array( 'Zestawy kompresyjne', gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
-	array( 'Edycja Spartan', gc_search_url( 'Spartan' ) ),
 	array( 'Rashguardy z długim rękawem', gc_cat_url( 'rashguardy-dlugi-rekaw' ) ),
 	array( 'Rashguardy z krótkim rękawem', gc_cat_url( 'rashguardy-krotki-rekaw' ) ),
 	array( 'Legginsy kompresyjne', gc_cat_url( 'legginsy' ) ),

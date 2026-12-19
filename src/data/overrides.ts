@@ -71,7 +71,7 @@ export const pageOverrides: Record<string, { title?: string; html?: string; seoD
 <ul><li>Paczkomat: <strong>0 zł</strong></li><li>Kurier: <strong>9,99 zł</strong></li><li>Za pobraniem: <strong>14,99 zł</strong></li></ul>
 <h4>DPD</h4>
 <ul><li>Punkt odbioru: <strong>0 zł</strong></li><li>Kurier: <strong>9,99 zł</strong></li><li>Za pobraniem: <strong>14,99 zł</strong></li></ul>
-<p>Przy zamówieniu od <strong>300 zł</strong> kurier i dostawa za pobraniem są za darmo. Paczkomat InPost i punkt DPD są za darmo przy każdej kwocie.</p>
+<p>Przy zamówieniu od <strong>250 zł</strong> kurier i dostawa za pobraniem są za darmo. Paczkomat InPost i punkt DPD są za darmo przy każdej kwocie.</p>
 <hr>
 <h4>Wysyłka tego samego dnia</h4>
 <p>Wysyłamy tego samego dnia roboczego, jeśli złożysz i opłacisz zamówienie do <strong>13:30</strong> przy dostawie InPost albo do <strong>15:30</strong> przy dostawie DPD. Zamówienia złożone później wysyłamy następnego dnia roboczego.</p>

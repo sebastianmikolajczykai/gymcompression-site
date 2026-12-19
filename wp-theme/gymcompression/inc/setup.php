@@ -27,8 +27,8 @@ function gc_apply_shop_settings() {
 		}
 	}
 	if ( false === get_option( 'gc_free_shipping_min', false ) ) {
-		update_option( 'gc_free_shipping_min', '300' );
-		$log[] = 'gc_free_shipping_min=300';
+		update_option( 'gc_free_shipping_min', '250' );
+		$log[] = 'gc_free_shipping_min=250';
 	}
 
 	// Strony WooCommerce: polskie nazwy i adresy; Moje konto musi być publiczne, inaczej klient nie zaloguje się ani nie założy konta.

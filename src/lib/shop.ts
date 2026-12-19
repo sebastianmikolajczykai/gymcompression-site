@@ -109,7 +109,9 @@ export const isDraft = isPreview || process.env.DRAFT === '1';
 export const isShowcase = process.env.SHOWCASE === '1';
 export const showBanner = isDraft && !isShowcase;
 
-export const line = (p: { name: string }) => (/spartan/i.test(p.name) ? 'Spartan' : 'Gym Compression');
+// 19.12.2026: na stronie zawsze marka Gym Compression (bez napisu Spartan). Linia z nazwy zostaje tylko do „ten sam wzór”.
+const lineOf = (p: { name: string }) => (/spartan/i.test(p.name) ? 'Spartan' : 'Gym Compression');
+export const line = (_p: { name: string }) => 'Gym Compression';
 export const inCollection = (c: Collection) => c.ids ? c.ids.map((id) => products.find((p) => p.id === id)).filter((p): p is (typeof products)[number] => !!p && p.inStock) : products.filter((p) => p.categories.some((s) => c.woo.includes(s)) && !(c.exclude && p.categories.some((s) => c.exclude!.includes(s))) && (!c.line || line(p) === c.line));
 export const catBySlug = (s: string) => categories.find((c) => c.slug === s);
 export const productPath = (p: Product) => `product/${p.slug}`;
@@ -130,7 +132,7 @@ export function design(p: { name: string }): string | null {
 }
 export const sameDesign = (p: Product) => {
   const d = design(p);
-  return d ? products.filter((x) => x.id !== p.id && x.inStock && line(x) === line(p) && design(x) === d) : [];
+  return d ? products.filter((x) => x.id !== p.id && x.inStock && lineOf(x) === lineOf(p) && design(x) === d) : [];
 };
 
 // Pierwsza kolekcja "liść", do której należy produkt (okruszki, linki "wróć").

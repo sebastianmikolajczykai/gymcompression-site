@@ -8,7 +8,7 @@ const L = langOf(Astro.url.pathname);
 const href = (p: string) => hrefPl(p, L);
 // Strony pomocy i prawne mają wersje EN/UA; tylko blog jest po polsku.
 const plOnly = L !== 'pl' ? ` (${t(L, 'po polsku')})` : '';
-const shop = ['odziez-kompresyjna-meska', 'odziez-kompresyjna-damska', 'odziez-kompresyjna-dziecieca', 'zestawy-kompresyjne', 'zestawy-kompresyjne/spartan', 'rashguardy', 'legginsy-kompresyjne', 'spodenki-kompresyjne', 'bluzy-kompresyjne'].map((p) => collections.find((c) => c.path === p)!);
+const shop = ['odziez-kompresyjna-meska', 'odziez-kompresyjna-damska', 'odziez-kompresyjna-dziecieca', 'zestawy-kompresyjne', 'rashguardy', 'legginsy-kompresyjne', 'spodenki-kompresyjne', 'bluzy-kompresyjne'].map((p) => collections.find((c) => c.path === p)!);
 const year = new Date().getFullYear();
 const tel = company.phone.replace(/[^\d+]/g, '');
 ---

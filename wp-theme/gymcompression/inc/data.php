@@ -61,11 +61,10 @@ function gc_nav() {
 	foreach ( array( '2w1', '3w1', '4w1', '5w1', '7w1' ) as $n ) {
 		$sets[] = array( 'label' => 'Zestawy ' . $n, 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie-' . $n ) );
 	}
-	$sets[] = array( 'label' => 'Gym Compression', 'url' => gc_search_url( 'Gym Compression' ) );
-	$sets[] = array( 'label' => 'Edycja Spartan', 'url' => gc_search_url( 'Spartan' ) );
+	// 19.12.2026: bez osobnych linków marek (Gym Compression, Edycja Spartan), na stronie zostaje sama marka Gym Compression.
 
 	$items = array(
-		array( 'label' => 'Nowości', 'url' => gc_search_url( 'Spartan' ) ), // jak „Zobacz wszystko” w sekcji Nowości; bez ?orderby=date (16.12.2026)
+		array( 'label' => 'Nowości', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ), // jak „Zobacz wszystko” w sekcji Nowości (19.12.2026 bez wyszukiwania „Spartan”)
 		array(
 			'label' => 'Męskie',
 			'url'   => gc_cat_url( 'odziez-meska' ),
