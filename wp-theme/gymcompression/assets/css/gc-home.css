@@ -8,7 +8,9 @@
   .slide { position: relative; flex: 0 0 100%; height: clamp(24rem, 41.6vw, 36rem); overflow: hidden; user-select: none; -webkit-user-select: none; }
   /* Komputer: rozmyte tło (scripts/hero/make-hero.py) + cały pionowy kadr zdjęcia na pełną wysokość banera,
      dzięki czemu przy żadnej szerokości ekranu nie ucina głów. */
-  .slide__img { position: absolute; z-index: 1; top: 0; left: 68%; height: 100%; width: auto; max-width: none; translate: -50% 0; object-fit: contain;
+  /* 16.12.2026 (uwagi Michała): każde zdjęcie w tym samym kadrze 4:5, bez pasów po bokach; zdjęcia w innym formacie
+     przycinane od góry i dołu według --pos (ustawiane per slajd w front-page.php). Nowe zdjęcie: najlepiej 1600x2000 px (4:5). */
+  .slide__img { position: absolute; z-index: 1; top: 0; left: 68%; height: 100%; width: auto; aspect-ratio: 4 / 5; max-width: none; translate: -50% 0; object-fit: cover; object-position: var(--pos, 50% 50%);
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
   @media (min-width: 761px) {
     .slide::before { content: ""; position: absolute; inset: 0; background: #181516 var(--bg) center / cover no-repeat; }
@@ -64,7 +66,7 @@
     /* Telefon (12.12.2026, format jak sport2000.pl): slajd 4:5, zdjęcie w całości, tekst na dole zdjęcia */
     .slide { height: auto; aspect-ratio: 4 / 5; }
     .slide::before { content: ""; position: absolute; inset: 0; background: #181516 var(--bg) center / cover no-repeat; }
-    .slide__img { inset: 0; left: 0; width: 100%; height: 100%; translate: none; object-fit: contain; object-position: center; -webkit-mask-image: none; mask-image: none; }
+    .slide__img { inset: 0; left: 0; width: 100%; height: 100%; aspect-ratio: auto; translate: none; object-fit: cover; object-position: var(--pos, 50% 50%); -webkit-mask-image: none; mask-image: none; }
     .slide::after { content: ""; position: absolute; z-index: 1; inset: 55% 0 0 0; background: linear-gradient(180deg, rgb(24 21 22 / 0), rgb(24 21 22 / .82) 75%); }
     .slide__in { align-items: end; padding-bottom: 3.4rem; }
     .slide__copy { gap: .6rem; }
