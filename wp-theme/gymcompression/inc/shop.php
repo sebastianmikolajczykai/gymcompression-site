@@ -59,9 +59,9 @@ add_filter( 'astra_woo_shop_product_structure', fn() => array() );
 function gc_pieces( $name ) {
 	return preg_match( '/^(\d)w1/i', $name, $m ) ? (int) $m[1] : 1;
 }
-/** Linia produktu: Spartan albo Gym Compression. */
+/** Marka nad nazwą produktu na kafelku. 19.12.2026: zawsze Gym Compression (bez napisu Spartan). */
 function gc_line( $name ) {
-	return preg_match( '/spartan/i', $name ) ? 'Spartan' : 'Gym Compression';
+	return 'Gym Compression';
 }
 /** Zakres rozmiarów z atrybutu Rozmiar (np. „M–3XL”). */
 function gc_size_range( WC_Product $p ) {

@@ -21,7 +21,7 @@ export interface Collection {
 const ZESTAW_DESC: Record<string, string> = {
   '2w1': 'Zestawy kompresyjne 2w1 dla mężczyzn: dwa dopasowane elementy odzieży kompresyjnej w jednym komplecie. Najprostszy start z kompresją.',
   '3w1': 'Zestawy kompresyjne 3w1 dla mężczyzn: trzy elementy odzieży treningowej w jednym komplecie. Na siłownię, crossfit i sporty walki.',
-  '4w1': 'Zestawy kompresyjne 4w1 Gym Compression i Spartan: cztery elementy odzieży treningowej w jednym komplecie dla mężczyzn.',
+  '4w1': 'Zestawy kompresyjne 4w1 Gym Compression: cztery elementy odzieży treningowej w jednym komplecie dla mężczyzn.',
   '5w1': 'Zestawy kompresyjne 5w1 dla mężczyzn: pięć elementów odzieży treningowej na każdy rodzaj treningu. Sprawdź kolory i rozmiary.',
   '7w1': 'Zestaw kompresyjny 7w1 to najbardziej rozbudowany komplet Gym Compression: siedem elementów odzieży treningowej w jednym zamówieniu.',
 };
@@ -69,34 +69,7 @@ export const collections: Collection[] = [
     parent: 'zestawy-kompresyjne',
     intro: `Męskie zestawy kompresyjne ${n}: ${n.charAt(0)} ${n.charAt(0) === '2' || n.charAt(0) === '3' || n.charAt(0) === '4' ? 'elementy' : 'elementów'} w jednym komplecie.`,
   })),
-  // Linia Spartan jako osobna zakładka (uwaga Michała 26.11.2026). Na liście „Wszystkie” zestawy Spartan są razem z Gym Compression.
-  {
-    path: 'zestawy-kompresyjne/spartan',
-    name: 'Edycja Spartan',
-    h1: 'Zestawy kompresyjne Spartan',
-    title: 'Zestawy kompresyjne Spartan męskie | Gym Compression',
-    desc: 'Zestawy kompresyjne z linii Spartan: komplety 2w1, 3w1, 4w1 i 5w1 dla mężczyzn na siłownię, crossfit i sporty walki. Rozmiary M–3XL.',
-    woo: ['zestawy-kompresyjne-meskie', 'zestawy-kompresyjne-meskie-2w1', 'zestawy-kompresyjne-meskie-3w1', 'zestawy-kompresyjne-meskie-4w1', 'zestawy-kompresyjne-meskie-5w1', 'zestawy-kompresyjne-meskie-7w1'],
-    old: [],
-    ownSeo: true,
-    line: 'Spartan',
-    parent: 'zestawy-kompresyjne',
-    intro: 'Zestawy z linii Spartan: od 2 do 5 elementów w jednym komplecie.',
-  },
-  // Linia Gym Compression jako druga marka obok Spartan (Sebastian 12.12.2026: na stronie głównej dwie marki zamiast 2w1 do 7w1).
-  {
-    path: 'zestawy-kompresyjne/gym-compression',
-    name: 'Gym Compression',
-    h1: 'Zestawy kompresyjne Gym Compression',
-    title: 'Zestawy kompresyjne Gym Compression męskie | Gym Compression',
-    desc: 'Zestawy kompresyjne z linii Gym Compression: komplety 2w1, 3w1, 4w1, 5w1 i 7w1 dla mężczyzn na siłownię, bieganie i sporty walki.',
-    woo: ['zestawy-kompresyjne-meskie', 'zestawy-kompresyjne-meskie-2w1', 'zestawy-kompresyjne-meskie-3w1', 'zestawy-kompresyjne-meskie-4w1', 'zestawy-kompresyjne-meskie-5w1', 'zestawy-kompresyjne-meskie-7w1'],
-    old: [],
-    ownSeo: true,
-    line: 'Gym Compression',
-    parent: 'zestawy-kompresyjne',
-    intro: 'Zestawy z linii Gym Compression: od 2 do 7 elementów w jednym komplecie.',
-  },
+  // 19.12.2026 (Daniel, Sebastian): bez napisu Spartan na stronie; osobne zakładki linii Spartan i Gym Compression usunięte, zostaje sama marka Gym Compression.
   {
     path: 'rashguardy',
     name: 'Rashguardy',
@@ -206,7 +179,7 @@ export const collections: Collection[] = [
     name: 'Dzieci',
     h1: 'Odzież kompresyjna dla dzieci',
     title: 'Zestaw kompresyjny dla dzieci na WF i trening | Gym Compression',
-    desc: 'Dziecięca odzież kompresyjna Gym Compression: zestaw 5w1 Spartan na WF, piłkę nożną i bieganie. Rozmiary S–XL dla dzieci 132–164 cm.',
+    desc: 'Dziecięca odzież kompresyjna Gym Compression: zestaw 5w1 na WF, piłkę nożną i bieganie. Rozmiary S–XL dla dzieci 132–164 cm.',
     woo: ['odziez-dziecieca'],
     old: [],
     ownSeo: true,
@@ -233,15 +206,15 @@ export const useCollections: Collection[] = [
     'Na dwór i w góry warto mieć warstwy: bluzę z kapturem, rashguard z długim rękawem i legginsy. Najwięcej dają zestawy 4w1 do 7w1.',
     [502, 9008, 9015, 599, 569, 596, 516, 625, 9011, 1279, 1422, 1292, 9010, 9001, 1443, 1365, 2148, 2122]),
   USE('fitness', 'Fitness i siłownia', 'Odzież kompresyjna na fitness i siłownię',
-    'Odzież na siłownię i fitness: rashguardy z krótkim rękawem, szorty treningowe, zestawy 2w1 i 3w1 oraz komplety 5w1 Gym Compression i Spartan.',
+    'Odzież na siłownię i fitness: rashguardy z krótkim rękawem, szorty treningowe, zestawy 2w1 i 3w1 oraz komplety 5w1 Gym Compression.',
     'Na siłownię wystarczy koszulka kompresyjna i szorty, a zestawy 3w1 i 5w1 dają strój na każdy trening.',
     [1373, 9009, 1333, 1345, 9019, 539, 523, 537, 567, 9014, 1259, 2161, 1982, 9008, 595, 598, 2122, 1404, 1365]),
   USE('pilka-nozna', 'Piłka nożna', 'Odzież kompresyjna do piłki nożnej',
-    'Odzież do piłki nożnej: koszulki kompresyjne, spodenki z legginsami, zestawy 2w1 na trening oraz dziecięce komplety Spartan na WF i trening piłkarski.',
+    'Odzież do piłki nożnej: koszulki kompresyjne, spodenki z legginsami, zestawy 2w1 na trening oraz dziecięce komplety na WF i trening piłkarski.',
     'Na trening piłkarski przydaje się koszulka kompresyjna, spodenki z legginsami i legginsy na chłodniejsze dni. Są też komplety dla dzieci.',
     [539, 537, 535, 523, 9017, 1259, 1373, 1345, 1365, 9019, 9003, 9004, 9005, 9006, 9002]),
   USE('sporty-walki', 'Sporty walki', 'Odzież kompresyjna do sportów walki i MMA',
-    'Odzież do sportów walki i MMA: rashguardy z długim i krótkim rękawem, zestawy Spartan z rashguardem, legginsami i szortami oraz spodenki z legginsami.',
+    'Odzież do sportów walki i MMA: rashguardy z długim i krótkim rękawem, zestawy z rashguardem, legginsami i szortami oraz spodenki z legginsami.',
     'Na sparing i trening MMA najważniejszy jest rashguard. Do niego legginsy i szorty, najlepiej w zestawie.',
     [9001, 9010, 1321, 1416, 1469, 1410, 1392, 1443, 1982, 2161, 2180, 2171, 2191, 2108, 9009, 1373, 1339, 1259, 1365]),
   USE('joga', 'Joga i stretching', 'Odzież na jogę i stretching',
@@ -265,8 +238,6 @@ export interface NavItem { label: string; path: string; cols?: { title: string; 
 const SETS: NavLink[] = [
   { path: 'zestawy-kompresyjne', label: 'Wszystkie zestawy' },
   ...['2w1', '3w1', '4w1', '5w1', '7w1'].map((n) => ({ path: `zestawy-kompresyjne/${n}` })),
-  { path: 'zestawy-kompresyjne/gym-compression' },
-  { path: 'zestawy-kompresyjne/spartan' },
 ];
 export const mainNav: NavItem[] = [
   { label: 'Nowości', path: 'sklep' },
@@ -305,7 +276,7 @@ export const shipping = [
 
 // Próg darmowej dostawy kurierem i za pobraniem (12.12.2026 na prośbę Sebastiana, 13.12 zgoda Daniela; ten sam co w motywie Woo, gc_free_shipping_min).
 // Paczkomat i punkt DPD za 0 zł od każdej kwoty.
-export const FREE_SHIP_MIN = 300;
+export const FREE_SHIP_MIN = 250;
 
 // Dane firmy z obecnej stopki gymcompression.pl
 export const company = {
