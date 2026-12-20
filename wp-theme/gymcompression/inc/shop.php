@@ -25,6 +25,26 @@ add_filter( 'woocommerce_add_to_cart_fragments', function ( $f ) {
 } );
 
 /* ---------- Lista produktów ---------- */
+// Sortowanie: tylko domyślne i po cenie w obie strony (Sebastian 16.12.2026).
+// „relevance” zostaje w wynikach wyszukiwania. Strony /sport/* mają własną kolejność i nie używają tej listy.
+add_filter( 'woocommerce_catalog_orderby', function ( $o ) {
+	return array_intersect_key( $o, array_flip( array( 'relevance', 'menu_order', 'price', 'price-desc' ) ) );
+}, 999 );
+// Stare linki z usuniętym sortowaniem (np. ?orderby=date, popularity, rating) przekierowują 301 na ten sam adres bez sortowania.
+add_action( 'template_redirect', function () {
+	if ( ! isset( $_GET['orderby'] ) || is_admin() ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return;
+	}
+	if ( ! ( is_shop() || is_product_taxonomy() || is_search() ) ) {
+		return;
+	}
+	$o = wc_clean( wp_unslash( $_GET['orderby'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+	if ( in_array( $o, array( 'menu_order', 'price', 'price-desc' ), true ) || ( 'relevance' === $o && is_search() ) ) {
+		return;
+	}
+	wp_safe_redirect( remove_query_arg( array( 'orderby', 'order' ) ), 301 );
+	exit;
+} );
 add_filter( 'loop_shop_columns', fn() => 4, 999 );
 add_filter( 'loop_shop_per_page', fn() => 24, 999 );
 add_filter( 'woocommerce_output_related_products_args', function ( $a ) {
