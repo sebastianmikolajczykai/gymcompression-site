@@ -13,16 +13,30 @@ $gc_img = GC_URI . '/assets/img/';
 // 13.12.2026 Sebastian wybrał 8 slajdów, kolejność zmieniona 13.12 wieczorem (jak w prototypie). Slajd dziecięcy tylko przy kategorii dziecięcej
 // i włączonym filtrze gc_show_kids_tile (zgoda Daniela na zdjęcie dzieci do potwierdzenia). Slajdy bez adresu są pomijane.
 // 16.12.2026: nowe ostre zdjęcia z folderu Michała (Dysk „zdjecia na strone”, w mediach WP 2984 do 2989, tło przez klucz bgurl): outdoor (osoba na środku), rashguard (siłownia), cały strój (miejsce nad głową).
+// 19.12.2026 (Daniel, Sebastian): bez napisu Spartan na stronie, zostaje sama marka Gym Compression (nazwy produktów bez zmian).
 // 14.12.2026: slajd Spartan ze zdjęciem zestawu Spartan Grey & Camo (wcześniej był tu zestaw Gym Compression Obsidian Black).
+// 19.12.2026 (PageSpeed): telefon pobiera mniejszy plik slajdu (np. 768 px zamiast 1600 px). Zdjęcia z mediów WP mają gotowe rozmiary
+// (klucz 'id' = numer załącznika). Slajdy bez 'id' (zdjęcia z folderu motywu) zostają z samym src, jak dotąd.
+if ( ! function_exists( 'gc_slide_srcset' ) ) {
+	function gc_slide_srcset( $s ) {
+		$set = '';
+		if ( ! empty( $s['id'] ) ) {
+			$set = (string) wp_get_attachment_image_srcset( (int) $s['id'], 'full' );
+		}
+		if ( '' === $set ) return '';
+		// Telefon: pełna szerokość. Komputer: kadr 4:5 na wysokość banera (maks. 36rem), czyli ok. 1/3 szerokości ekranu.
+		return ' srcset="' . esc_attr( $set ) . '" sizes="(max-width: 760px) 100vw, min(33.3vw, 461px)"';
+	}
+}
 $gc_slides = array(
-	array( 'img' => $gc_up . '2026/04/spartan-grey-and-camo-spodenki-2.webp', 'bg' => 'spartan', 'eyebrow' => 'Edycja Spartan', 'title' => 'Kompresja na ciężki trening', 'cta' => 'Zobacz Spartan', 'url' => gc_search_url( 'Spartan' ) ),
-	array( 'img' => $gc_up . '2026/12/karuzela-outdoor-park-slajd.webp', 'w' => 1598, 'h' => 1997, 'pos' => '50% 20%', 'bg' => 'outdoor-park', 'bgurl' => $gc_up . '2026/12/karuzela-outdoor-park-bg.webp', 'eyebrow' => 'Outdoor', 'title' => 'Trening na świeżym powietrzu', 'cta' => 'Zobacz zestawy', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
+	array( 'img' => $gc_up . '2026/04/spartan-grey-and-camo-spodenki-2.webp', 'id' => 2179, 'bg' => 'spartan', 'eyebrow' => 'Nowości', 'title' => 'Kompresja na ciężki trening', 'cta' => 'Zobacz zestawy', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
+	array( 'img' => $gc_up . '2026/12/karuzela-outdoor-park-slajd.webp', 'id' => 2984, 'w' => 1598, 'h' => 1997, 'pos' => '50% 20%', 'bg' => 'outdoor-park', 'bgurl' => $gc_up . '2026/12/karuzela-outdoor-park-bg.webp', 'eyebrow' => 'Outdoor', 'title' => 'Trening na świeżym powietrzu', 'cta' => 'Zobacz zestawy', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
 	array( 'img' => $gc_img . 'codzien-slajd.webp', 'h' => 2161, 'pos' => '50% 20%', 'bg' => 'codzien', 'eyebrow' => 'Damskie Noir Fit', 'title' => 'Na trening i na co dzień', 'cta' => 'Zobacz damskie', 'url' => gc_cat_url( 'odziez-damska' ) ),
-	array( 'img' => $gc_up . '2026/12/karuzela-rashguard-silownia-slajd.webp', 'w' => 1600, 'h' => 2000, 'pos' => '50% 20%', 'bg' => 'rashguard-silownia', 'bgurl' => $gc_up . '2026/12/karuzela-rashguard-silownia-bg.webp', 'eyebrow' => 'Sporty walki i MMA', 'title' => 'Rashguardy na sparing i trening', 'cta' => 'Zobacz rashguardy', 'url' => gc_cat_url( 'rashguardy-dlugi-rekaw' ) ),
+	array( 'img' => $gc_up . '2026/12/karuzela-rashguard-silownia-slajd.webp', 'id' => 2986, 'w' => 1600, 'h' => 2000, 'pos' => '50% 20%', 'bg' => 'rashguard-silownia', 'bgurl' => $gc_up . '2026/12/karuzela-rashguard-silownia-bg.webp', 'eyebrow' => 'Sporty walki i MMA', 'title' => 'Rashguardy na sparing i trening', 'cta' => 'Zobacz rashguardy', 'url' => gc_cat_url( 'rashguardy-dlugi-rekaw' ) ),
 	array( 'img' => $gc_img . 'damskie-slajd.webp', 'pos' => '50% 10%', 'bg' => 'damskie', 'eyebrow' => 'Damskie', 'title' => 'Kompresja dla kobiet', 'cta' => 'Zobacz damskie', 'url' => gc_cat_url( 'odziez-damska' ) ),
-	array( 'img' => $gc_img . 'dzieci-slajd.webp', 'w' => 1066, 'h' => 1600, 'pos' => '50% 30%', 'bg' => 'dzieci', 'eyebrow' => 'Dla dzieci', 'title' => 'Zestaw 5w1 Spartan dla dzieci', 'cta' => 'Zobacz dziecięce', 'url' => apply_filters( 'gc_show_kids_tile', false ) ? gc_kids_url() : '' ),
-	array( 'img' => $gc_up . '2026/12/karuzela-zestaw-spartan-slajd.webp', 'w' => 1445, 'h' => 1807, 'pos' => '50% 20%', 'bg' => 'zestaw-spartan', 'bgurl' => $gc_up . '2026/12/karuzela-zestaw-spartan-bg.webp', 'eyebrow' => 'Zestawy od 2w1 do 7w1', 'title' => 'Cały strój treningowy w jednym zestawie', 'cta' => 'Zobacz zestawy', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
-	array( 'img' => $gc_up . '2025/11/gymcompression-zestaw-meski-5w1-obsidian-black-legginsy-2.webp', 'bg' => 'bieg', 'eyebrow' => 'Bieganie', 'title' => 'Bluza z kapturem na poranny bieg', 'cta' => 'Zobacz bluzy', 'url' => gc_cat_url( 'bluzy' ) ),
+	array( 'img' => $gc_img . 'dzieci-slajd.webp', 'w' => 1066, 'h' => 1600, 'pos' => '50% 30%', 'bg' => 'dzieci', 'eyebrow' => 'Dla dzieci', 'title' => 'Zestaw 5w1 dla dzieci', 'cta' => 'Zobacz dziecięce', 'url' => apply_filters( 'gc_show_kids_tile', false ) ? gc_kids_url() : '' ),
+	array( 'img' => $gc_up . '2026/12/karuzela-zestaw-spartan-slajd.webp', 'id' => 2988, 'w' => 1445, 'h' => 1807, 'pos' => '50% 20%', 'bg' => 'zestaw-spartan', 'bgurl' => $gc_up . '2026/12/karuzela-zestaw-spartan-bg.webp', 'eyebrow' => 'Zestawy od 2w1 do 7w1', 'title' => 'Cały strój treningowy w jednym zestawie', 'cta' => 'Zobacz zestawy', 'url' => gc_cat_url( 'zestawy-kompresyjne-meskie' ) ),
+	array( 'img' => $gc_up . '2025/11/gymcompression-zestaw-meski-5w1-obsidian-black-legginsy-2.webp', 'id' => 1153, 'bg' => 'bieg', 'eyebrow' => 'Bieganie', 'title' => 'Bluza z kapturem na poranny bieg', 'cta' => 'Zobacz bluzy', 'url' => gc_cat_url( 'bluzy' ) ),
 );
 $gc_slides = array_values( array_filter( $gc_slides, fn( $s ) => $s['url'] ) );
 
@@ -52,8 +66,8 @@ $gc_mnav = gc_nav();
 // Pod banerem dwie marki zamiast 2w1 do 7w1 (Sebastian 12.12.2026). W sklepie nie ma kategorii marek, więc wyszukiwanie po nazwie.
 // 13.12.2026 (Sebastian): same logotypy, bez ramek i podpisów. Spartan nie ma pliku logo, więc napis fontem nagłówków.
 $gc_brands = array(
-	array( 'name' => 'Gym Compression', 'logo' => GC_URI . '/assets/img/logo-black-white-bg.png', 'url' => gc_search_url( 'Gym Compression' ) ),
-	array( 'name' => 'Spartan', 'logo' => '', 'url' => gc_search_url( 'Spartan' ) ),
+// 19.12.2026: bez napisu Spartan, zostaje samo logo Gym Compression prowadzące do całego sklepu.
+	array( 'name' => 'Gym Compression', 'logo' => GC_URI . '/assets/img/logo-black-white-bg.png', 'url' => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/' ) ),
 );
 
 /** Karuzela produktów: lista produktów albo argumenty wc_get_products. */
@@ -124,7 +138,7 @@ $gc_best_url = gc_cat_url( 'zestawy-kompresyjne-meskie-2w1' );
 			<?php foreach ( $gc_slides as $i => $s ) : ?>
 				<div class="slide<?php echo 0 === $i ? ' is-active' : ''; ?>" role="group" aria-roledescription="slide" aria-label="<?php echo (int) ( $i + 1 ) . ' / ' . count( $gc_slides ); ?>" id="slide-<?php echo (int) $i; ?>" style="--bg:url(<?php echo esc_url( $s['bgurl'] ?? $gc_img . $s['bg'] . '-bg.webp' ); ?>);--pos:<?php echo esc_attr( $s['pos'] ?? '50% 50%' ); ?>" data-slide>
 					<a class="slide__hit" href="<?php echo esc_url( $s['url'] ); ?>" tabindex="-1" aria-hidden="true" draggable="false"></a>
-					<img class="slide__img" src="<?php echo esc_url( $s['img'] ); ?>" width="<?php echo (int) ( $s['w'] ?? 1440 ); ?>" height="<?php echo (int) ( $s['h'] ?? 1800 ); ?>" alt="" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>"<?php echo 0 === $i ? ' fetchpriority="high"' : ''; ?> decoding="async" draggable="false">
+					<img class="slide__img" src="<?php echo esc_url( $s['img'] ); ?>"<?php echo gc_slide_srcset( $s ); ?> width="<?php echo (int) ( $s['w'] ?? 1440 ); ?>" height="<?php echo (int) ( $s['h'] ?? 1800 ); ?>" alt="" loading="<?php echo 0 === $i ? 'eager' : 'lazy'; ?>"<?php echo 0 === $i ? ' fetchpriority="high"' : ''; ?> decoding="async" draggable="false">
 					<div class="wrap slide__in">
 						<div class="slide__copy">
 							<p class="slide__eyebrow"><?php echo esc_html( $s['eyebrow'] ); ?></p>
@@ -174,7 +188,7 @@ $gc_best_url = gc_cat_url( 'zestawy-kompresyjne-meskie-2w1' );
 <?php if ( $gc_spartan ) : ?>
 <section class="section" aria-labelledby="new-h">
 	<div class="wrap">
-		<div class="section__head"><h2 id="new-h">Nowości</h2><a class="link-u" href="<?php echo esc_url( gc_search_url( 'Spartan' ) ); ?>">Zobacz wszystko</a></div>
+		<div class="section__head"><h2 id="new-h">Nowości</h2><a class="link-u" href="<?php echo esc_url( gc_cat_url( 'zestawy-kompresyjne-meskie' ) ); ?>">Zobacz wszystko</a></div>
 		<?php $gc_rail( $gc_spartan, 'Nowości' ); ?>
 	</div>
 </section>

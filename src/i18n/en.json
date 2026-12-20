@@ -386,7 +386,7 @@
  "Dziecko": "Kids",
  "Dla kogo dobierasz rozmiar?": "Who are you choosing a size for?",
  "Za luźna odzież nie wspiera mięśni, za ciasna ogranicza ruch. Wybierz, dla kogo dobierasz rozmiar, i wpisz wzrost oraz wagę.": "Clothing that is too loose does not support your muscles, and too tight restricts movement. Choose who you are sizing for and enter height and weight.",
- "Zestaw dziecięcy 5w1 Spartan. Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Gdy wzrost i waga wskazują różne rozmiary, wybierz większy.": "Spartan 5-in-1 kids’ set. Go by your child’s height and weight first, age is only a guide. If height and weight point to different sizes, choose the larger one.",
+ "Zestaw dziecięcy 5w1. Patrz przede wszystkim na wzrost i wagę dziecka, wiek jest tylko wskazówką. Gdy wzrost i waga wskazują różne rozmiary, wybierz większy.": "5-in-1 kids’ set. Go by your child’s height and weight first, age is only a guide. If height and weight point to different sizes, choose the larger one.",
  "Odzież damska": "Women’s clothing",
  "Biodra": "Hips",
  "Góra (top, koszulka, longsleeve, bluza): {s}.": "Tops (sports top, T-shirt, long sleeve, hoodie): {s}.",
@@ -599,7 +599,7 @@
  "Outdoor": "Outdoor",
  "Fitness i siłownia": "Fitness and gym",
  "Trening": "Training",
- "Zestaw 5w1 Spartan dla dzieci": "Spartan 5-in-1 set for kids",
+ "Zestaw 5w1 dla dzieci": "5-in-1 set for kids",
  "Zobacz dziecięce": "See kids'",
  "Bieganie i outdoor": "Running and outdoor",
  "Zestawy na trening w terenie": "Sets for outdoor training",
@@ -610,7 +610,7 @@
  "Joga i stretching": "Yoga and stretching",
  "Poprzednie kategorie": "Previous categories",
  "Następne kategorie": "Next categories",
- "od 300 zł": "over 300 zł",
+ "od 250 zł": "over 250 zł",
  "Bestsellery": "Bestsellers",
  "Dla kogo": "Who it is for",
  "Ulubione": "Favourites",
@@ -2515,5 +2515,6 @@
  "Odzież na jogę i stretching": "Clothing for yoga and stretching",
  "Na jogę i stretching najlepiej sprawdzają się dopasowane legginsy i top albo koszulka, które nie przesuwają się przy ruchu.": "For yoga and stretching, close-fitting leggings with a top or T-shirt that stay in place when you move work best.",
  "Odzież kompresyjna na trening funkcjonalny i crossfit": "Compression clothing for functional training and CrossFit",
- "Na trening funkcjonalny i crossfit przydaje się strój, który się nie podwija: rashguard z taśmą Slip-Stop, spodenki z legginsami i legginsy.": "For functional training and CrossFit you need clothes that do not ride up: a rashguard with a Slip-Stop band, shorts with leggings and leggings."
+ "Na trening funkcjonalny i crossfit przydaje się strój, który się nie podwija: rashguard z taśmą Slip-Stop, spodenki z legginsami i legginsy.": "For functional training and CrossFit you need clothes that do not ride up: a rashguard with a Slip-Stop band, shorts with leggings and leggings.",
+ "Domyślne sortowanie": "Default sorting"
 }

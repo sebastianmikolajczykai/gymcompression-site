@@ -29,6 +29,7 @@ export const pagesI18n: Record<'en' | 'uk', Record<string, PageText>> = {
 <ul><li>Paczkomat parcel locker: <strong>PLN 0</strong></li><li>Courier: <strong>PLN 9.99</strong></li><li>Cash on delivery: <strong>PLN 14.99</strong></li></ul>
 <h4>DPD</h4>
 <ul><li>Pickup point: <strong>PLN 0</strong></li><li>Courier: <strong>PLN 9.99</strong></li><li>Cash on delivery: <strong>PLN 14.99</strong></li></ul>
+<p>For orders of <strong>PLN 250</strong> or more, courier delivery and cash on delivery are free. InPost parcel lockers and DPD pickup points are free for any order value.</p>
 <hr>
 <h4>Same day dispatch</h4>
 <p>We ship on the same working day if you place and pay for your order by <strong>13:30</strong> for InPost delivery or by <strong>15:30</strong> for DPD delivery. Orders placed later are shipped on the next working day.</p>
@@ -274,6 +275,7 @@ Restricting the use of cookies may, however, affect some of the shop’s functio
 <ul><li>Поштомат (Paczkomat): <strong>0 PLN</strong></li><li>Кур’єр: <strong>9,99 PLN</strong></li><li>Накладений платіж: <strong>14,99 PLN</strong></li></ul>
 <h4>DPD</h4>
 <ul><li>Пункт видачі: <strong>0 PLN</strong></li><li>Кур’єр: <strong>9,99 PLN</strong></li><li>Накладений платіж: <strong>14,99 PLN</strong></li></ul>
+<p>При замовленні від <strong>250 PLN</strong> доставка кур’єром і накладений платіж безкоштовні. Поштомат InPost і пункт DPD безкоштовні при будь-якій сумі.</p>
 <hr>
 <h4>Відправлення в той самий день</h4>
 <p>Ми відправляємо замовлення в той самий робочий день, якщо ви оформите й оплатите його до <strong>13:30</strong> при доставці InPost або до <strong>15:30</strong> при доставці DPD. Замовлення, оформлені пізніше, відправляємо наступного робочого дня.</p>
