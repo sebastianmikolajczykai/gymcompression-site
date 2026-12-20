@@ -95,6 +95,14 @@ add_action( 'wp_head', function () {
 	echo '<link rel="apple-touch-icon" href="' . esc_url( $u . 'apple-touch-icon.png?v=4' ) . '" sizes="180x180">' . "\n";
 }, 2 );
 
+// 19.12.2026 (PageSpeed): pusty koszyk składa się skryptem i rośnie do ok. 2000 px, a stopka (pasek korzyści) skakała w dół.
+// Gdy w koszyku nic nie ma (brak ciasteczka woocommerce_items_in_cart), blok rezerwuje min. 1100 px (gc-woo.css), gotowy ma ok. 2000 px.
+add_action( 'wp_head', function () {
+	if ( function_exists( 'is_cart' ) && is_cart() ) {
+		echo "<script>if(document.cookie.indexOf('woocommerce_items_in_cart=')<0)document.documentElement.classList.add('gc-cart-empty');</script>\n";
+	}
+}, 2 );
+
 /* ---------- Układ Astry: bez paska bocznego, pełna szerokość, własny nagłówek i stopka ---------- */
 // Listy produktów: filtry WooCommerce w lewej kolumnie (na telefonie przycisk „Filtry”); reszta bez paska bocznego.
 function gc_is_archive() {

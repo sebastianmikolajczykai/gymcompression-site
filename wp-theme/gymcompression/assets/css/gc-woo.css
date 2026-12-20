@@ -260,3 +260,10 @@
 .gc .gc-sa-flash { box-shadow: 0 0 0 3px var(--tape) !important; }
 @media (max-width: 760px) { .gc-sa .sizebtn { justify-self: stretch; justify-content: flex-start; height: 2.9rem; } .gc-sa .sizebtn .sizebtn__chev { margin-left: auto; } }
 @media (max-width: 560px) { .gc-sa .sa__form { grid-template-columns: 1fr 1fr; } .gc-sa .sa__form .btn { grid-column: 1 / -1; } }
+
+/* 19.12.2026 (PageSpeed): pusty koszyk rezerwuje 1100 px (gotowy ma ok. 2000 px), więc pasek korzyści w stopce nie wskakuje na ekran i nie ucieka w trakcie składania koszyka skryptem (CLS 0,32 -> 0). */
+.gc-cart-empty .gc .wp-block-woocommerce-cart { min-height: 1100px; }
+
+/* 19.12.2026 (Sebastian): w filtrze „Kategoria” bez „Odzież kompresyjna”. To kategoria nadrzędna całego sklepu, zaznaczenie jej niczego nie zawęża.
+   Kategoria i jej adresy (/product-category/odziez-kompresyjna/…) zostają bez zmian. */
+.wc-block-product-filter-checkbox-list__item:has(> label input[value="odziez-kompresyjna"]) { display: none; }
