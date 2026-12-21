@@ -166,3 +166,23 @@ function gc_search_cats() {
 	}
 	return $out;
 }
+
+/*
+ * Wydajność (test obciążenia 21.12.2026): skrypt licznika koszyka (wc-cart-fragments) ładuje się tylko,
+ * gdy gość ma coś w koszyku. Bez tego każdy nowy gość przy pierwszej stronie wysyłał dynamiczne
+ * zapytanie ?wc-ajax=get_refreshed_fragments, którego cache nie obsługuje.
+ * Sprawdzenie ciasteczka jest w przeglądarce, więc działa też na stronach z pamięci podręcznej.
+ * Po dodaniu do koszyka licznik odświeża odpowiedź add_to_cart (gc-added.js), a na kolejnych stronach
+ * ciasteczko już jest i skrypt ładuje się normalnie (po DOMContentLoaded, czyli po jQuery i js-cookie).
+ */
+add_filter( 'script_loader_tag', function ( $tag, $handle, $src ) {
+	if ( 'wc-cart-fragments' !== $handle || is_admin() || ! $src ) {
+		return $tag;
+	}
+	$loader = '<script id="wc-cart-fragments-js">(function(){var c=document.cookie;'
+		. 'if(c.indexOf("woocommerce_items_in_cart=")<0&&c.indexOf("woocommerce_cart_hash=")<0){return;}'
+		. 'var go=function(){var s=document.createElement("script");s.src=' . wp_json_encode( $src ) . ';document.head.appendChild(s);};'
+		. 'if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",go);}else{go();}})();</script>';
+	$out = preg_replace( '#<script[^>]*id=["\']wc-cart-fragments-js["\'][^>]*></script>#', $loader, $tag, 1, $n );
+	return $n ? $out : $tag;
+}, 10, 3 );
