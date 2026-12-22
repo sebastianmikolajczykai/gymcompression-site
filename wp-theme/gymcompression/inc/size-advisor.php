@@ -157,6 +157,23 @@ function gc_size_advisor_html() {
 }
 add_action( 'woocommerce_before_variations_form', 'gc_size_advisor_html', 5 );
 
+/**
+ * Stary kalkulator rozmiaru jest wklejony w krótki opis części produktów (div#size-calculator i skrypt za nim).
+ * Liczył inaczej niż nowy i stał tuż nad nim, więc na karcie produktu z nowym kalkulatorem go wycinamy.
+ * Opisy w bazie zostają bez zmian.
+ */
+add_filter( 'woocommerce_short_description', function ( $html ) {
+	if ( ! is_string( $html ) || false === strpos( $html, 'id="size-calculator"' ) || ! is_product() ) {
+		return $html;
+	}
+	$product = wc_get_product( get_queried_object_id() );
+	if ( ! $product || ! $product->is_type( 'variable' ) || ! gc_sa_sizes( $product ) ) {
+		return $html;
+	}
+	$out = preg_replace( '#<div id="size-calculator".*?</script>#s', '', $html, 1 );
+	return is_string( $out ) ? preg_replace( '#<p>\s*</p>#', '', $out ) : $html;
+}, 99 );
+
 add_action( 'wp_enqueue_scripts', function () {
 	if ( ! is_product() ) {
 		return;
