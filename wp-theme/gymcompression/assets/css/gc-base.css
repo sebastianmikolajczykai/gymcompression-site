@@ -441,7 +441,7 @@ body.gc { display: block; }
 
 /* 16.12.2026 (uwagi Michała): na dużym monitorze kafle produktów i ceny były za małe. Szerszy układ od 1600 px
    i większe nazwy oraz ceny na komputerze; telefon bez zmian. */
-@media (min-width: 1600px) { :root { --wrap: 1560px; } .gc .site-content .ast-container { max-width: var(--wrap); } }
+@media (min-width: 1600px) { :root { --wrap: 1560px; } .gc:not(.gc-front) .site-content .ast-container { max-width: var(--wrap); } }
 @media (min-width: 1100px) {
   .gc ul.products li.product .card .price, .card .price { font-size: 1.125rem; }
   .gc ul.products li.product .card__name, .card__name { font-size: 1rem; }
